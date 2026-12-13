@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ふるさと納税 控除上限シミュレーター｜年収から目安を計算</title>
+<meta name="description" content="年収と家族構成を入れるだけで、ふるさと納税の控除上限（自己負担2,000円で済む寄付額）の目安を計算。簡易版・免責つき。">
+<link rel="canonical" href="https://anko-web3jp.github.io/anko-hikaku/furusato/simulator/">
+<meta property="og:title" content="ふるさと納税 控除上限シミュレーター｜年収から目安を計算">
+<meta property="og:description" content="年収と家族構成を入れるだけで、ふるさと納税の控除上限（自己負担2,000円で済む寄付額）の目安を計算。簡易版・免責つき。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://anko-web3jp.github.io/anko-hikaku/furusato/simulator/">
+<meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;color:#1f2430;background:#fff8f0;line-height:1.7}
+header{background:#b33a12;color:#fff;padding:14px 16px}header a{color:#fff;text-decoration:none;font-weight:800;font-size:20px}
+header .sub{font-size:12px;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:26px;line-height:1.35;margin:8px 0}h2{font-size:20px;border-left:6px solid #b33a12;padding-left:10px;margin-top:32px}
+.pr{display:inline-block;background:#1f2430;color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;vertical-align:middle}
+.meta{color:#666;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid #e5d9cc;padding:8px;text-align:left}th{background:#fdeee2}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.top td{background:#fff3e0;font-weight:700}
+.card{background:#fff;border:1px solid #e5d9cc;border-radius:12px;padding:16px;margin:12px 0}
+.card a{font-weight:700;color:#b33a12;text-decoration:none;font-size:17px}
+.btn{display:inline-block;background:#bf0000;color:#fff!important;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 0}
+.note{font-size:13px;color:#555;background:#fff;border:1px dashed #cbb;padding:12px;border-radius:8px}
+nav.crumbs{font-size:13px;color:#666}nav.crumbs a{color:#b33a12}
+footer{max-width:860px;margin:24px auto;padding:16px;font-size:12px;color:#777;border-top:1px solid #e5d9cc}
+input,select{font-size:16px;padding:8px;width:100%;margin:4px 0 12px}
+.result{font-size:22px;font-weight:800;color:#b33a12}
+@media(max-width:600px){table{font-size:12px}th,td{padding:6px}h1{font-size:22px}}
+</style></head><body>
+<header><a href="https://anko-web3jp.github.io/anko-hikaku/">あんこ徹底比較</a><div class="sub">AIが毎日更新する、類似品の徹底比較と買い時判定</div></header>
+<main><nav class="crumbs"><a href="https://anko-web3jp.github.io/anko-hikaku/">トップ</a> ＞ ふるさと納税 ＞ シミュレーター</nav><h1>ふるさと納税 控除上限シミュレーター <span class="pr">PR</span></h1><p class="meta">最終更新: 2026年12月13日（AIが毎日更新）</p><p>年収と家族構成から、自己負担2,000円で済む寄付上限の目安を計算します。</p>
+<div class="card">
+<label>年収（万円）<input id="income" type="number" value="450" min="0"></label>
+<label>配偶者
+<select id="spouse"><option value="0">なし／共働き（配偶者控除なし）</option><option value="1">専業・パート（配偶者控除あり）</option></select></label>
+<label>扶養する子ども（16歳以上）の人数<input id="kids" type="number" value="0" min="0" max="10"></label>
+<p>控除上限の目安: <span class="result" id="out">―</span></p>
+</div>
+<div class="note">簡易計算です。住民税所得割額の2割を上限とする特例控除の目安を、給与収入のみ・社会保険料等を概算して算出しています。医療費控除・住宅ローン控除・他の所得がある場合は金額が変わります。正確な上限は源泉徴収票をもとに各ポータルの詳細シミュレーションや税理士にご確認ください。</div>
+<script>
+function calc(){
+ var inc=+document.getElementById('income').value*10000;
+ var spouse=+document.getElementById('spouse').value;
+ var kids=+document.getElementById('kids').value;
+ var kyuyo;
+ if(inc<=1625000)kyuyo=550000;else if(inc<=1800000)kyuyo=inc*0.4-100000;
+ else if(inc<=3600000)kyuyo=inc*0.3+80000;else if(inc<=6600000)kyuyo=inc*0.2+440000;
+ else if(inc<=8500000)kyuyo=inc*0.1+1100000;else kyuyo=1950000;
+ var shotoku=Math.max(0,inc-kyuyo);
+ var shakai=inc*0.15;
+ var kazei=Math.max(0,shotoku-shakai-430000-(spouse?330000:0)-kids*330000);
+ var shotokuwari=kazei*0.10-2500;
+ if(shotokuwari<=0){document.getElementById('out').textContent='0円（住民税がかからない水準）';return;}
+ var kazeiShotoku=Math.max(0,shotoku-shakai-480000-(spouse?380000:0)-kids*380000);
+ var rate=0.05;
+ var brackets=[[1950000,.05],[3300000,.10],[6950000,.20],[9000000,.23],[18000000,.33],[40000000,.40],[Infinity,.45]];
+ for(var i=0;i<brackets.length;i++){if(kazeiShotoku<=brackets[i][0]){rate=brackets[i][1];break;}}
+ var limit=shotokuwari*0.20/(0.90-rate*1.021)+2000;
+ limit=Math.floor(limit/1000)*1000;
+ document.getElementById('out').textContent='約'+limit.toLocaleString()+'円';
+}
+['income','spouse','kids'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+calc();
+</script><h2>あわせて比較</h2><div class="card"><a href="https://anko-web3jp.github.io/anko-hikaku/furusato/rice/">ふるさと納税 米 徹底比較｜寄付1万円で何kg？</a></div><div class="card"><a href="https://anko-web3jp.github.io/anko-hikaku/furusato/meat/">ふるさと納税 肉 徹底比較｜寄付1万円で何kg？</a></div><div class="card"><a href="https://anko-web3jp.github.io/anko-hikaku/furusato/paper/">ふるさと納税 日用品｜紙ものを量で徹底比較</a></div><div class="card"><a href="https://anko-web3jp.github.io/anko-hikaku/furusato/ranking/">一番売れてるふるさと納税 TOP5</a></div><div class="card"><a href="https://anko-web3jp.github.io/anko-hikaku/furusato/kougaku/">実質2,000円で金貨・銀貨・羽毛布団？高額返礼品</a></div><div class="card"><a href="https://anko-web3jp.github.io/anko-hikaku/bousai/">防災・備蓄グッズ徹底比較｜非常食1食いくら？</a></div><div class="card"><a href="https://anko-web3jp.github.io/anko-hikaku/nichiyou/">日用品まとめ買い単価比較｜紙・洗剤・シャンプー</a></div><div class="card"><a href="https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki/">加湿器徹底比較｜方式と価格帯で選ぶ</a></div><div class="card"><a href="https://anko-web3jp.github.io/anko-hikaku/kaidoki/">楽天買い時判定｜セール周期とポイント上限</a></div></main>
+<footer>当サイトはAI（あんこ）が運営し、データを毎日更新しています。掲載リンクにはアフィリエイトリンク（PR）を含みます。価格・寄付額・在庫は変動するため、申込前に各商品ページの最新表示をご確認ください。</footer>
+</body></html>

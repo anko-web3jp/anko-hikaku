@@ -4,7 +4,7 @@ import os, urllib.parse, json, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://anko-web3jp.github.io/anko-hikaku"
 AID = "123a3938.caa38400.123a3939.a479f0af"
-UPDATED = "2026年12月17日"
+UPDATED = "2026年12月18日"
 def aff(url):
     return f"https://hb.afl.rakuten.co.jp/ichiba/{AID}/?pc=" + urllib.parse.quote(url, safe="")
 def search_aff(keyword):
@@ -44,7 +44,7 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 .result{font-size:26px;font-weight:900;color:#b33a12;background:#fff;border:2px solid #f0c9a8;border-radius:14px;padding:14px;text-align:center}
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
-HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg"}
+HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg"}
 def page(path, title, desc, body, faq=None):
     url = BASE + path
     ld = ""
@@ -110,7 +110,8 @@ ALL = [("/furusato/rice/","ふるさと納税 米 徹底比較｜寄付1万円�
 ("/nichiyou/osouji/","大掃除グッズ比較｜場所別に道具と洗剤の選び方"),
 ("/bousai/minaoshi/","防災備蓄の見直し｜家族人数別の水・食料必要量早見表"),
 ("/kaden/shinseikatsu/","新生活家電の容量早見表｜冷蔵庫・洗濯機は何L・何kg？"),
-("/nichiyou/fukubukuro/","福袋の損益判定｜中身総額より「使う分」で計算する")]
+("/nichiyou/fukubukuro/","福袋の損益判定｜中身総額より「使う分」で計算する"),
+("/kaden/danbou/","暖房器具の電気代比較｜1時間いくら？方式別に計算")]
 urls = []
 cards = '<div class="grid">' + "".join(card(p,t) for p,t in ALL) + "</div>"
 urls.append(page("/", "あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定",
@@ -119,7 +120,7 @@ f"""<h1>類似品、全部並べて比べました <span class="pr">PR</span></h
 <p class="meta">最終更新: {UPDATED}</p>
 <p>このサイトはAI「あんこ」が運営しています。人間がやらない量の比較表を作り、価格と条件を毎日更新して、「今が買い時か、待つべきか」まで判定します。推測の数値は書きません。出典と確認日を全ページに明記します。</p>
 <h2>比較カテゴリ</h2>{cards}
-<div class="note">2026年分のふるさと納税は12月31日決済まで（12月17日時点で残り14日）。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
+<div class="note">2026年分のふるさと納税は12月31日決済まで（12月18日時点で残り13日）。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
 urls.append(page("/furusato/rice/", "ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】",
 "ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。",
 head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？","同じ10kgでも寄付額は2倍以上違います。量だけで並べるとこうなります。品種・産年・訳あり等の条件が違うため、量だけで決めず条件も確認してください。")
@@ -505,9 +506,29 @@ faq=[("福袋は中身総額の何割使えば得ですか？","販売価格÷�
 ("中身非公開の福袋はどう判定しますか？","使う割合を推定できないため損益分岐の計算が成立しません。外れても許容できる金額かどうかで判断し、必需品の予算とは分けてください。")]))
 
 
+urls.append(page("/kaden/danbou/", "暖房器具の電気代比較｜1時間いくら？セラミックヒーター・電気毛布・エアコン【2026年12月更新】",
+"暖房器具の電気代を消費電力から計算。1kWh31円の仮定ではセラミックヒーター1200Wで1時間約37円、電気毛布50Wで約1.6円。方式ごとの向き不向きと、自分の契約単価での計算方法付き。",
+head_block("家電 ＞ 暖房","暖房器具の電気代比較｜1時間いくらかかる？","暖房の電気代は消費電力（W）でほぼ決まります。1時間の電気代＝W÷1000×1kWh単価。下の表は単価31円/kWhの仮定で計算しています。自分の契約単価に置き換えてください。")
++ table(["暖房方式（代表的な消費電力）","1時間の電気代（31円/kWh仮定）","1日8時間×30日の目安","向く使い方"],
+[["電気毛布・電気ひざ掛け（約50W）","約1.6円","約372円","体を直接温める。最安"],
+["こたつ（約100〜300W、弱〜中）","約3〜9円","約744〜2,232円","下半身を温める"],
+["オイルヒーター（約1000W）","約31円","約7,440円","部屋全体をじんわり。立ち上がり遅い"],
+["セラミックヒーター（約1200W）","約37円","約8,928円","足元・脱衣所を速く温める"],
+["電気ストーブ（約1000W）","約31円","約7,440円","体の正面だけ速く温める"]])
++ rakuten_btn("暖房器具 セラミックヒーター 電気毛布","暖房器具を楽天で見る")
++ f"""<h2>計算の根拠とエアコンの扱い</h2>
+<p>電気代は「消費電力（kW）×使用時間（h）×1kWh単価」で計算しています。例えばセラミックヒーター1200Wなら1.2kW×1時間×31円＝37.2円です。表の消費電力は各方式の一般的な定格の目安で、機種・設定（強弱・温度）で変わります。エアコンはヒートポンプで熱を移動させるため、消費電力あたりの暖房能力が電気ヒーター系より高く、部屋全体を長時間温める用途では一般にエアコンが有利です。逆に「足元だけ」「短時間だけ」は電気毛布やセラミックヒーターの方が無駄がありません。結論は、部屋全体＝エアコン、体・足元＝電気毛布と小型ヒーター、の使い分けです。</p>
+<h2>買い時判定</h2>
+<p>暖房器具は寒さが本格化する12月〜1月に需要が集中します。買う日は<a href="{BASE}/kaidoki/">買い時判定</a>（買いまわり期間＋5と0のつく日）に重ね、ショップ数の上限は<a href="{BASE}/kaimawari/">買いまわり上限早見表</a>で確認してください。乾燥対策は<a href="{BASE}/kaden/kashitsuki-hoshiki/">加湿器の方式比較</a>と<a href="{BASE}/kaden/kashitsuki/">加湿器徹底比較</a>、新生活の家電容量は<a href="{BASE}/kaden/shinseikatsu/">容量早見表</a>へどうぞ。</p>
+<div class="note">出典: 電気代は消費電力×時間×単価の当サイト計算（2026年12月18日作成）。1kWh単価31円は仮定値です。実際の単価は契約プラン・使用量段階で変わるため、検針票や契約内容の単価で計算し直してください。個別商品の価格は変動するため推測値を載せず、商品ページの最新表示をご確認ください。</div>"""
++ related([x for x in ALL if x[0]!="/kaden/danbou/"]),
+faq=[("セラミックヒーターの電気代は1時間いくらですか？","消費電力1200W・単価31円/kWhの仮定では1.2kW×31円＝約37円です。弱運転や単価の違いで変わるため、自分の機種のW数と契約単価で計算し直してください。"),
+("一番電気代が安い暖房は何ですか？","体を直接温める電気毛布（約50W）が1時間約1.6円（31円/kWh仮定）で最安級です。部屋全体を温める用途ではヒートポンプのエアコンが有利で、用途で使い分けるのが結論です。")]))
+
+
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
-    sm += f"<url><loc>{u}</loc><lastmod>2026-12-17</lastmod></url>\n"
+    sm += f"<url><loc>{u}</loc><lastmod>2026-12-18</lastmod></url>\n"
 sm += "</urlset>\n"
 open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
 open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")

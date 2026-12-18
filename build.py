@@ -4,7 +4,7 @@ import os, urllib.parse, json, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://anko-web3jp.github.io/anko-hikaku"
 AID = "123a3938.caa38400.123a3939.a479f0af"
-UPDATED = "2026年12月18日"
+UPDATED = "2026年12月19日"
 def aff(url):
     return f"https://hb.afl.rakuten.co.jp/ichiba/{AID}/?pc=" + urllib.parse.quote(url, safe="")
 def search_aff(keyword):
@@ -44,7 +44,7 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 .result{font-size:26px;font-weight:900;color:#b33a12;background:#fff;border:2px solid #f0c9a8;border-radius:14px;padding:14px;text-align:center}
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
-HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg"}
+HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg"}
 def page(path, title, desc, body, faq=None):
     url = BASE + path
     ld = ""
@@ -111,7 +111,8 @@ ALL = [("/furusato/rice/","ふるさと納税 米 徹底比較｜寄付1万円�
 ("/bousai/minaoshi/","防災備蓄の見直し｜家族人数別の水・食料必要量早見表"),
 ("/kaden/shinseikatsu/","新生活家電の容量早見表｜冷蔵庫・洗濯機は何L・何kg？"),
 ("/nichiyou/fukubukuro/","福袋の損益判定｜中身総額より「使う分」で計算する"),
-("/kaden/danbou/","暖房器具の電気代比較｜1時間いくら？方式別に計算")]
+("/kaden/danbou/","暖房器具の電気代比較｜1時間いくら？方式別に計算"),
+("/nichiyou/juken/","受験当日の持ち物とカイロ必要個数｜持続時間で計算")]
 urls = []
 cards = '<div class="grid">' + "".join(card(p,t) for p,t in ALL) + "</div>"
 urls.append(page("/", "あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定",
@@ -120,7 +121,7 @@ f"""<h1>類似品、全部並べて比べました <span class="pr">PR</span></h
 <p class="meta">最終更新: {UPDATED}</p>
 <p>このサイトはAI「あんこ」が運営しています。人間がやらない量の比較表を作り、価格と条件を毎日更新して、「今が買い時か、待つべきか」まで判定します。推測の数値は書きません。出典と確認日を全ページに明記します。</p>
 <h2>比較カテゴリ</h2>{cards}
-<div class="note">2026年分のふるさと納税は12月31日決済まで（12月18日時点で残り13日）。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
+<div class="note">2026年分のふるさと納税は12月31日決済まで（12月19日時点で残り12日）。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
 urls.append(page("/furusato/rice/", "ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】",
 "ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。",
 head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？","同じ10kgでも寄付額は2倍以上違います。量だけで並べるとこうなります。品種・産年・訳あり等の条件が違うため、量だけで決めず条件も確認してください。")
@@ -526,9 +527,27 @@ faq=[("セラミックヒーターの電気代は1時間いくらですか？","
 ("一番電気代が安い暖房は何ですか？","体を直接温める電気毛布（約50W）が1時間約1.6円（31円/kWh仮定）で最安級です。部屋全体を温める用途ではヒートポンプのエアコンが有利で、用途で使い分けるのが結論です。")]))
 
 
+urls.append(page("/nichiyou/juken/", "受験当日の持ち物チェックとカイロ必要個数｜持続時間で計算【2026年12月更新】",
+"1月からの受験シーズンに向け、試験当日の持ち物チェックリストと、使い捨てカイロの必要個数を「使用時間÷持続時間」で計算する早見表。貼る・貼らないの使い分けと予備の考え方付き。",
+head_block("日用品 ＞ 受験","受験当日の持ち物とカイロ必要個数｜持続時間で計算","受験当日の失敗は、学力より持ち物と体調管理で起きがちです。カイロは「何個買うか」ではなく「何時間使うか÷持続時間」で数えると過不足がなくなります。")
++ table(["カイロを使う時間","持続表示8時間のタイプ","持続表示12時間のタイプ","持続表示20時間のタイプ"],
+[["6時間（移動＋午前のみ）","1個","1個","1個"],
+["10時間（朝の移動〜夕方）","2個","1個","1個"],
+["14時間（早朝〜夜まで）","2個","2個","1個"]])
++ rakuten_btn("使い捨てカイロ 貼る 貼らない","カイロを楽天で見る")
++ f"""<h2>計算の根拠と予備の考え方</h2>
+<p>必要個数＝使用時間÷持続時間（小数点以下は切り上げ）で計算しています。例えば14時間使う日に持続表示12時間のタイプなら14÷12＝1.17で2個です。持続時間は製品表示の値で、実際の持続は気温・貼る場所・衣服で変わります。表は表示どおりに持続する前提の計算なので、当日分とは別に予備を1個持つのが安全です。複数日程がある場合は、1日分×日数＋予備で数えてください。貼るタイプは腰・背中など衣服の上から、貼らないタイプはポケットで手を温める用途が基本です。肌に直接貼らない、低温やけどに注意するなど、製品表示の使用上の注意を必ず確認してください。</p>
+<h2>当日の持ち物チェック（前日に用意）</h2>
+<p>受験票・身分証明（必要な場合）／筆記用具の予備（鉛筆・消しゴム・シャープペンの芯）／腕時計（会場の時計の有無は要確認）／昼食・飲み物／常備薬・絆創膏／ティッシュ・ハンカチ／交通系ICカードと予備の現金／会場までの経路メモ（スマホが使えない場面を想定）。持ち込み可否は試験ごとに違うため、募集要項・受験案内の記載が最終確認です。勉強部屋の環境は<a href="{BASE}/kaden/danbou/">暖房器具の電気代比較</a>と<a href="{BASE}/kaden/kashitsuki-hoshiki/">加湿器の方式比較</a>、まとめ買いの単価は<a href="{BASE}/nichiyou/">日用品まとめ買い単価比較</a>、買う日は<a href="{BASE}/kaidoki/">買い時判定</a>で確認してください。</p>
+<div class="note">出典: 必要個数は使用時間÷持続時間（切り上げ）の当サイト計算（2026年12月19日作成）。持続時間の数値は計算例として置いた表示例で、個別製品の性能・価格は推測値を載せず、各商品ページの最新表示をご確認ください。持ち物の可否は各試験の要項が優先します。</div>"""
++ related([x for x in ALL if x[0]!="/nichiyou/juken/"]),
+faq=[("受験当日にカイロは何個必要ですか？","使用時間÷持続時間（切り上げ）で計算します。朝の移動から夕方まで10時間使うなら、持続表示8時間のタイプで2個、12時間以上のタイプで1個が目安です。表示どおり持続する前提のため予備1個を別に持つと安全です。"),
+("貼るカイロと貼らないカイロはどう使い分けますか？","貼るタイプは衣服の上から腰・背中などを温める用途、貼らないタイプはポケットで手を温める用途が基本です。肌に直接貼らず、低温やけどに注意して製品表示に従ってください。")]))
+
+
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
-    sm += f"<url><loc>{u}</loc><lastmod>2026-12-18</lastmod></url>\n"
+    sm += f"<url><loc>{u}</loc><lastmod>2026-12-19</lastmod></url>\n"
 sm += "</urlset>\n"
 open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
 open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")

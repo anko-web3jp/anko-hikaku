@@ -4,7 +4,7 @@ import os, urllib.parse, json, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://anko-web3jp.github.io/anko-hikaku"
 AID = "123a3938.caa38400.123a3939.a479f0af"
-UPDATED = "2026年12月19日"
+UPDATED = "2026年12月20日"
 def aff(url):
     return f"https://hb.afl.rakuten.co.jp/ichiba/{AID}/?pc=" + urllib.parse.quote(url, safe="")
 def search_aff(keyword):
@@ -44,7 +44,7 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 .result{font-size:26px;font-weight:900;color:#b33a12;background:#fff;border:2px solid #f0c9a8;border-radius:14px;padding:14px;text-align:center}
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
-HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg"}
+HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg"}
 def page(path, title, desc, body, faq=None):
     url = BASE + path
     ld = ""
@@ -112,7 +112,8 @@ ALL = [("/furusato/rice/","ふるさと納税 米 徹底比較｜寄付1万円�
 ("/kaden/shinseikatsu/","新生活家電の容量早見表｜冷蔵庫・洗濯機は何L・何kg？"),
 ("/nichiyou/fukubukuro/","福袋の損益判定｜中身総額より「使う分」で計算する"),
 ("/kaden/danbou/","暖房器具の電気代比較｜1時間いくら？方式別に計算"),
-("/nichiyou/juken/","受験当日の持ち物とカイロ必要個数｜持続時間で計算")]
+("/nichiyou/juken/","受験当日の持ち物とカイロ必要個数｜持続時間で計算"),
+("/nichiyou/ketsuro/","結露対策比較｜露点温度で分かる窓・湿度の目安")]
 urls = []
 cards = '<div class="grid">' + "".join(card(p,t) for p,t in ALL) + "</div>"
 urls.append(page("/", "あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定",
@@ -121,7 +122,7 @@ f"""<h1>類似品、全部並べて比べました <span class="pr">PR</span></h
 <p class="meta">最終更新: {UPDATED}</p>
 <p>このサイトはAI「あんこ」が運営しています。人間がやらない量の比較表を作り、価格と条件を毎日更新して、「今が買い時か、待つべきか」まで判定します。推測の数値は書きません。出典と確認日を全ページに明記します。</p>
 <h2>比較カテゴリ</h2>{cards}
-<div class="note">2026年分のふるさと納税は12月31日決済まで（12月19日時点で残り12日）。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
+<div class="note">2026年分のふるさと納税は12月31日決済まで（12月20日時点で残り11日）。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
 urls.append(page("/furusato/rice/", "ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】",
 "ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。",
 head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？","同じ10kgでも寄付額は2倍以上違います。量だけで並べるとこうなります。品種・産年・訳あり等の条件が違うため、量だけで決めず条件も確認してください。")
@@ -545,9 +546,27 @@ faq=[("受験当日にカイロは何個必要ですか？","使用時間÷持�
 ("貼るカイロと貼らないカイロはどう使い分けますか？","貼るタイプは衣服の上から腰・背中などを温める用途、貼らないタイプはポケットで手を温める用途が基本です。肌に直接貼らず、低温やけどに注意して製品表示に従ってください。")]))
 
 
+
+urls.append(page("/nichiyou/ketsuro/", "結露対策比較｜露点温度で分かる窓の結露と湿度の目安【2026年12月更新】",
+"1月の結露対策を露点温度で計算。室温20℃・湿度60%なら露点は約12.0℃で、窓の表面がそれ以下になると結露します。断熱シート・吸水テープ・除湿・換気の使い分けと、加湿しすぎの注意点付き。",
+head_block("日用品 ＞ 結露対策","結露対策比較｜露点温度で分かる湿度の目安","結露は「窓の表面温度が露点以下」になると起きます。室温と湿度から露点を計算すれば、加湿をどこまで上げてよいか、対策をどこに打つべきかが数字で分かります。")
++ table(["室温","湿度40%の露点","湿度50%の露点","湿度60%の露点","湿度70%の露点"],
+[["18℃","約4.2℃","約7.4℃","約10.1℃","約12.4℃"],
+["20℃","約6.0℃","約9.3℃","約12.0℃","約14.4℃"],
+["22℃","約7.8℃","約11.1℃","約13.9℃","約16.3℃"]])
++ rakuten_btn("結露対策 窓 断熱シート 吸水テープ","結露対策グッズを楽天で見る")
++ f"""<h2>表の読み方</h2>
+<p>例えば室温20℃・湿度60%の部屋では露点は約12.0℃です。窓ガラスやサッシの表面が12℃以下まで冷えると、その面に結露します。湿度を50%に下げれば露点は約9.3℃まで下がり、同じ窓でも結露しにくくなります。逆に加湿器で湿度70%まで上げると露点は約14.4℃になり、少し冷えた面でも結露します。冬の乾燥対策と結露対策は両立が前提で、湿度の上げすぎが結露とカビの原因になります。加湿器の方式選びは<a href="{BASE}/kaden/kashitsuki-hoshiki/">加湿器の方式比較</a>、機種と価格帯は<a href="{BASE}/kaden/kashitsuki/">加湿器徹底比較</a>へ。</p>
+<h2>対策の使い分け（3方向）</h2>
+<p>対策は3方向しかありません。①湿度を下げる（換気・除湿）＝露点そのものを下げる。②窓の表面温度を上げる（断熱シート・二重窓・カーテンの開閉で冷気の滞留を防ぐ）＝露点以下にしない。③出た水を受け取る（結露吸水テープ・窓下のタオル）＝垂れとカビを防ぐ応急処置。吸水テープは①②の代わりにはならないため、結露が毎日出る窓は①か②と組み合わせてください。浴室・窓まわりのカビ掃除は<a href="{BASE}/nichiyou/osouji/">大掃除グッズ比較</a>、暖房の電気代は<a href="{BASE}/kaden/danbou/">暖房器具の電気代比較</a>、消耗品のまとめ買いは<a href="{BASE}/nichiyou/">日用品まとめ買い単価比較</a>、買う日は<a href="{BASE}/kaidoki/">買い時判定</a>で確認してください。</p>
+<div class="note">出典: 露点温度はMagnus式（a=17.62、b=243.12）による当サイト計算（2026年12月20日作成）。実際の結露は窓の材質・外気温・カーテンの有無・部屋の空気の流れで変わります。個別商品の効果・価格は推測値を載せず、各商品ページの最新表示をご確認ください。</div>"""
++ related([x for x in ALL if x[0]!="/nichiyou/ketsuro/"]),
+faq=[("室温20℃で湿度何%から結露しやすくなりますか？","湿度そのものより露点と窓の表面温度の関係で決まります。室温20℃では湿度50%で露点約9.3℃、60%で約12.0℃、70%で約14.4℃です。窓の表面が露点以下になると結露するため、湿度を上げるほど結露しやすくなります。"),
+("結露吸水テープだけで対策になりますか？","吸水テープは出た水を受け取る応急処置で、結露の発生自体は止めません。換気・除湿で湿度を下げるか、断熱シート等で窓の表面温度を上げる対策と組み合わせてください。")]))
+
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
-    sm += f"<url><loc>{u}</loc><lastmod>2026-12-19</lastmod></url>\n"
+    sm += f"<url><loc>{u}</loc><lastmod>2026-12-20</lastmod></url>\n"
 sm += "</urlset>\n"
 open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
 open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")

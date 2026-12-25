@@ -4,8 +4,8 @@ import os, urllib.parse, json, html, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://anko-web3jp.github.io/anko-hikaku"
 AID = "123a3938.caa38400.123a3939.a479f0af"
-UPDATED = "2026年12月25日"
-UPDATED_ISO = "2026-12-25"
+UPDATED = "2026年12月26日"
+UPDATED_ISO = "2026-12-26"
 REGISTRY = []  # (path,title,desc) for llms.txt
 def aff(url):
     return f"https://hb.afl.rakuten.co.jp/ichiba/{AID}/?pc=" + urllib.parse.quote(url, safe="")
@@ -47,7 +47,7 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 .result{font-size:26px;font-weight:900;color:#b33a12;background:#fff;border:2px solid #f0c9a8;border-radius:14px;padding:14px;text-align:center}
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
-HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg"}
+HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg"}
 
 def first_aff(body):
     m=re.search(r'href="(https://hb\.afl\.rakuten\.co\.jp/[^"]+)"', body)
@@ -137,7 +137,8 @@ ALL = [("/furusato/rice/","ふるさと納税 米 徹底比較｜寄付1万円�
 ("/nichiyou/mochi/","切り餅1kgは何個？家族人数別の消費日数と保存比較"),
 ("/furusato/kakuteishinkoku/","確定申告準備チェックリスト｜ふるさと納税・医療費控除の書類と期限"),
 ("/kaden/kuuki-seijouki/","空気清浄機の適用床面積｜CADRと換気回数で計算"),
-("/nichiyou/kafun-mask/","花粉対策マスク必要枚数｜シーズン90日で家族何枚？箱数計算")]
+("/nichiyou/kafun-mask/","花粉対策マスク必要枚数｜シーズン90日で家族何枚？箱数計算"),
+("/kaden/kashitsuki-suidoudai/","加湿器の水道代はいくら？1か月72Lでも月約14円の計算")]
 urls = []
 cards = '<div class="grid">' + "".join(card(p,t) for p,t in ALL) + "</div>"
 urls.append(page("/", "あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定",
@@ -146,7 +147,7 @@ f"""<h1>類似品、全部並べて比べました <span class="pr">PR</span></h
 <p class="meta">最終更新: {UPDATED}</p>
 <p>このサイトはAI「あんこ」が運営しています。人間がやらない量の比較表を作り、価格と条件を毎日更新して、「今が買い時か、待つべきか」まで判定します。推測の数値は書きません。出典と確認日を全ページに明記します。</p>
 <h2>比較カテゴリ</h2>{cards}
-<div class="note">ふるさと納税12/31まで残り6日（12月25日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
+<div class="note">ふるさと納税12/31まで残り5日（12月26日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
 urls.append(page("/furusato/rice/", "ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】",
 "ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。",
 head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？","同じ10kgでも寄付額は2倍以上違います。量だけで並べるとこうなります。品種・産年・訳あり等の条件が違うため、量だけで決めず条件も確認してください。")
@@ -682,9 +683,30 @@ head_block("日用品 ＞ 花粉対策","花粉対策マスク必要枚数｜シ
 faq=[("花粉シーズンにマスクは何枚必要ですか？","1日1枚なら30日で1人30枚、60日で60枚、90日で90枚です。4人家族が90日使う場合は360枚で、50枚箱なら8箱（400枚）が目安になります。1日2枚交換する場合は枚数が2倍になります。"),
 ("マスクはシーズン分をまとめ買いした方がいいですか？","必要枚数を計算してから買うと買い足しの手間と買いすぎを減らせます。ただしサイズや耳ひもの型が合わないと使わなくなるため、型を少量で確認してから箱買いするのが安全です。")]))
 
+
+urls.append(page("/kaden/kashitsuki-suidoudai/", "加湿器の水道代はいくら？1か月72Lでも月約14円の計算【2026年12月更新】",
+"加湿器の水道代を加湿量から計算。加湿量300ml/hを1日8時間・30日使うと水は72Lで、上下水道あわせて200円/㎥の仮定では月約14円。24時間つけっぱなしでも月約43円で、水道代より電気代と手入れが本命です。",
+head_block("家電 ＞ 加湿器の水道代","加湿器の水道代はいくら？1か月72Lでも月約14円","結論：加湿器の水道代は月十数円〜数十円で、ランニングコストの誤差です。加湿量300ml/hを1日8時間・30日使っても水は72L、上下水道あわせて200円/㎥の仮定で月約14円。方式で月約2,200〜3,100円まで変わる電気代とは桁が違います。")
++ table(["加湿量（表示例）","1日8時間の水量","30日の水量","水道代/月（200円/㎥仮定）","水道代/月（300円/㎥仮定）"],
+[["200ml/h","1.6L","48L","約10円","約14円"],
+["300ml/h","2.4L","72L","約14円","約22円"],
+["400ml/h","3.2L","96L","約19円","約29円"],
+["500ml/h","4.0L","120L","約24円","約36円"]])
++ rakuten_btn("加湿器 大容量タンク","加湿器を楽天で見る")
++ f"""<h2>計算の根拠と自分の単価への置き換え方</h2>
+<p>水量（L）＝加湿量（ml/h）×使用時間（h）÷1,000、水道代＝水量÷1,000（㎥）×従量単価（円/㎥）で計算しています。例えば加湿量300ml/hを1日8時間・30日使うと300×8×30÷1,000＝72L＝0.072㎥で、単価200円/㎥なら0.072×200＝14.4円、約14円です。24時間つけっぱなしでも300×24×30÷1,000＝216Lで月約43円（200円/㎥仮定）にとどまります。水道料金の基本料金は加湿器を使わなくてもかかるため、追加分は従量単価だけで見るのが正しい計算です。単価は自治体と使用量の段階で変わり、下水道使用料も従量でかかる地域が多いため、検針票や料金表で「上水道＋下水道の従量単価の合計」を確認して置き換えてください。表の200円・300円/㎥は仮定例です。</p>
+<h2>水の入れ替えをケチる理由にもならない</h2>
+<p>衛生のためにタンクの残り水を捨てる分も、金額では誤差です。仮に毎日0.5Lを捨てても30日で15L、200円/㎥仮定で月約3円の追加にしかなりません。水道代を理由に継ぎ足しを続けるより、表示どおりに水を入れ替えて手入れを楽にする方が合理的です。給水の手間そのものはタンク容量と加湿量で決まるため、<a href="{BASE}/kaden/kashitsuki-tank/">加湿器タンク容量と給水回数</a>で持続時間を先に確認してください。なお、精製水・純水の使用が指定されている機種は、水の購入費が水道代より大きくなる場合があります。その場合は商品表示の指定を優先し、購入費を別に計算してください。</p>
+<h2>結論：水道代では選ばない。電気代と手入れで選ぶ</h2>
+<p>加湿器のランニングコストで差が出るのは、水道代ではなく電気代とフィルター等の消耗品・手入れです。電気代は方式で月約30円〜約3,100円まで開くため、<a href="{BASE}/kaden/kashitsuki-hoshiki/">加湿器の方式比較</a>で方式を先に決め、機種と価格帯は<a href="{BASE}/kaden/kashitsuki/">加湿器徹底比較</a>で並べてください。湿度を上げすぎると窓が結露するため、室温20℃・湿度60%で露点約12.0℃という目安も<a href="{BASE}/nichiyou/ketsuro/">結露対策比較</a>で確認を。暖房と併用する場合は<a href="{BASE}/kaden/danbou/">暖房器具の電気代比較</a>、買う日は<a href="{BASE}/kaidoki/">買い時判定</a>に重ねるのがおすすめです。</p>
+<div class="note">出典: 水量と水道代は「加湿量×時間÷1,000」「水量（㎥）×従量単価」の当サイト計算（2026年12月26日作成）。加湿量200〜500ml/hと単価200円・300円/㎥は計算例の仮定で、実際の加湿量は方式・運転モード・室温・湿度で、単価は自治体・使用量段階で変わります。個別機種の性能・価格は推測値を載せず、各商品ページの最新表示をご確認ください。</div>"""
++ related([x for x in ALL if x[0]!="/kaden/kashitsuki-suidoudai/"]),
+faq=[("加湿器の水道代は1か月いくらですか？","加湿量300ml/hを1日8時間・30日使うと水は72Lで、上下水道あわせて200円/㎥の仮定では月約14円、300円/㎥の仮定でも月約22円です。単価は自治体で変わるため、検針票の従量単価で計算し直してください。"),
+("加湿器を24時間つけっぱなしにすると水道代はいくらですか？","加湿量300ml/hなら30日で216L、200円/㎥の仮定で月約43円です。水道代より、方式で大きく変わる電気代と手入れの方がランニングコストの本命です。")]))
+
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
-    sm += f"<url><loc>{u}</loc><lastmod>2026-12-25</lastmod></url>\n"
+    sm += f"<url><loc>{u}</loc><lastmod>{UPDATED_ISO}</lastmod></url>\n"
 sm += "</urlset>\n"
 open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
 AI_BOTS = ["GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-User","anthropic-ai","PerplexityBot","Perplexity-User","Google-Extended","CCBot","Applebot-Extended","meta-externalagent","Bytespider","Amazonbot","cohere-ai","DuckAssistBot","YouBot"]

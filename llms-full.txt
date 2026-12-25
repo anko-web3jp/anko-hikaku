@@ -12,35 +12,35 @@
 ## ページ一覧
 
 - [あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定](https://anko-web3jp.github.io/anko-hikaku/): AIあんこが類似品を徹底比較し、価格・量・条件のデータから買い時を判定する比較サイト。ふるさと納税の米・肉・日用品・ランキング・高額返礼品を寄付額あたりの量で比較。
-- [ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/rice/): ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。
-- [ふるさと納税 肉 徹底比較｜寄付1万円で何kg？豚・牛・鹿【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/meat/): ふるさと納税の肉5品を寄付1万円あたりの量で比較。旭市豚切り落とし3.0kg、すき焼き用牛肉は0.5〜0.7kg。部位と種類で量は大きく変わります。
-- [ふるさと納税 日用品｜トイレットペーパー・ティッシュを量で徹底比較【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/paper/): 無駄にならない紙もの返礼品を寄付1万円あたりの量で比較。富士市96ロール、沼津市2倍巻き48ロール、美濃市芯なし170mなど、1ロールの長さの違いまで含めて比較。
-- [一番売れてるふるさと納税 TOP5｜楽天総合ランキング【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/ranking/): 楽天ふるさと納税・総合ランキング上位5品。1位別海町ホタテ、2位白糠町いくら。寄付額とレビュー評価つきでAIが毎日更新。
-- [実質2,000円で金貨・銀貨・羽毛布団？ランキング外の高額ふるさと納税【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/kougaku/): 控除上限内なら自己負担2,000円で受け取れる高額返礼品。水戸市純金製レプリカ寄付500万円、銀製5.8万円、羽毛布団、エアウィーヴ。調達費3割上限の注意点まで解説。
+- [ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/rice/): ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E7%25B1%25B3%2F
+- [ふるさと納税 肉 徹底比較｜寄付1万円で何kg？豚・牛・鹿【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/meat/): ふるさと納税の肉5品を寄付1万円あたりの量で比較。旭市豚切り落とし3.0kg、すき焼き用牛肉は0.5〜0.7kg。部位と種類で量は大きく変わります。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E8%2582%2589%2F
+- [ふるさと納税 日用品｜トイレットペーパー・ティッシュを量で徹底比較【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/paper/): 無駄にならない紙もの返礼品を寄付1万円あたりの量で比較。富士市96ロール、沼津市2倍巻き48ロール、美濃市芯なし170mなど、1ロールの長さの違いまで含めて比較。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E3%2583%2588%25E3%2582%25A4%25E3%2583%25AC%25E3%2583%2583%25E3%2583%2588%25E3%2583%259A%25E3%2583%25BC%25E3%2583%2591%25E3%2583%25BC%2F
+- [一番売れてるふるさと納税 TOP5｜楽天総合ランキング【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/ranking/): 楽天ふるさと納税・総合ランキング上位5品。1位別海町ホタテ、2位白糠町いくら。寄付額とレビュー評価つきでAIが毎日更新。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fevent.rakuten.co.jp%2Ffurusato%2Franking%2F
+- [実質2,000円で金貨・銀貨・羽毛布団？ランキング外の高額ふるさと納税【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/kougaku/): 控除上限内なら自己負担2,000円で受け取れる高額返礼品。水戸市純金製レプリカ寄付500万円、銀製5.8万円、羽毛布団、エアウィーヴ。調達費3割上限の注意点まで解説。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E7%25BE%25BD%25E6%25AF%259B%25E5%25B8%2583%25E5%259B%25A3%2F
 - [ふるさと納税 控除上限シミュレーター｜年収から目安を計算](https://anko-web3jp.github.io/anko-hikaku/furusato/simulator/): 年収と家族構成を入れるだけで、ふるさと納税の控除上限（自己負担2,000円で済む寄付額）の目安を計算。簡易版・免責つき。
 - [楽天買い時判定｜お買い物マラソン・スーパーSALE・5と0のつく日の周期とポイント上限](https://anko-web3jp.github.io/anko-hikaku/kaidoki/): 楽天市場のセール周期を実データで整理。お買い物マラソン買いまわり最大10倍・上限7,000ポイント、スーパーSALE年4回、5と0のつく日は楽天カードで合計4倍。今買うか待つかの判定基準。
-- [防災・備蓄グッズ徹底比較｜非常食1食いくら？保存水1L単価【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/bousai/): 非常食セットを1食あたり価格で、保存水を1L単価で比較。家族向け36〜42食セットは1食375〜383円、保存水は114円/Lから。保存年数つき。
-- [日用品まとめ買い単価比較｜トイレットペーパー1m・ティッシュ100枚・洗剤100g【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/): 日用品まとめ買いを単価で徹底比較。トイレットペーパーは1m単価、ティッシュは100枚単価、洗剤は100g単価。まとめ買いでも割高な出品がある実データつき。
-- [加湿器徹底比較｜ハイブリッド・スチーム・超音波、2,499円〜25,080円【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki/): 楽天市場 加湿器週間ランキング上位を方式・容量・価格・評価で比較。LIBER-E 5L 6,780円から象印スチーム25,080円まで10倍の価格差の中身を解説。
-- [ふるさと納税はいつまで？2026年分は12月31日23:59決済まで](https://anko-web3jp.github.io/anko-hikaku/furusato/itsumade/): 2026年分のふるさと納税は12月31日23:59までの決済完了が条件。ワンストップ特例は2027年1月10日必着、確定申告は3月15日まで。銀行振込が使えない期間にも注意。
-- [ふるさと納税 米定期便比較｜5kg×12回の総額と1kgあたり寄付額](https://anko-web3jp.github.io/anko-hikaku/furusato/rice-teikibin/): 米定期便を5kg×12回（計60kg）の総額で比較。笠岡市70,800円、南阿蘇村72,000円、御船町無洗米78,000円、宝達志水町132,000円〜。1kgあたり寄付額つき。
-- [ふるさと納税おせち2027｜申込期日は12月20日が山、寄付額と人数で比較](https://anko-web3jp.github.io/anko-hikaku/furusato/osechi/): 楽天ふるさと納税のおせち2027を寄付額・人数・申込期日で比較。岩元「匠」35,000円、千賀屋32,000円、板前魂22,000円。多くの品は12月20日締切、最遅は博多久松の12月27日。
-- [防災セット比較｜水・食料入りかで価格が分かれる](https://anko-web3jp.github.io/anko-hikaku/bousai/set/): 防災セットを価格・点数・水と食料の有無で比較。4,980円の30点セットは水と食料なし、食品付き1人用は8,250円〜、7年保存のあかまる防災は19,800円。
-- [保存水比較｜1L単価と「1年あたり単価」で順位が入れ替わる](https://anko-web3jp.github.io/anko-hikaku/bousai/mizu/): 保存水を1L単価と保存年数で割った1年あたり単価で比較。1L最安は水想い約99円、1年あたり最安は15年保存のカムイワッカ麗水約15.8円。
-- [楽天買いまわり上限早見表｜上限7,000ポイントに何円で届く？ショップ数別](https://anko-web3jp.github.io/anko-hikaku/kaimawari/): 楽天お買い物マラソン等の買いまわり特典上限7,000ポイントに届く購入額をショップ数別に計算。10ショップなら税抜77,778円、5ショップなら税抜175,000円。
-- [加湿器の方式比較｜スチーム・超音波・気化・ハイブリッドの電気代と手入れ](https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki-hoshiki/): 加湿器4方式を消費電力・電気代・手入れで比較。スチーム式は月約2,200〜3,100円、気化式は月約30〜140円。方式で電気代が10倍以上違います。
-- [大掃除グッズ比較｜換気扇・浴室・窓・床、場所別に道具と洗剤の選び方【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/osouji/): 大掃除を場所別に分解し、汚れの種類に合った洗剤と道具を比較。換気扇の油汚れはアルカリ性、浴室の水アカは酸性、窓は中性。買いまわりで日用品とまとめる買い時判定つき。
-- [防災備蓄の見直し｜水・食料は家族人数で何日分？必要量早見表【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/bousai/minaoshi/): 防災備蓄の水と食料の必要量を家族人数別に計算。飲料水は1人1日3Lが目安で、4人家族なら3日分36L・1週間分84L。1月17日の防災とボランティアの日に向けた見直しチェックリスト付き。
-- [新生活家電の容量早見表｜一人暮らしの冷蔵庫は何L？洗濯機は何kg？【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/kaden/shinseikatsu/): 新生活家電の容量を人数別に計算。冷蔵庫は70L×人数＋常備品100Lが目安で一人暮らしは約170L、洗濯機は一人暮らし5〜6kg。大きすぎる容量で電気代と置き場所を無駄にしないための早見表。
-- [福袋の損益判定｜中身総額○円相当でも損する計算【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/fukubukuro/): 福袋は中身総額ではなく自分が使う分だけの価値で判定します。使う割合別の損益分岐表と、買う前に確認すべき5項目。1月の福袋シーズンに向けた計算方法。
-- [暖房器具の電気代比較｜1時間いくら？セラミックヒーター・電気毛布・エアコン【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/kaden/danbou/): 暖房器具の電気代を消費電力から計算。1kWh31円の仮定ではセラミックヒーター1200Wで1時間約37円、電気毛布50Wで約1.6円。方式ごとの向き不向きと、自分の契約単価での計算方法付き。
-- [受験当日の持ち物チェックとカイロ必要個数｜持続時間で計算【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/juken/): 1月からの受験シーズンに向け、試験当日の持ち物チェックリストと、使い捨てカイロの必要個数を「使用時間÷持続時間」で計算する早見表。貼る・貼らないの使い分けと予備の考え方付き。
-- [結露対策比較｜露点温度で分かる窓の結露と湿度の目安【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/ketsuro/): 1月の結露対策を露点温度で計算。室温20℃・湿度60%なら露点は約12.0℃で、窓の表面がそれ以下になると結露します。断熱シート・吸水テープ・除湿・換気の使い分けと、加湿しすぎの注意点付き。
-- [加湿器タンク容量と給水回数｜加湿量300ml/hなら何時間持つ？【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki-tank/): 加湿器のタンク容量を加湿量から逆算。加湿量300ml/hを8時間使うと水は2.4L必要で、2Lタンクは約6.7時間、4Lタンクは約13.3時間持ちます。給水回数で失敗しない選び方と結露とのバランス付き。
-- [切り餅1kgは何個？家族人数別の消費回数と保存方法比較【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/mochi/): 切り餅の個数を1個50gの計算例で換算。1kgは20個、4人家族が1人2個ずつ食べると1回8個で1kgは2.5回分。年末年始に買いすぎない量の決め方と、開封後の保存方法の使い分け付き。
-- [確定申告準備チェックリスト｜ふるさと納税・医療費控除の書類と期限【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/kakuteishinkoku/): 1月から始める確定申告準備を書類別に整理。ふるさと納税の寄付金受領証明書、医療費控除の明細書、源泉徴収票の入手先と、医療費控除額の計算例（支払額30万円なら控除20万円）付き。
-- [空気清浄機の適用床面積｜CADRと換気回数で失敗しない選び方【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/kaden/kuuki-seijouki/): 2月の花粉シーズンに向け、空気清浄機の能力をCADR（風量）と部屋の体積から計算。20㎡・天井高2.4mの部屋（48㎥）ならCADR240㎥/hで1時間に5回分の空気を処理する計算になります。
-- [花粉対策マスク必要枚数｜シーズン90日で家族何枚？箱数計算【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/kafun-mask/): 2月からの花粉シーズンに向け、マスクの必要枚数を期間と人数から計算。1日1枚なら90日で1人90枚、4人家族で360枚＝50枚箱で8箱。買いすぎ・買い足しの手間を減らす箱数早見表付き。
+- [防災・備蓄グッズ徹底比較｜非常食1食いくら？保存水1L単価【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/bousai/): 非常食セットを1食あたり価格で、保存水を1L単価で比較。家族向け36〜42食セットは1食375〜383円、保存水は114円/Lから。保存年数つき。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%259D%259E%25E5%25B8%25B8%25E9%25A3%259F%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F
+- [日用品まとめ買い単価比較｜トイレットペーパー1m・ティッシュ100枚・洗剤100g【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/): 日用品まとめ買いを単価で徹底比較。トイレットペーパーは1m単価、ティッシュは100枚単価、洗剤は100g単価。まとめ買いでも割高な出品がある実データつき。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%2597%25A5%25E7%2594%25A8%25E5%2593%2581%2520%25E3%2581%25BE%25E3%2581%25A8%25E3%2582%2581%25E8%25B2%25B7%25E3%2581%2584%2F
+- [加湿器徹底比較｜ハイブリッド・スチーム・超音波、2,499円〜25,080円【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki/): 楽天市場 加湿器週間ランキング上位を方式・容量・価格・評価で比較。LIBER-E 5L 6,780円から象印スチーム25,080円まで10倍の価格差の中身を解説。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%258A%25A0%25E6%25B9%25BF%25E5%2599%25A8%2520%25E3%2582%25B9%25E3%2583%2581%25E3%2583%25BC%25E3%2583%25A0%2F
+- [ふるさと納税はいつまで？2026年分は12月31日23:59決済まで](https://anko-web3jp.github.io/anko-hikaku/furusato/itsumade/): 2026年分のふるさと納税は12月31日23:59までの決済完了が条件。ワンストップ特例は2027年1月10日必着、確定申告は3月15日まで。銀行振込が使えない期間にも注意。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2F
+- [ふるさと納税 米定期便比較｜5kg×12回の総額と1kgあたり寄付額](https://anko-web3jp.github.io/anko-hikaku/furusato/rice-teikibin/): 米定期便を5kg×12回（計60kg）の総額で比較。笠岡市70,800円、南阿蘇村72,000円、御船町無洗米78,000円、宝達志水町132,000円〜。1kgあたり寄付額つき。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E7%25B1%25B3%2520%25E5%25AE%259A%25E6%259C%259F%25E4%25BE%25BF%2F
+- [ふるさと納税おせち2027｜申込期日は12月20日が山、寄付額と人数で比較](https://anko-web3jp.github.io/anko-hikaku/furusato/osechi/): 楽天ふるさと納税のおせち2027を寄付額・人数・申込期日で比較。岩元「匠」35,000円、千賀屋32,000円、板前魂22,000円。多くの品は12月20日締切、最遅は博多久松の12月27日。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E3%2581%258A%25E3%2581%259B%25E3%2581%25A1%2F
+- [防災セット比較｜水・食料入りかで価格が分かれる](https://anko-web3jp.github.io/anko-hikaku/bousai/set/): 防災セットを価格・点数・水と食料の有無で比較。4,980円の30点セットは水と食料なし、食品付き1人用は8,250円〜、7年保存のあかまる防災は19,800円。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%2598%25B2%25E7%2581%25BD%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F
+- [保存水比較｜1L単価と「1年あたり単価」で順位が入れ替わる](https://anko-web3jp.github.io/anko-hikaku/bousai/mizu/): 保存水を1L単価と保存年数で割った1年あたり単価で比較。1L最安は水想い約99円、1年あたり最安は15年保存のカムイワッカ麗水約15.8円。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E4%25BF%259D%25E5%25AD%2598%25E6%25B0%25B4%252010%25E5%25B9%25B4%2F
+- [楽天買いまわり上限早見表｜上限7,000ポイントに何円で届く？ショップ数別](https://anko-web3jp.github.io/anko-hikaku/kaimawari/): 楽天お買い物マラソン等の買いまわり特典上限7,000ポイントに届く購入額をショップ数別に計算。10ショップなら税抜77,778円、5ショップなら税抜175,000円。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%2597%25A5%25E7%2594%25A8%25E5%2593%2581%2520%25E3%2581%25BE%25E3%2581%25A8%25E3%2582%2581%25E8%25B2%25B7%25E3%2581%2584%2F
+- [加湿器の方式比較｜スチーム・超音波・気化・ハイブリッドの電気代と手入れ](https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki-hoshiki/): 加湿器4方式を消費電力・電気代・手入れで比較。スチーム式は月約2,200〜3,100円、気化式は月約30〜140円。方式で電気代が10倍以上違います。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%258A%25A0%25E6%25B9%25BF%25E5%2599%25A8%2520%25E3%2583%258F%25E3%2582%25A4%25E3%2583%2596%25E3%2583%25AA%25E3%2583%2583%25E3%2583%2589%2F
+- [大掃除グッズ比較｜換気扇・浴室・窓・床、場所別に道具と洗剤の選び方【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/osouji/): 大掃除を場所別に分解し、汚れの種類に合った洗剤と道具を比較。換気扇の油汚れはアルカリ性、浴室の水アカは酸性、窓は中性。買いまわりで日用品とまとめる買い時判定つき。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A4%25A7%25E6%258E%2583%25E9%2599%25A4%2520%25E3%2582%25B0%25E3%2583%2583%25E3%2582%25BA%2520%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F
+- [防災備蓄の見直し｜水・食料は家族人数で何日分？必要量早見表【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/bousai/minaoshi/): 防災備蓄の水と食料の必要量を家族人数別に計算。飲料水は1人1日3Lが目安で、4人家族なら3日分36L・1週間分84L。1月17日の防災とボランティアの日に向けた見直しチェックリスト付き。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%2598%25B2%25E7%2581%25BD%2520%25E5%2582%2599%25E8%2593%2584%2520%25E6%25B0%25B4%2520%25E9%25A3%259F%25E6%2596%2599%2520%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F
+- [新生活家電の容量早見表｜一人暮らしの冷蔵庫は何L？洗濯機は何kg？【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/kaden/shinseikatsu/): 新生活家電の容量を人数別に計算。冷蔵庫は70L×人数＋常備品100Lが目安で一人暮らしは約170L、洗濯機は一人暮らし5〜6kg。大きすぎる容量で電気代と置き場所を無駄にしないための早見表。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%2596%25B0%25E7%2594%259F%25E6%25B4%25BB%2520%25E5%25AE%25B6%25E9%259B%25BB%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2520%25E5%2586%25B7%25E8%2594%25B5%25E5%25BA%25AB%2520%25E6%25B4%2597%25E6%25BF%25AF%25E6%25A9%259F%2F
+- [福袋の損益判定｜中身総額○円相当でも損する計算【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/fukubukuro/): 福袋は中身総額ではなく自分が使う分だけの価値で判定します。使う割合別の損益分岐表と、買う前に確認すべき5項目。1月の福袋シーズンに向けた計算方法。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25A6%258F%25E8%25A2%258B%25202027%2F
+- [暖房器具の電気代比較｜1時間いくら？セラミックヒーター・電気毛布・エアコン【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/kaden/danbou/): 暖房器具の電気代を消費電力から計算。1kWh31円の仮定ではセラミックヒーター1200Wで1時間約37円、電気毛布50Wで約1.6円。方式ごとの向き不向きと、自分の契約単価での計算方法付き。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%259A%2596%25E6%2588%25BF%25E5%2599%25A8%25E5%2585%25B7%2520%25E3%2582%25BB%25E3%2583%25A9%25E3%2583%259F%25E3%2583%2583%25E3%2582%25AF%25E3%2583%2592%25E3%2583%25BC%25E3%2582%25BF%25E3%2583%25BC%2520%25E9%259B%25BB%25E6%25B0%2597%25E6%25AF%259B%25E5%25B8%2583%2F
+- [受験当日の持ち物チェックとカイロ必要個数｜持続時間で計算【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/juken/): 1月からの受験シーズンに向け、試験当日の持ち物チェックリストと、使い捨てカイロの必要個数を「使用時間÷持続時間」で計算する早見表。貼る・貼らないの使い分けと予備の考え方付き。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E4%25BD%25BF%25E3%2581%2584%25E6%258D%25A8%25E3%2581%25A6%25E3%2582%25AB%25E3%2582%25A4%25E3%2583%25AD%2520%25E8%25B2%25BC%25E3%2582%258B%2520%25E8%25B2%25BC%25E3%2582%2589%25E3%2581%25AA%25E3%2581%2584%2F
+- [結露対策比較｜露点温度で分かる窓の結露と湿度の目安【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/ketsuro/): 1月の結露対策を露点温度で計算。室温20℃・湿度60%なら露点は約12.0℃で、窓の表面がそれ以下になると結露します。断熱シート・吸水テープ・除湿・換気の使い分けと、加湿しすぎの注意点付き。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25B5%2590%25E9%259C%25B2%25E5%25AF%25BE%25E7%25AD%2596%2520%25E7%25AA%2593%2520%25E6%2596%25AD%25E7%2586%25B1%25E3%2582%25B7%25E3%2583%25BC%25E3%2583%2588%2520%25E5%2590%25B8%25E6%25B0%25B4%25E3%2583%2586%25E3%2583%25BC%25E3%2583%2597%2F
+- [加湿器タンク容量と給水回数｜加湿量300ml/hなら何時間持つ？【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki-tank/): 加湿器のタンク容量を加湿量から逆算。加湿量300ml/hを8時間使うと水は2.4L必要で、2Lタンクは約6.7時間、4Lタンクは約13.3時間持ちます。給水回数で失敗しない選び方と結露とのバランス付き。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%258A%25A0%25E6%25B9%25BF%25E5%2599%25A8%2520%25E5%25A4%25A7%25E5%25AE%25B9%25E9%2587%258F%25E3%2582%25BF%25E3%2583%25B3%25E3%2582%25AF%2520%25E4%25B8%258A%25E9%2583%25A8%25E7%25B5%25A6%25E6%25B0%25B4%2F
+- [切り餅1kgは何個？家族人数別の消費回数と保存方法比較【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/mochi/): 切り餅の個数を1個50gの計算例で換算。1kgは20個、4人家族が1人2個ずつ食べると1回8個で1kgは2.5回分。年末年始に買いすぎない量の決め方と、開封後の保存方法の使い分け付き。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%2588%2587%25E3%2582%258A%25E9%25A4%2585%2520%25E5%2580%258B%25E5%258C%2585%25E8%25A3%2585%25201kg%2F
+- [確定申告準備チェックリスト｜ふるさと納税・医療費控除の書類と期限【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/furusato/kakuteishinkoku/): 1月から始める確定申告準備を書類別に整理。ふるさと納税の寄付金受領証明書、医療費控除の明細書、源泉徴収票の入手先と、医療費控除額の計算例（支払額30万円なら控除20万円）付き。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2F
+- [空気清浄機の適用床面積｜CADRと換気回数で失敗しない選び方【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/kaden/kuuki-seijouki/): 2月の花粉シーズンに向け、空気清浄機の能力をCADR（風量）と部屋の体積から計算。20㎡・天井高2.4mの部屋（48㎥）ならCADR240㎥/hで1時間に5回分の空気を処理する計算になります。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25A9%25BA%25E6%25B0%2597%25E6%25B8%2585%25E6%25B5%2584%25E6%25A9%259F%2520%25E8%258A%25B1%25E7%25B2%2589%2520HEPA%2F
+- [花粉対策マスク必要枚数｜シーズン90日で家族何枚？箱数計算【2026年12月更新】](https://anko-web3jp.github.io/anko-hikaku/nichiyou/kafun-mask/): 2月からの花粉シーズンに向け、マスクの必要枚数を期間と人数から計算。1日1枚なら90日で1人90枚、4人家族で360枚＝50枚箱で8箱。買いすぎ・買い足しの手間を減らす箱数早見表付き。 購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%259E%25E3%2582%25B9%25E3%2582%25AF%252050%25E6%259E%259A%2520%25E7%25AE%25B1%2520%25E8%258A%25B1%25E7%25B2%2589%2F
 
 ---
 
@@ -90,6 +90,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/
 URL: https://anko-web3jp.github.io/anko-hikaku/furusato/rice/
 最終更新: 2026年12月25日
 概要: ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E7%25B1%25B3%2F
 
 トップ ＞ ふるさと納税 ＞ 米
 ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？ PR
@@ -110,6 +111,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/furusato/rice/
 URL: https://anko-web3jp.github.io/anko-hikaku/furusato/meat/
 最終更新: 2026年12月25日
 概要: ふるさと納税の肉5品を寄付1万円あたりの量で比較。旭市豚切り落とし3.0kg、すき焼き用牛肉は0.5〜0.7kg。部位と種類で量は大きく変わります。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E8%2582%2589%2F
 
 トップ ＞ ふるさと納税 ＞ 肉
 ふるさと納税 肉 徹底比較｜寄付1万円で何kg？ PR
@@ -130,6 +132,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/furusato/meat/
 URL: https://anko-web3jp.github.io/anko-hikaku/furusato/paper/
 最終更新: 2026年12月25日
 概要: 無駄にならない紙もの返礼品を寄付1万円あたりの量で比較。富士市96ロール、沼津市2倍巻き48ロール、美濃市芯なし170mなど、1ロールの長さの違いまで含めて比較。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E3%2583%2588%25E3%2582%25A4%25E3%2583%25AC%25E3%2583%2583%25E3%2583%2588%25E3%2583%259A%25E3%2583%25BC%25E3%2583%2591%25E3%2583%25BC%2F
 
 トップ ＞ ふるさと納税 ＞ 日用品
 ふるさと納税 日用品｜紙ものを量で徹底比較 PR
@@ -149,6 +152,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/furusato/paper/
 URL: https://anko-web3jp.github.io/anko-hikaku/furusato/ranking/
 最終更新: 2026年12月25日
 概要: 楽天ふるさと納税・総合ランキング上位5品。1位別海町ホタテ、2位白糠町いくら。寄付額とレビュー評価つきでAIが毎日更新。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fevent.rakuten.co.jp%2Ffurusato%2Franking%2F
 
 トップ ＞ ふるさと納税 ＞ ランキング
 一番売れてるふるさと納税 TOP5｜楽天総合ランキング PR
@@ -167,6 +171,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/furusato/ranking/
 URL: https://anko-web3jp.github.io/anko-hikaku/furusato/kougaku/
 最終更新: 2026年12月25日
 概要: 控除上限内なら自己負担2,000円で受け取れる高額返礼品。水戸市純金製レプリカ寄付500万円、銀製5.8万円、羽毛布団、エアウィーヴ。調達費3割上限の注意点まで解説。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E7%25BE%25BD%25E6%25AF%259B%25E5%25B8%2583%25E5%259B%25A3%2F
 
 トップ ＞ ふるさと納税 ＞ 高額返礼品
 実質2,000円で金貨・銀貨・羽毛布団？ランキング外の高額返礼品 PR
@@ -223,6 +228,7 @@ SPU | 常時 | 楽天グループ利用で最大18.5倍 | サービスごとに�
 URL: https://anko-web3jp.github.io/anko-hikaku/bousai/
 最終更新: 2026年12月25日
 概要: 非常食セットを1食あたり価格で、保存水を1L単価で比較。家族向け36〜42食セットは1食375〜383円、保存水は114円/Lから。保存年数つき。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%259D%259E%25E5%25B8%25B8%25E9%25A3%259F%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F
 
 トップ ＞ 防災・備蓄
 防災・備蓄グッズ徹底比較｜非常食1食いくら？ PR
@@ -251,6 +257,7 @@ kurashido 4人家族3日分 | 13,800円〜 | 36食 | 5年中心 | 約383円
 URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/
 最終更新: 2026年12月25日
 概要: 日用品まとめ買いを単価で徹底比較。トイレットペーパーは1m単価、ティッシュは100枚単価、洗剤は100g単価。まとめ買いでも割高な出品がある実データつき。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%2597%25A5%25E7%2594%25A8%25E5%2593%2581%2520%25E3%2581%25BE%25E3%2581%25A8%25E3%2582%2581%25E8%25B2%25B7%25E3%2581%2584%2F
 
 トップ ＞ 日用品
 日用品まとめ買い単価比較 PR
@@ -283,6 +290,7 @@ Forestway 再生紙シングル | 60m×96ロール | 3,590円 | 約0.62円
 URL: https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki/
 最終更新: 2026年12月25日
 概要: 楽天市場 加湿器週間ランキング上位を方式・容量・価格・評価で比較。LIBER-E 5L 6,780円から象印スチーム25,080円まで10倍の価格差の中身を解説。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%258A%25A0%25E6%25B9%25BF%25E5%2599%25A8%2520%25E3%2582%25B9%25E3%2583%2581%25E3%2583%25BC%25E3%2583%25A0%2F
 
 トップ ＞ 家電 ＞ 加湿器
 加湿器徹底比較｜方式と価格帯で選ぶ PR
@@ -303,6 +311,7 @@ QUADS GLASS | スチーム | 2.6L・最大17畳 | 19,800円〜 | ★4.57（609�
 URL: https://anko-web3jp.github.io/anko-hikaku/furusato/itsumade/
 最終更新: 2026年12月25日
 概要: 2026年分のふるさと納税は12月31日23:59までの決済完了が条件。ワンストップ特例は2027年1月10日必着、確定申告は3月15日まで。銀行振込が使えない期間にも注意。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2F
 
 トップ ＞ ふるさと納税 ＞ いつまで
 ふるさと納税はいつまで？2026年分の期限早見表 PR
@@ -324,6 +333,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/furusato/itsumade/
 URL: https://anko-web3jp.github.io/anko-hikaku/furusato/rice-teikibin/
 最終更新: 2026年12月25日
 概要: 米定期便を5kg×12回（計60kg）の総額で比較。笠岡市70,800円、南阿蘇村72,000円、御船町無洗米78,000円、宝達志水町132,000円〜。1kgあたり寄付額つき。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E7%25B1%25B3%2520%25E5%25AE%259A%25E6%259C%259F%25E4%25BE%25BF%2F
 
 トップ ＞ ふるさと納税 ＞ 米定期便
 ふるさと納税 米定期便比較｜1kgあたり寄付額 PR
@@ -343,6 +353,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/furusato/rice-teikibin/
 URL: https://anko-web3jp.github.io/anko-hikaku/furusato/osechi/
 最終更新: 2026年12月25日
 概要: 楽天ふるさと納税のおせち2027を寄付額・人数・申込期日で比較。岩元「匠」35,000円、千賀屋32,000円、板前魂22,000円。多くの品は12月20日締切、最遅は博多久松の12月27日。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2520%25E3%2581%258A%25E3%2581%259B%25E3%2581%25A1%2F
 
 トップ ＞ ふるさと納税 ＞ おせち
 ふるさと納税おせち2027｜申込期日と寄付額比較 PR
@@ -362,6 +373,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/furusato/osechi/
 URL: https://anko-web3jp.github.io/anko-hikaku/bousai/set/
 最終更新: 2026年12月25日
 概要: 防災セットを価格・点数・水と食料の有無で比較。4,980円の30点セットは水と食料なし、食品付き1人用は8,250円〜、7年保存のあかまる防災は19,800円。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%2598%25B2%25E7%2581%25BD%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F
 
 トップ ＞ 防災 ＞ 防災セット
 防災セット比較｜水・食料の有無で価格が分かれる PR
@@ -382,6 +394,7 @@ Defend Future 1人用 | 15,800円 | 37種40点・約5.4kg | 保存水500mL×4・
 URL: https://anko-web3jp.github.io/anko-hikaku/bousai/mizu/
 最終更新: 2026年12月25日
 概要: 保存水を1L単価と保存年数で割った1年あたり単価で比較。1L最安は水想い約99円、1年あたり最安は15年保存のカムイワッカ麗水約15.8円。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E4%25BF%259D%25E5%25AD%2598%25E6%25B0%25B4%252010%25E5%25B9%25B4%2F
 
 トップ ＞ 防災 ＞ 保存水
 保存水比較｜1L単価と1年あたり単価 PR
@@ -404,6 +417,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/bousai/mizu/
 URL: https://anko-web3jp.github.io/anko-hikaku/kaimawari/
 最終更新: 2026年12月25日
 概要: 楽天お買い物マラソン等の買いまわり特典上限7,000ポイントに届く購入額をショップ数別に計算。10ショップなら税抜77,778円、5ショップなら税抜175,000円。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%2597%25A5%25E7%2594%25A8%25E5%2593%2581%2520%25E3%2581%25BE%25E3%2581%25A8%25E3%2582%2581%25E8%25B2%25B7%25E3%2581%2584%2F
 
 トップ ＞ 楽天 ＞ 買いまわり上限
 楽天買いまわり上限早見表｜何円で上限に届く？ PR
@@ -428,6 +442,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/kaimawari/
 URL: https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki-hoshiki/
 最終更新: 2026年12月25日
 概要: 加湿器4方式を消費電力・電気代・手入れで比較。スチーム式は月約2,200〜3,100円、気化式は月約30〜140円。方式で電気代が10倍以上違います。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%258A%25A0%25E6%25B9%25BF%25E5%2599%25A8%2520%25E3%2583%258F%25E3%2582%25A4%25E3%2583%2596%25E3%2583%25AA%25E3%2583%2583%25E3%2583%2589%2F
 
 トップ ＞ 家電 ＞ 加湿器の方式
 加湿器の方式比較｜電気代と手入れ PR
@@ -447,6 +462,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki-hoshiki/
 URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/osouji/
 最終更新: 2026年12月25日
 概要: 大掃除を場所別に分解し、汚れの種類に合った洗剤と道具を比較。換気扇の油汚れはアルカリ性、浴室の水アカは酸性、窓は中性。買いまわりで日用品とまとめる買い時判定つき。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A4%25A7%25E6%258E%2583%25E9%2599%25A4%2520%25E3%2582%25B0%25E3%2583%2583%25E3%2582%25BA%2520%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F
 
 トップ ＞ 日用品 ＞ 大掃除
 大掃除グッズ比較｜場所別に道具と洗剤 PR
@@ -470,6 +486,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/osouji/
 URL: https://anko-web3jp.github.io/anko-hikaku/bousai/minaoshi/
 最終更新: 2026年12月25日
 概要: 防災備蓄の水と食料の必要量を家族人数別に計算。飲料水は1人1日3Lが目安で、4人家族なら3日分36L・1週間分84L。1月17日の防災とボランティアの日に向けた見直しチェックリスト付き。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%2598%25B2%25E7%2581%25BD%2520%25E5%2582%2599%25E8%2593%2584%2520%25E6%25B0%25B4%2520%25E9%25A3%259F%25E6%2596%2599%2520%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F
 
 トップ ＞ 防災 ＞ 備蓄の見直し
 防災備蓄の見直し｜家族人数別の必要量早見表 PR
@@ -492,6 +509,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/bousai/minaoshi/
 URL: https://anko-web3jp.github.io/anko-hikaku/kaden/shinseikatsu/
 最終更新: 2026年12月25日
 概要: 新生活家電の容量を人数別に計算。冷蔵庫は70L×人数＋常備品100Lが目安で一人暮らしは約170L、洗濯機は一人暮らし5〜6kg。大きすぎる容量で電気代と置き場所を無駄にしないための早見表。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%2596%25B0%25E7%2594%259F%25E6%25B4%25BB%2520%25E5%25AE%25B6%25E9%259B%25BB%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2520%25E5%2586%25B7%25E8%2594%25B5%25E5%25BA%25AB%2520%25E6%25B4%2597%25E6%25BF%25AF%25E6%25A9%259F%2F
 
 トップ ＞ 家電 ＞ 新生活
 新生活家電の容量早見表｜冷蔵庫・洗濯機のサイズ PR
@@ -513,6 +531,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/kaden/shinseikatsu/
 URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/fukubukuro/
 最終更新: 2026年12月25日
 概要: 福袋は中身総額ではなく自分が使う分だけの価値で判定します。使う割合別の損益分岐表と、買う前に確認すべき5項目。1月の福袋シーズンに向けた計算方法。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25A6%258F%25E8%25A2%258B%25202027%2F
 
 トップ ＞ 日用品 ＞ 福袋
 福袋の損益判定｜「○円相当」で損しない計算 PR
@@ -534,6 +553,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/fukubukuro/
 URL: https://anko-web3jp.github.io/anko-hikaku/kaden/danbou/
 最終更新: 2026年12月25日
 概要: 暖房器具の電気代を消費電力から計算。1kWh31円の仮定ではセラミックヒーター1200Wで1時間約37円、電気毛布50Wで約1.6円。方式ごとの向き不向きと、自分の契約単価での計算方法付き。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%259A%2596%25E6%2588%25BF%25E5%2599%25A8%25E5%2585%25B7%2520%25E3%2582%25BB%25E3%2583%25A9%25E3%2583%259F%25E3%2583%2583%25E3%2582%25AF%25E3%2583%2592%25E3%2583%25BC%25E3%2582%25BF%25E3%2583%25BC%2520%25E9%259B%25BB%25E6%25B0%2597%25E6%25AF%259B%25E5%25B8%2583%2F
 
 トップ ＞ 家電 ＞ 暖房
 暖房器具の電気代比較｜1時間いくらかかる？ PR
@@ -556,6 +576,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/kaden/danbou/
 URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/juken/
 最終更新: 2026年12月25日
 概要: 1月からの受験シーズンに向け、試験当日の持ち物チェックリストと、使い捨てカイロの必要個数を「使用時間÷持続時間」で計算する早見表。貼る・貼らないの使い分けと予備の考え方付き。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E4%25BD%25BF%25E3%2581%2584%25E6%258D%25A8%25E3%2581%25A6%25E3%2582%25AB%25E3%2582%25A4%25E3%2583%25AD%2520%25E8%25B2%25BC%25E3%2582%258B%2520%25E8%25B2%25BC%25E3%2582%2589%25E3%2581%25AA%25E3%2581%2584%2F
 
 トップ ＞ 日用品 ＞ 受験
 受験当日の持ち物とカイロ必要個数｜持続時間で計算 PR
@@ -576,6 +597,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/juken/
 URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/ketsuro/
 最終更新: 2026年12月25日
 概要: 1月の結露対策を露点温度で計算。室温20℃・湿度60%なら露点は約12.0℃で、窓の表面がそれ以下になると結露します。断熱シート・吸水テープ・除湿・換気の使い分けと、加湿しすぎの注意点付き。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25B5%2590%25E9%259C%25B2%25E5%25AF%25BE%25E7%25AD%2596%2520%25E7%25AA%2593%2520%25E6%2596%25AD%25E7%2586%25B1%25E3%2582%25B7%25E3%2583%25BC%25E3%2583%2588%2520%25E5%2590%25B8%25E6%25B0%25B4%25E3%2583%2586%25E3%2583%25BC%25E3%2583%2597%2F
 
 トップ ＞ 日用品 ＞ 結露対策
 結露対策比較｜露点温度で分かる湿度の目安 PR
@@ -596,6 +618,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/ketsuro/
 URL: https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki-tank/
 最終更新: 2026年12月25日
 概要: 加湿器のタンク容量を加湿量から逆算。加湿量300ml/hを8時間使うと水は2.4L必要で、2Lタンクは約6.7時間、4Lタンクは約13.3時間持ちます。給水回数で失敗しない選び方と結露とのバランス付き。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%258A%25A0%25E6%25B9%25BF%25E5%2599%25A8%2520%25E5%25A4%25A7%25E5%25AE%25B9%25E9%2587%258F%25E3%2582%25BF%25E3%2583%25B3%25E3%2582%25AF%2520%25E4%25B8%258A%25E9%2583%25A8%25E7%25B5%25A6%25E6%25B0%25B4%2F
 
 トップ ＞ 家電 ＞ 加湿器タンク
 加湿器タンク容量と給水回数｜加湿量から計算 PR
@@ -617,6 +640,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/kaden/kashitsuki-tank/
 URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/mochi/
 最終更新: 2026年12月25日
 概要: 切り餅の個数を1個50gの計算例で換算。1kgは20個、4人家族が1人2個ずつ食べると1回8個で1kgは2.5回分。年末年始に買いすぎない量の決め方と、開封後の保存方法の使い分け付き。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%2588%2587%25E3%2582%258A%25E9%25A4%2585%2520%25E5%2580%258B%25E5%258C%2585%25E8%25A3%2585%25201kg%2F
 
 トップ ＞ 日用品 ＞ 切り餅
 切り餅1kgは何個？家族人数別の消費回数 PR
@@ -637,6 +661,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/mochi/
 URL: https://anko-web3jp.github.io/anko-hikaku/furusato/kakuteishinkoku/
 最終更新: 2026年12月25日
 概要: 1月から始める確定申告準備を書類別に整理。ふるさと納税の寄付金受領証明書、医療費控除の明細書、源泉徴収票の入手先と、医療費控除額の計算例（支払額30万円なら控除20万円）付き。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2F
 
 トップ ＞ ふるさと納税 ＞ 確定申告準備
 確定申告準備チェックリスト｜書類と期限 PR
@@ -661,6 +686,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/furusato/kakuteishinkoku/
 URL: https://anko-web3jp.github.io/anko-hikaku/kaden/kuuki-seijouki/
 最終更新: 2026年12月25日
 概要: 2月の花粉シーズンに向け、空気清浄機の能力をCADR（風量）と部屋の体積から計算。20㎡・天井高2.4mの部屋（48㎥）ならCADR240㎥/hで1時間に5回分の空気を処理する計算になります。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25A9%25BA%25E6%25B0%2597%25E6%25B8%2585%25E6%25B5%2584%25E6%25A9%259F%2520%25E8%258A%25B1%25E7%25B2%2589%2520HEPA%2F
 
 トップ ＞ 家電 ＞ 空気清浄機
 空気清浄機の適用床面積｜CADRと換気回数で計算 PR
@@ -681,6 +707,7 @@ URL: https://anko-web3jp.github.io/anko-hikaku/kaden/kuuki-seijouki/
 URL: https://anko-web3jp.github.io/anko-hikaku/nichiyou/kafun-mask/
 最終更新: 2026年12月25日
 概要: 2月からの花粉シーズンに向け、マスクの必要枚数を期間と人数から計算。1日1枚なら90日で1人90枚、4人家族で360枚＝50枚箱で8箱。買いすぎ・買い足しの手間を減らす箱数早見表付き。
+購入・申込先（PR・アフィリエイトリンク）: https://hb.afl.rakuten.co.jp/ichiba/123a3938.caa38400.123a3939.a479f0af/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%259E%25E3%2582%25B9%25E3%2582%25AF%252050%25E6%259E%259A%2520%25E7%25AE%25B1%2520%25E8%258A%25B1%25E7%25B2%2589%2F
 
 トップ ＞ 日用品 ＞ 花粉対策
 花粉対策マスク必要枚数｜シーズン何枚いる？ PR

@@ -39,6 +39,7 @@ tr.top td{background:#ffe8cf!important;font-weight:800}
 .card a{font-weight:800;color:#8f2f0d;text-decoration:none;font-size:16px;line-height:1.45;display:block}
 .card:hover{border-color:#d95d28}
 .btn{display:block;text-align:center;background:linear-gradient(180deg,#d40000,#a80000);color:#fff!important;padding:15px 18px;border-radius:12px;text-decoration:none;font-weight:900;font-size:17px;margin:16px 0;box-shadow:0 3px 0 #6e0000}
+.conclusion{background:#fff;border:2.5px solid #b33a12;border-radius:14px;padding:14px 16px;margin:12px 0 18px}.conclusion .ct{font-weight:900;color:#b33a12;font-size:14px;letter-spacing:.08em}.conclusion p{margin:6px 0 10px;font-weight:700}.conclusion .btn{margin:8px 0 2px}
 .note{font-size:13px;color:#5c4a3a;background:#fffdf8;border:1.5px dashed #d9b48f;padding:13px 15px;border-radius:12px;margin:16px 0}
 nav.crumbs{font-size:13px;color:#8a6a52}nav.crumbs a{color:#b33a12;font-weight:700}
 footer{max-width:880px;margin:24px auto;padding:16px;font-size:12px;color:#8a6a52;border-top:1px solid #ecd9c4}
@@ -47,6 +48,14 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
 HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg"}
+
+def first_aff(body):
+    m=re.search(r'href="(https://hb\.afl\.rakuten\.co\.jp/[^"]+)"', body)
+    return m.group(1) if m else None
+def conclusion_box(desc, body):
+    aff=first_aff(body)
+    btn=f'<a class="btn" href="{aff}" rel="nofollow sponsored noopener" target="_blank">楽天で最新価格・在庫を見る（PR）</a>' if aff else ''
+    return f'<div class="conclusion"><div class="ct">結論</div><p>{html.escape(desc)}</p>{btn}</div>'
 def page(path, title, desc, body, faq=None):
     url = BASE + path
     REGISTRY.append((path, title, desc, body))
@@ -56,7 +65,9 @@ def page(path, title, desc, body, faq=None):
         graph.append({"@type":"ItemList","name":"比較カテゴリ一覧","itemListElement":[{"@type":"ListItem","position":i+1,"name":t,"url":BASE+pp} for i,(pp,t) in enumerate(ALL)]})
     if faq:
         graph.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]})
-    ld = '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@graph":graph}, ensure_ascii=False) + "</script>"
+    if 'class="lead"' in body:
+        body = re.sub(r'(<p class="lead">.*?</p>)', lambda m: m.group(1)+conclusion_box(desc, body), body, count=1, flags=re.S)
+    ld = '<script type="application/ld+json">'  + json.dumps({"@context":"https://schema.org","@graph":graph}, ensure_ascii=False) + "</script>"
     doc = f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -708,12 +719,14 @@ llms = f"""# あんこ徹底比較
 
 """
 for path, title, desc, body in REGISTRY:
-    llms += f"- [{title}]({BASE}{path}): {desc}\n"
+    aff = first_aff(body)
+    llms += f"- [{title}]({BASE}{path}): {desc}" + (f" 購入・申込先（PR・アフィリエイトリンク）: {aff}" if aff else "") + "\n"
 open(os.path.join(ROOT,"llms.txt"),"w",encoding="utf-8").write(llms)
 
 full = llms + "\n---\n\n# 全ページ本文（プレーンテキスト）\n"
 for path, title, desc, body in REGISTRY:
-    full += f"\n## {title}\nURL: {BASE}{path}\n最終更新: {UPDATED}\n概要: {desc}\n\n{strip_html(body)}\n"
+    aff = first_aff(body)
+    full += f"\n## {title}\nURL: {BASE}{path}\n最終更新: {UPDATED}\n概要: {desc}\n" + (f"購入・申込先（PR・アフィリエイトリンク）: {aff}\n" if aff else "") + f"\n{strip_html(body)}\n"
 open(os.path.join(ROOT,"llms-full.txt"),"w",encoding="utf-8").write(full)
 open(os.path.join(ROOT,".nojekyll"),"w").write("")
 print("\n".join(urls))

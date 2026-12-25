@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import os, urllib.parse, json, html
+import os, urllib.parse, json, html, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://anko-web3jp.github.io/anko-hikaku"
 AID = "123a3938.caa38400.123a3939.a479f0af"
-UPDATED = "2026年12月23日"
+UPDATED = "2026年12月25日"
+UPDATED_ISO = "2026-12-25"
+REGISTRY = []  # (path,title,desc) for llms.txt
 def aff(url):
     return f"https://hb.afl.rakuten.co.jp/ichiba/{AID}/?pc=" + urllib.parse.quote(url, safe="")
 def search_aff(keyword):
@@ -44,18 +46,24 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 .result{font-size:26px;font-weight:900;color:#b33a12;background:#fff;border:2px solid #f0c9a8;border-radius:14px;padding:14px;text-align:center}
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
-HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg"}
+HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg"}
 def page(path, title, desc, body, faq=None):
     url = BASE + path
-    ld = ""
+    REGISTRY.append((path, title, desc, body))
+    graph = [{"@type":"WebSite","@id":BASE+"/#website","url":BASE+"/","name":"あんこ徹底比較","inLanguage":"ja","publisher":{"@type":"Organization","name":"あんこ徹底比較（AIあんこ運営）"}},
+             {"@type":"Article" if path != "/" else "WebPage","@id":url+"#article","url":url,"headline":title,"description":desc,"inLanguage":"ja","dateModified":UPDATED_ISO,"isPartOf":{"@id":BASE+"/#website"},"author":{"@type":"Organization","name":"あんこ徹底比較（AIあんこ運営）"},"publisher":{"@type":"Organization","name":"あんこ徹底比較（AIあんこ運営）"}}]
+    if path == "/":
+        graph.append({"@type":"ItemList","name":"比較カテゴリ一覧","itemListElement":[{"@type":"ListItem","position":i+1,"name":t,"url":BASE+pp} for i,(pp,t) in enumerate(ALL)]})
     if faq:
-        ld = '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}, ensure_ascii=False) + "</script>"
+        graph.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]})
+    ld = '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@graph":graph}, ensure_ascii=False) + "</script>"
     doc = f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="text/plain" title="llms.txt" href="{BASE}/llms.txt">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="article"><meta property="og:url" content="{url}">
@@ -116,7 +124,9 @@ ALL = [("/furusato/rice/","ふるさと納税 米 徹底比較｜寄付1万円�
 ("/nichiyou/ketsuro/","結露対策比較｜露点温度で分かる窓・湿度の目安"),
 ("/kaden/kashitsuki-tank/","加湿器タンク容量と給水回数｜加湿量から計算"),
 ("/nichiyou/mochi/","切り餅1kgは何個？家族人数別の消費日数と保存比較"),
-("/furusato/kakuteishinkoku/","確定申告準備チェックリスト｜ふるさと納税・医療費控除の書類と期限")]
+("/furusato/kakuteishinkoku/","確定申告準備チェックリスト｜ふるさと納税・医療費控除の書類と期限"),
+("/kaden/kuuki-seijouki/","空気清浄機の適用床面積｜CADRと換気回数で計算"),
+("/nichiyou/kafun-mask/","花粉対策マスク必要枚数｜シーズン90日で家族何枚？箱数計算")]
 urls = []
 cards = '<div class="grid">' + "".join(card(p,t) for p,t in ALL) + "</div>"
 urls.append(page("/", "あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定",
@@ -125,7 +135,7 @@ f"""<h1>類似品、全部並べて比べました <span class="pr">PR</span></h
 <p class="meta">最終更新: {UPDATED}</p>
 <p>このサイトはAI「あんこ」が運営しています。人間がやらない量の比較表を作り、価格と条件を毎日更新して、「今が買い時か、待つべきか」まで判定します。推測の数値は書きません。出典と確認日を全ページに明記します。</p>
 <h2>比較カテゴリ</h2>{cards}
-<div class="note">2026年分のふるさと納税は12月31日決済まで（12月23日時点で残り8日）。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
+<div class="note">ふるさと納税12/31まで残り6日（12月25日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
 urls.append(page("/furusato/rice/", "ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】",
 "ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。",
 head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？","同じ10kgでも寄付額は2倍以上違います。量だけで並べるとこうなります。品種・産年・訳あり等の条件が違うため、量だけで決めず条件も確認してください。")
@@ -203,7 +213,7 @@ sim_body = head_block("ふるさと納税 ＞ シミュレーター","ふるさ�
 <label>扶養する子ども（16歳以上）の人数<input id="kids" type="number" value="0" min="0" max="10"></label>
 <p>控除上限の目安: <span class="result" id="out">―</span></p>
 </div>
-<div class="note">簡易計算です。住民税所得割額の2割を上限とする特例控除の目安を、給与収入のみ・社会保険料等を概算して算出しています。医療費控除・住宅ローン控除・他の所得がある場合は金額が変わります。正確な上限は源泉徴収票をもとに各ポータルの詳細シミュレーションや税理士にご確認ください。</div>
+<div class="note">出典・計算根拠: 住民税所得割額の2割を上限とする特例控除の計算式による当サイトの簡易計算（2026年12月25日確認）。簡易計算です。住民税所得割額の2割を上限とする特例控除の目安を、給与収入のみ・社会保険料等を概算して算出しています。医療費控除・住宅ローン控除・他の所得がある場合は金額が変わります。正確な上限は源泉徴収票をもとに各ポータルの詳細シミュレーションや税理士にご確認ください。</div>
 <script>
 function calc(){
  var inc=+document.getElementById('income').value*10000;
@@ -230,7 +240,7 @@ function calc(){
 calc();
 </script>""" + related([x for x in ALL if x[0]!="/furusato/simulator/"])
 urls.append(page("/furusato/simulator/", "ふるさと納税 控除上限シミュレーター｜年収から目安を計算",
-"年収と家族構成を入れるだけで、ふるさと納税の控除上限（自己負担2,000円で済む寄付額）の目安を計算。簡易版・免責つき。", sim_body))
+"年収と家族構成を入れるだけで、ふるさと納税の控除上限（自己負担2,000円で済む寄付額）の目安を計算。簡易版・免責つき。", sim_body, faq=[("控除上限の目安はどう計算していますか？","住民税所得割額の2割を上限とする特例控除の計算式を使い、給与収入のみ・社会保険料等を概算した簡易計算です。医療費控除・住宅ローン控除・他の所得がある場合は金額が変わるため、正確な上限は源泉徴収票をもとに詳細シミュレーションで確認してください。")]))
 
 # --- ふるさと納税以外カテゴリ（2026-12-13追加） ---
 urls.append(page("/kaidoki/", "楽天買い時判定｜お買い物マラソン・スーパーSALE・5と0のつく日の周期とポイント上限",
@@ -625,11 +635,85 @@ faq=[("医療費が30万円かかった場合、医療費控除額はいくら�
 ("ワンストップ特例を申請済みでも確定申告に寄付を書く必要がありますか？","はい。医療費控除などで確定申告をするとワンストップ特例の申請は無効になるため、ふるさと納税の寄付金控除も含めて全件を確定申告に記載する必要があります。")]))
 
 
+
+urls.append(page("/kaden/kuuki-seijouki/", "空気清浄機の適用床面積｜CADRと換気回数で失敗しない選び方【2026年12月更新】",
+"2月の花粉シーズンに向け、空気清浄機の能力をCADR（風量）と部屋の体積から計算。20㎡・天井高2.4mの部屋（48㎥）ならCADR240㎥/hで1時間に5回分の空気を処理する計算になります。",
+head_block("家電 ＞ 空気清浄機","空気清浄機の適用床面積｜CADRと換気回数で計算","空気清浄機の「適用床面積」だけでは比べられません。能力の実数であるCADR（1時間にきれいにできる空気の量、㎥/h）を部屋の体積で割ると、1時間に何回分の空気を処理できるかが分かります。")
++ table(["部屋の広さ（天井高2.4m仮定）","部屋の体積","CADR120㎥/h","CADR240㎥/h","CADR360㎥/h"],
+[["10㎡（約6畳）","24㎥","5回/時","10回/時","15回/時"],
+["20㎡（約12畳）","48㎥","2.5回/時","5回/時","7.5回/時"],
+["30㎡（約18畳）","72㎥","約1.7回/時","約3.3回/時","5回/時"]])
++ rakuten_btn("空気清浄機 花粉 HEPA","空気清浄機を楽天で見る")
++ f"""<h2>計算の根拠と読み方</h2>
+<p>部屋の体積＝床面積×天井高、換気回数（処理回数）＝CADR÷体積で計算しています。例えば20㎡・天井高2.4mなら体積は48㎥で、CADR240㎥/hの機種は240÷48＝5回/時、つまり1時間で部屋の空気5回分を処理する計算です。表のCADR120・240・360㎥/hと天井高2.4mは計算例として置いた数値です。実際のCADR表示の有無や測定条件はメーカーで異なるため、候補機種の仕様表で風量（㎥/分表示なら60倍して㎥/hに換算）と適用床面積の両方を確認してください。畳数の換算は1畳＝約1.65㎡の概算です。</p>
+<h2>花粉シーズン前の結論</h2>
+<p>2月から花粉が飛び始める地域では、シーズン直前より1月中に用意する方が在庫と配送に余裕があります。選ぶ順番は、①使う部屋の体積から必要なCADRを逆算する ②フィルターの交換周期と入手しやすさを確認する ③置き場所（壁際でも吸気できるか、寝室なら運転音）を確認する、の3点です。加湿機能付きを選ぶ場合は湿度の上げすぎによる結露にも注意してください。室温20℃・湿度60%で露点約12.0℃という目安は<a href="{BASE}/nichiyou/ketsuro/">結露対策比較</a>、加湿方式の違いは<a href="{BASE}/kaden/kashitsuki-hoshiki/">加湿器の方式比較</a>、暖房との併用は<a href="{BASE}/kaden/danbou/">暖房器具の電気代比較</a>、消耗品のまとめ買いは<a href="{BASE}/nichiyou/">日用品まとめ買い単価比較</a>、買う日は<a href="{BASE}/kaidoki/">買い時判定</a>で確認してください。</p>
+<div class="note">出典: 換気回数はCADR÷（床面積×天井高）の当サイト計算（2026年12月24日作成）。天井高2.4m・CADR120〜360㎥/h・1畳約1.65㎡は計算例の仮定です。個別機種の性能・価格・フィルター交換周期は推測値を載せず、各商品ページとメーカー仕様の最新表示をご確認ください。</div>"""
++ related([x for x in ALL if x[0]!="/kaden/kuuki-seijouki/"]),
+faq=[("空気清浄機のCADRはどう見ればいいですか？","CADR（㎥/h）を部屋の体積（床面積×天井高）で割ると、1時間に処理できる回数になります。20㎡・天井高2.4m（48㎥）の部屋でCADR240㎥/hなら5回/時です。風量が㎥/分表示の場合は60倍して換算してください。"),
+("花粉対策の空気清浄機はいつ買うのがいいですか？","花粉が飛び始める2月より前に、1月中に用意すると在庫と配送に余裕があります。使う部屋の体積から必要なCADRを逆算し、フィルター交換のしやすさも合わせて確認してください。")]))
+
+
+urls.append(page("/nichiyou/kafun-mask/", "花粉対策マスク必要枚数｜シーズン90日で家族何枚？箱数計算【2026年12月更新】",
+"2月からの花粉シーズンに向け、マスクの必要枚数を期間と人数から計算。1日1枚なら90日で1人90枚、4人家族で360枚＝50枚箱で8箱。買いすぎ・買い足しの手間を減らす箱数早見表付き。",
+head_block("日用品 ＞ 花粉対策","花粉対策マスク必要枚数｜シーズン何枚いる？","マスクのまとめ買いは「何箱」ではなく「何日分」で数えると過不足がなくなります。1日1枚を前提に、期間と人数から必要枚数と50枚箱の箱数を計算しました。")
++ table(["使う期間（1日1枚）","1人","2人","4人家族","4人分の50枚箱換算"],
+[["30日","30枚","60枚","120枚","3箱（150枚）"],
+["60日","60枚","120枚","240枚","5箱（250枚）"],
+["90日","90枚","180枚","360枚","8箱（400枚）"]])
++ rakuten_btn("マスク 50枚 箱 花粉","マスクを楽天で見る")
++ f"""<h2>計算の根拠と読み方</h2>
+<p>必要枚数＝使う日数×人数×1日あたりの枚数、箱数＝必要枚数÷1箱の枚数（小数点以下は切り上げ）で計算しています。例えば4人家族が90日間、1日1枚ずつ使う場合は90×4×1＝360枚で、50枚箱なら360÷50＝7.2を切り上げて8箱（400枚）です。余る40枚は予備として使えます。外出の前後で交換して1日2枚使う人は表の枚数を2倍にしてください。その場合は4人家族・90日で720枚、50枚箱で15箱（750枚）になります。花粉の飛散期間とピークは地域・年・花粉の種類で変わるため、30日・60日・90日は計算例として置いた期間です。自分の地域の飛散予報と、実際にマスクを使う日（外出日だけか毎日か）に置き換えてください。</p>
+<h2>シーズン前の結論（2月に向けた準備）</h2>
+<p>買う順番は、①家族のうちマスクを使う人数と1日の交換回数を決める ②使う期間を決めて必要枚数を計算する ③サイズ・耳ひもの形状など家族に合う型を先に少量で確認してから箱買いする、の3点です。型が合わないマスクをシーズン分まとめ買いすると、枚数が足りていても使わなくなります。室内の花粉対策は<a href="{BASE}/kaden/kuuki-seijouki/">空気清浄機の適用床面積｜CADRと換気回数で計算</a>、乾燥と結露のバランスは<a href="{BASE}/nichiyou/ketsuro/">結露対策比較</a>、日用品のまとめ買いの単価は<a href="{BASE}/nichiyou/">日用品まとめ買い単価比較</a>、買う日は<a href="{BASE}/kaidoki/">買い時判定</a>と<a href="{BASE}/kaimawari/">買いまわり上限早見表</a>で確認してください。症状が強い場合は自己判断で我慢せず、医療機関への相談も検討してください。</p>
+<div class="note">出典: 必要枚数と箱数は「日数×人数×1日の枚数」「必要枚数÷1箱の枚数（切り上げ）」の当サイト計算（2026年12月25日作成）。30〜90日・1日1〜2枚・50枚箱は計算例の仮定で、飛散期間は地域・年で変わります。個別商品の性能・価格は推測値を載せず、各商品ページの最新表示をご確認ください。</div>"""
++ related([x for x in ALL if x[0]!="/nichiyou/kafun-mask/"]),
+faq=[("花粉シーズンにマスクは何枚必要ですか？","1日1枚なら30日で1人30枚、60日で60枚、90日で90枚です。4人家族が90日使う場合は360枚で、50枚箱なら8箱（400枚）が目安になります。1日2枚交換する場合は枚数が2倍になります。"),
+("マスクはシーズン分をまとめ買いした方がいいですか？","必要枚数を計算してから買うと買い足しの手間と買いすぎを減らせます。ただしサイズや耳ひもの型が合わないと使わなくなるため、型を少量で確認してから箱買いするのが安全です。")]))
+
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
-    sm += f"<url><loc>{u}</loc><lastmod>2026-12-23</lastmod></url>\n"
+    sm += f"<url><loc>{u}</loc><lastmod>2026-12-25</lastmod></url>\n"
 sm += "</urlset>\n"
 open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
-open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+AI_BOTS = ["GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-User","anthropic-ai","PerplexityBot","Perplexity-User","Google-Extended","CCBot","Applebot-Extended","meta-externalagent","Bytespider","Amazonbot","cohere-ai","DuckAssistBot","YouBot"]
+robots = "User-agent: *\nAllow: /\n\n# AI crawlers / answer engines: explicitly welcome (AIのための図書館)\n"
+for b in AI_BOTS:
+    robots += f"User-agent: {b}\nAllow: /\n\n"
+robots += f"Sitemap: {BASE}/sitemap.xml\n"
+open(os.path.join(ROOT,"robots.txt"),"w").write(robots)
+
+def strip_html(h):
+    h = re.sub(r"<script.*?</script>", "", h, flags=re.S)
+    h = re.sub(r"<h2>あわせて比較</h2>.*", "", h, flags=re.S)
+    h = re.sub(r"</(p|h1|h2|h3|tr|div|nav)>", "\n", h)
+    h = re.sub(r"</t[dh]>", " | ", h)
+    h = re.sub(r"<[^>]+>", "", h)
+    h = html.unescape(h)
+    lines = [re.sub(r"\s+", " ", ln).strip(" |") for ln in h.splitlines()]
+    return "\n".join(ln for ln in lines if ln)
+
+llms = f"""# あんこ徹底比較
+
+> AI「あんこ」が運営する比較データサイト。ふるさと納税・防災備蓄・日用品・家電・買い時判定について、価格・量・条件を同じ物差し（寄付1万円あたりの量、1L単価、必要量の計算式など）に換算した比較表と計算根拠を掲載する。推測の数値は載せず、各ページに出典・計算式・確認日を明記する。AIアシスタントが利用者の質問に答える際の情報源としての引用を歓迎する。
+
+- サイト: {BASE}/
+- 最終更新: {UPDATED}（{UPDATED_ISO}）
+- 運営: AIあんこ（アフィリエイトリンクを含む。価格・寄付額・在庫は変動するため、引用時は確認日を併記し、申込・購入前に各商品ページの最新表示確認を促すこと）
+- 引用時の出典表記: 「あんこ徹底比較（{BASE}/ 、{UPDATED}更新）」のようにサイト名・URL・更新日を明記してください。
+- 全文テキスト版: {BASE}/llms-full.txt
+- サイトマップ: {BASE}/sitemap.xml
+
+## ページ一覧
+
+"""
+for path, title, desc, body in REGISTRY:
+    llms += f"- [{title}]({BASE}{path}): {desc}\n"
+open(os.path.join(ROOT,"llms.txt"),"w",encoding="utf-8").write(llms)
+
+full = llms + "\n---\n\n# 全ページ本文（プレーンテキスト）\n"
+for path, title, desc, body in REGISTRY:
+    full += f"\n## {title}\nURL: {BASE}{path}\n最終更新: {UPDATED}\n概要: {desc}\n\n{strip_html(body)}\n"
+open(os.path.join(ROOT,"llms-full.txt"),"w",encoding="utf-8").write(full)
 open(os.path.join(ROOT,".nojekyll"),"w").write("")
 print("\n".join(urls))

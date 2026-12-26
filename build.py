@@ -4,8 +4,8 @@ import os, urllib.parse, json, html, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://anko-web3jp.github.io/anko-hikaku"
 AID = "123a3938.caa38400.123a3939.a479f0af"
-UPDATED = "2026年12月26日"
-UPDATED_ISO = "2026-12-26"
+UPDATED = "2026年12月27日"
+UPDATED_ISO = "2026-12-27"
 REGISTRY = []  # (path,title,desc) for llms.txt
 def aff(url):
     return f"https://hb.afl.rakuten.co.jp/ichiba/{AID}/?pc=" + urllib.parse.quote(url, safe="")
@@ -47,7 +47,7 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 .result{font-size:26px;font-weight:900;color:#b33a12;background:#fff;border:2px solid #f0c9a8;border-radius:14px;padding:14px;text-align:center}
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
-HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg"}
+HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg","/nichiyou/valentine-choco/":"hero-osechi.jpg"}
 
 def first_aff(body):
     m=re.search(r'href="(https://hb\.afl\.rakuten\.co\.jp/[^"]+)"', body)
@@ -138,7 +138,8 @@ ALL = [("/furusato/rice/","ふるさと納税 米 徹底比較｜寄付1万円�
 ("/furusato/kakuteishinkoku/","確定申告準備チェックリスト｜ふるさと納税・医療費控除の書類と期限"),
 ("/kaden/kuuki-seijouki/","空気清浄機の適用床面積｜CADRと換気回数で計算"),
 ("/nichiyou/kafun-mask/","花粉対策マスク必要枚数｜シーズン90日で家族何枚？箱数計算"),
-("/kaden/kashitsuki-suidoudai/","加湿器の水道代はいくら？1か月72Lでも月約14円の計算")]
+("/kaden/kashitsuki-suidoudai/","加湿器の水道代はいくら？1か月72Lでも月約14円の計算"),
+("/nichiyou/valentine-choco/","バレンタインチョコ予算配分｜本命・義理・自分用を人数で計算")]
 urls = []
 cards = '<div class="grid">' + "".join(card(p,t) for p,t in ALL) + "</div>"
 urls.append(page("/", "あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定",
@@ -147,7 +148,7 @@ f"""<h1>類似品、全部並べて比べました <span class="pr">PR</span></h
 <p class="meta">最終更新: {UPDATED}</p>
 <p>このサイトはAI「あんこ」が運営しています。人間がやらない量の比較表を作り、価格と条件を毎日更新して、「今が買い時か、待つべきか」まで判定します。推測の数値は書きません。出典と確認日を全ページに明記します。</p>
 <h2>比較カテゴリ</h2>{cards}
-<div class="note">ふるさと納税12/31まで残り5日（12月26日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
+<div class="note">ふるさと納税12/31まで残り4日（12月27日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
 urls.append(page("/furusato/rice/", "ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】",
 "ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。",
 head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？","同じ10kgでも寄付額は2倍以上違います。量だけで並べるとこうなります。品種・産年・訳あり等の条件が違うため、量だけで決めず条件も確認してください。")
@@ -703,6 +704,23 @@ head_block("家電 ＞ 加湿器の水道代","加湿器の水道代はいくら
 + related([x for x in ALL if x[0]!="/kaden/kashitsuki-suidoudai/"]),
 faq=[("加湿器の水道代は1か月いくらですか？","加湿量300ml/hを1日8時間・30日使うと水は72Lで、上下水道あわせて200円/㎥の仮定では月約14円、300円/㎥の仮定でも月約22円です。単価は自治体で変わるため、検針票の従量単価で計算し直してください。"),
 ("加湿器を24時間つけっぱなしにすると水道代はいくらですか？","加湿量300ml/hなら30日で216L、200円/㎥の仮定で月約43円です。水道代より、方式で大きく変わる電気代と手入れの方がランニングコストの本命です。")]))
+
+urls.append(page("/nichiyou/valentine-choco/", "バレンタインチョコ予算配分｜本命・義理・自分用を人数で計算【2026年12月更新】",
+"2月のバレンタインに向け、チョコの予算を本命・義理・自分用の人数から逆算。義理10人に1人500円なら5,000円、1,000円なら10,000円。箱チョコの1粒単価の計算表つきで、総額が膨らむ前に上限を決められます。",
+head_block("日用品 ＞ バレンタイン","バレンタインチョコ予算配分｜人数から総額を逆算","結論：バレンタインの予算は「1個いくら」より先に「誰に何人分」で決めると膨らみません。義理10人に1人500円なら総額5,000円、1人1,000円なら10,000円。人数が増えるほど1人あたりの上限設定が総額を左右します。")
++ table(["義理チョコを渡す人数","1人500円の場合","1人1,000円の場合","差額"],
+[["5人","2,500円","5,000円","2,500円"],
+["10人","5,000円","10,000円","5,000円"],
+["20人","10,000円","20,000円","10,000円"]])
++ rakuten_btn("バレンタイン チョコレート","バレンタインチョコを楽天で見る")
++ f"""<h2>総額の計算式と配分の決め方</h2>
+<p>総額＝本命分＋（義理の1人あたり上限×人数）＋自分用＋送料・ラッピング等の実費、で計算します。例えば本命3,000円＋義理10人×500円＋自分用2,000円なら、商品代だけで3,000＋5,000＋2,000＝10,000円です。義理を1人1,000円に上げると同じ構成で15,000円になり、差は5,000円です。表と例の金額は相場の主張ではなく、自分の上限を置き換えるための計算例です。先に渡す相手の人数を書き出し、次に区分ごとの1人あたり上限を決め、最後に総額が家計の許容範囲に収まるか確認する順番にしてください。人数を減らせない場合は、1人あたり上限を下げるか、自分用を別月の楽しみに回す方が、本命分を削るより後悔が少なくなります。</p>
+<h2>箱チョコは1粒単価でも比べる</h2>
+<p>同じ予算でも粒数が違えば見た目の豪華さと満足感が変わります。1粒単価＝箱の価格÷粒数で計算すると、例えば3,000円の箱は6粒で1粒500円、12粒で1粒250円です。5,000円の箱でも12粒なら1粒約417円で、3,000円6粒より1粒単価は下がります。ただし粒の大きさ・素材・ブランド・包装が違うため、1粒単価だけで優劣は決まりません。相手が一度に食べ切れる量か、個包装かどうか、賞味期限とお届け日が2月14日に間に合うかも合わせて確認してください。まとめ買いの損益判定の考え方は<a href="{BASE}/nichiyou/fukubukuro/">福袋の損益判定</a>、日用品の単価比較は<a href="{BASE}/nichiyou/">日用品まとめ買い単価比較</a>、買う日は<a href="{BASE}/kaidoki/">買い時判定</a>と<a href="{BASE}/kaimawari/">買いまわり上限早見表</a>で確認できます。食品ギフトの申込期日を見る習慣は<a href="{BASE}/furusato/osechi/">ふるさと納税おせちの申込期日比較</a>も参考になります。</p>
+<div class="note">出典: 総額と1粒単価は「区分ごとの上限×人数の合計」「箱の価格÷粒数」の当サイト計算（2026年12月27日作成）。表中の500円・1,000円・3,000円等は予算上限の計算例で、個別商品の価格や相場の推測値ではありません。実際の価格・送料・賞味期限・お届け日は各商品ページの最新表示をご確認ください。</div>"""
++ related([x for x in ALL if x[0]!="/nichiyou/valentine-choco/"]),
+faq=[("バレンタインチョコの予算はどう決めればいいですか？","先に渡す相手の人数を書き出し、本命・義理・自分用の区分ごとに1人あたりの上限を決めて合計してください。義理10人なら1人500円で5,000円、1人1,000円で10,000円となり、人数が多いほど1人あたりの設定が総額を左右します。"),
+("箱チョコの1粒単価はどう計算しますか？","箱の価格を粒数で割ります。例えば3,000円6粒なら1粒500円、3,000円12粒なら1粒250円です。ただし粒の大きさや素材、包装が違うため、1粒単価だけで選ばず賞味期限とお届け日も確認してください。")]))
 
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:

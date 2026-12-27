@@ -4,8 +4,8 @@ import os, urllib.parse, json, html, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://anko-web3jp.github.io/anko-hikaku"
 AID = "123a3938.caa38400.123a3939.a479f0af"
-UPDATED = "2026年12月27日"
-UPDATED_ISO = "2026-12-27"
+UPDATED = "2026年12月28日"
+UPDATED_ISO = "2026-12-28"
 REGISTRY = []  # (path,title,desc) for llms.txt
 def aff(url):
     return f"https://hb.afl.rakuten.co.jp/ichiba/{AID}/?pc=" + urllib.parse.quote(url, safe="")
@@ -47,7 +47,7 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 .result{font-size:26px;font-weight:900;color:#b33a12;background:#fff;border:2px solid #f0c9a8;border-radius:14px;padding:14px;text-align:center}
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
-HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg","/nichiyou/valentine-choco/":"hero-osechi.jpg"}
+HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg","/nichiyou/valentine-choco/":"hero-osechi.jpg","/nichiyou/hikkoshi-danboru/":"hero-nichiyou.jpg"}
 
 def first_aff(body):
     m=re.search(r'href="(https://hb\.afl\.rakuten\.co\.jp/[^"]+)"', body)
@@ -139,7 +139,8 @@ ALL = [("/furusato/rice/","ふるさと納税 米 徹底比較｜寄付1万円�
 ("/kaden/kuuki-seijouki/","空気清浄機の適用床面積｜CADRと換気回数で計算"),
 ("/nichiyou/kafun-mask/","花粉対策マスク必要枚数｜シーズン90日で家族何枚？箱数計算"),
 ("/kaden/kashitsuki-suidoudai/","加湿器の水道代はいくら？1か月72Lでも月約14円の計算"),
-("/nichiyou/valentine-choco/","バレンタインチョコ予算配分｜本命・義理・自分用を人数で計算")]
+("/nichiyou/valentine-choco/","バレンタインチョコ予算配分｜本命・義理・自分用を人数で計算"),
+("/nichiyou/hikkoshi-danboru/","引っ越し段ボール必要数｜荷物の総量から箱数を計算")]
 urls = []
 cards = '<div class="grid">' + "".join(card(p,t) for p,t in ALL) + "</div>"
 urls.append(page("/", "あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定",
@@ -148,7 +149,7 @@ f"""<h1>類似品、全部並べて比べました <span class="pr">PR</span></h
 <p class="meta">最終更新: {UPDATED}</p>
 <p>このサイトはAI「あんこ」が運営しています。人間がやらない量の比較表を作り、価格と条件を毎日更新して、「今が買い時か、待つべきか」まで判定します。推測の数値は書きません。出典と確認日を全ページに明記します。</p>
 <h2>比較カテゴリ</h2>{cards}
-<div class="note">ふるさと納税12/31まで残り4日（12月27日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
+<div class="note">ふるさと納税12/31まで残り3日（12月28日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
 urls.append(page("/furusato/rice/", "ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】",
 "ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。",
 head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？","同じ10kgでも寄付額は2倍以上違います。量だけで並べるとこうなります。品種・産年・訳あり等の条件が違うため、量だけで決めず条件も確認してください。")
@@ -721,6 +722,26 @@ head_block("日用品 ＞ バレンタイン","バレンタインチョコ予算
 + related([x for x in ALL if x[0]!="/nichiyou/valentine-choco/"]),
 faq=[("バレンタインチョコの予算はどう決めればいいですか？","先に渡す相手の人数を書き出し、本命・義理・自分用の区分ごとに1人あたりの上限を決めて合計してください。義理10人なら1人500円で5,000円、1人1,000円で10,000円となり、人数が多いほど1人あたりの設定が総額を左右します。"),
 ("箱チョコの1粒単価はどう計算しますか？","箱の価格を粒数で割ります。例えば3,000円6粒なら1粒500円、3,000円12粒なら1粒250円です。ただし粒の大きさや素材、包装が違うため、1粒単価だけで選ばず賞味期限とお届け日も確認してください。")]))
+
+urls.append(page("/nichiyou/hikkoshi-danboru/", "引っ越し段ボール必要数｜荷物の総量から箱数を計算【2026年12月更新】",
+"3月の引っ越しシーズンに向け、段ボールの必要数を荷物の総量から逆算。120サイズ（約60L）換算で荷物600Lなら10箱、1,800Lなら30箱、3,600Lなら60箱。予備1割と重い物は小さい箱、という配分まで計算できます。",
+head_block("日用品 ＞ 引っ越し","引っ越し段ボール必要数｜荷物の総量から箱数を計算","結論：段ボールの必要数は間取りの目安より、荷物の総量（L）を箱の容量で割る方が当たります。120サイズ（約50×40×30cm＝約60L）換算なら、荷物600Lで10箱、1,800Lで30箱、3,600Lで60箱。ここに予備1割を足して用意してください。")
++ table(["荷物の総量（計算例）","120サイズ約60L換算","予備1割込み（切り上げ）","想定の目安"],
+[["600L","10箱","11箱","単身・荷物少なめ"],
+["1,200L","20箱","22箱","単身〜2人"],
+["1,800L","30箱","33箱","2人暮らし"],
+["3,600L","60箱","66箱","家族世帯"]])
++ rakuten_btn("引っ越し 段ボール 120サイズ セット","引っ越し用段ボールを楽天で見る")
++ f"""<h2>計算の根拠と自分の荷物量の測り方</h2>
+<p>箱の容量（L）＝縦×横×高さ（cm）÷1,000、必要数＝荷物の総量÷箱の容量で計算しています。例えば120サイズの目安寸法50×40×30cmなら50×40×30÷1,000＝60Lで、荷物1,800Lなら1,800÷60＝30箱、予備1割を足すと33箱です。100サイズ（約40×30×30cm）は約36L、140サイズ（約60×45×35cm）は約94.5Lが同じ計算での容量です。自分の荷物総量は、収納棚やクローゼットを区画ごとに「幅×奥行×高さ」で測って合計すると概算できます。例えば幅90cm×奥行40cm×高さ180cmの棚1台分は90×40×180÷1,000＝648Lで、120サイズ約11箱分です。表の600〜3,600Lは計算例として置いた総量で、間取り別の平均を主張するものではありません。家具・家電そのものは箱に入らないため総量から除き、箱に入れる物だけを数えてください。</p>
+<h2>サイズ配分：重い物は小さい箱、軽い物は大きい箱</h2>
+<p>容量だけで揃えると、大きい箱に本や食器を詰めて持てない箱ができます。重さの目安として1箱15kgを上限に置くと、1冊300gの本なら50冊で15kgに達するため、本は100サイズ（約36L）に分ける方が安全です。逆に衣類・寝具・クッションなど軽くてかさばる物は140サイズ（約94.5L）で箱数を減らせます。配分の目安は、重い物（本・食器・工具）を小さい箱、雑貨・調理器具を120サイズ、衣類・寝具を大きい箱に振り分けることです。引っ越し業者から無料提供される箱数とサイズはプランで異なるため、不足分だけを買い足す前に、見積り時の提供条件を確認してください。3月は引っ越し需要が集中する時期のため、箱と緩衝材は直前より早めに用意する方が在庫と配送に余裕があります。</p>
+<h2>新生活の準備とあわせて確認</h2>
+<p>引っ越し先の家電容量は<a href="{BASE}/kaden/shinseikatsu/">新生活家電の容量早見表</a>、日用品のまとめ買い単価は<a href="{BASE}/nichiyou/">日用品まとめ買い単価比較</a>、退去前の掃除道具は<a href="{BASE}/nichiyou/osouji/">大掃除グッズ比較</a>、まとめ買いの損益判定は<a href="{BASE}/nichiyou/fukubukuro/">福袋の損益判定</a>、買う日は<a href="{BASE}/kaidoki/">買い時判定</a>と<a href="{BASE}/kaimawari/">買いまわり上限早見表</a>で確認してください。</p>
+<div class="note">出典: 箱の容量と必要数は「縦×横×高さ÷1,000」「荷物の総量÷箱の容量」の当サイト計算（2026年12月28日作成）。寸法（100サイズ約40×30×30cm・120サイズ約50×40×30cm・140サイズ約60×45×35cm）、荷物総量600〜3,600L、本1冊300g・1箱15kg上限は計算例の仮定です。実際の寸法・強度・価格・業者の無料提供条件は推測値を載せず、各商品ページと見積り条件の最新表示をご確認ください。</div>"""
++ related([x for x in ALL if x[0]!="/nichiyou/hikkoshi-danboru/"]),
+faq=[("引っ越しの段ボールは何箱必要ですか？","荷物の総量を箱の容量で割ると概算できます。120サイズ（約60L）換算では荷物600Lで10箱、1,800Lで30箱、3,600Lで60箱が目安で、予備1割を足して11箱・33箱・66箱を用意すると不足しにくくなります。"),
+("段ボールのサイズはどう使い分けますか？","重い物は小さい箱、軽くてかさばる物は大きい箱が基本です。1箱15kgを上限の目安にすると、1冊300gの本は50冊で15kgに達するため、本や食器は100サイズ、衣類や寝具は140サイズに分けると持ちやすくなります。")]))
 
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:

@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#1c1410;color:#fff6e8;
  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
-#c{position:fixed;inset:0;display:block;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .hud{position:fixed;z-index:10}
 #top{top:0;left:0;right:0;padding:8px 10px 4px;background:linear-gradient(180deg,rgba(24,14,8,.78),rgba(24,14,8,0));pointer-events:none}
 #topRow{display:flex;align-items:center;gap:8px}
@@ -1058,9 +1058,10 @@ function updateRoll(dt){
   }
   $('speedVal').textContent=Math.round(Math.abs(R.v)*3.6);
   // chase camera
-  const camTarget=new THREE.Vector3(R.x*0.55,R.y+4.7,-R.s+13.8);
+  const portrait=camera.aspect<0.75;
+  const camTarget=new THREE.Vector3(R.x*0.55,R.y+(portrait?5.8:4.7),-R.s+(portrait?16.5:13.8));
   camera.position.lerp(camTarget,1-Math.pow(0.0018,dt));
-  camera.lookAt(R.x*0.8,R.y+0.2,-R.s-11);
+  camera.lookAt(R.x*0.8,R.y+0.1,-R.s-(portrait?14:11));
   key.position.set(R.x+7,R.y+12,-R.s+6);
   key.target.position.set(R.x,R.y,-R.s);key.target.updateMatrixWorld();
 }
@@ -1339,7 +1340,8 @@ function addFoil(m){
 /* ---------- main loop ---------- */
 function resize(){
   const w=innerWidth,h=innerHeight;
-  renderer.setSize(w,h,false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setSize(w,h);
   camera.aspect=w/h;camera.updateProjectionMatrix();
 }
 addEventListener('resize',resize);resize();
@@ -1363,13 +1365,13 @@ function loop(now){
   }
   if(G.phase>=2&&G.phase<=4&&ballGroup){
     // gentle idle sway, camera framing by ball size
-    const targetDist=clamp(6.4+ballScale*2.2,7.2,11);
+    const targetDist=clamp(6.4+ballScale*2.2,7.2,11)*(camera.aspect<0.75?1.22:1);
     if(Math.abs(camDist-9.6)<0.01)camDist=targetDist;
     camera.position.lerp(new THREE.Vector3(0,2.7,camDist),1-Math.pow(0.01,dt));
     camera.lookAt(0,-0.15,0);
   }
   if(G.phase===1){
-    camera.position.lerp(new THREE.Vector3(0,2.9,10.4),1-Math.pow(0.01,dt));
+    camera.position.lerp(new THREE.Vector3(0,3.1,camera.aspect<0.75?11.8:10.4),1-Math.pow(0.01,dt));
     camera.lookAt(0,-0.55,0);
     if(foilSheet&&G.foilLen>0)foilSheet.rotation.z=Math.sin(G.time*2.2)*0.012;
   }

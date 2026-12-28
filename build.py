@@ -4,8 +4,8 @@ import os, urllib.parse, json, html, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://anko-web3jp.github.io/anko-hikaku"
 AID = "123a3938.caa38400.123a3939.a479f0af"
-UPDATED = "2026年12月28日"
-UPDATED_ISO = "2026-12-28"
+UPDATED = "2026年12月29日"
+UPDATED_ISO = "2026-12-29"
 REGISTRY = []  # (path,title,desc) for llms.txt
 def aff(url):
     return f"https://hb.afl.rakuten.co.jp/ichiba/{AID}/?pc=" + urllib.parse.quote(url, safe="")
@@ -47,7 +47,7 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 .result{font-size:26px;font-weight:900;color:#b33a12;background:#fff;border:2px solid #f0c9a8;border-radius:14px;padding:14px;text-align:center}
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
-HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg","/nichiyou/valentine-choco/":"hero-osechi.jpg","/nichiyou/hikkoshi-danboru/":"hero-nichiyou.jpg"}
+HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg","/nichiyou/valentine-choco/":"hero-osechi.jpg","/nichiyou/hikkoshi-danboru/":"hero-nichiyou.jpg","/kaden/joshitsuki/":"hero-kaden.jpg"}
 
 def first_aff(body):
     m=re.search(r'href="(https://hb\.afl\.rakuten\.co\.jp/[^"]+)"', body)
@@ -140,7 +140,8 @@ ALL = [("/furusato/rice/","ふるさと納税 米 徹底比較｜寄付1万円�
 ("/nichiyou/kafun-mask/","花粉対策マスク必要枚数｜シーズン90日で家族何枚？箱数計算"),
 ("/kaden/kashitsuki-suidoudai/","加湿器の水道代はいくら？1か月72Lでも月約14円の計算"),
 ("/nichiyou/valentine-choco/","バレンタインチョコ予算配分｜本命・義理・自分用を人数で計算"),
-("/nichiyou/hikkoshi-danboru/","引っ越し段ボール必要数｜荷物の総量から箱数を計算")]
+("/nichiyou/hikkoshi-danboru/","引っ越し段ボール必要数｜荷物の総量から箱数を計算"),
+("/kaden/joshitsuki/","除湿機の除湿量とタンク満水時間｜部屋干し何時間で乾く計算")]
 urls = []
 cards = '<div class="grid">' + "".join(card(p,t) for p,t in ALL) + "</div>"
 urls.append(page("/", "あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定",
@@ -149,7 +150,7 @@ f"""<h1>類似品、全部並べて比べました <span class="pr">PR</span></h
 <p class="meta">最終更新: {UPDATED}</p>
 <p>このサイトはAI「あんこ」が運営しています。人間がやらない量の比較表を作り、価格と条件を毎日更新して、「今が買い時か、待つべきか」まで判定します。推測の数値は書きません。出典と確認日を全ページに明記します。</p>
 <h2>比較カテゴリ</h2>{cards}
-<div class="note">ふるさと納税12/31まで残り3日（12月28日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
+<div class="note">ふるさと納税12/31まで残り2日（12月29日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
 urls.append(page("/furusato/rice/", "ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】",
 "ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。",
 head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？","同じ10kgでも寄付額は2倍以上違います。量だけで並べるとこうなります。品種・産年・訳あり等の条件が違うため、量だけで決めず条件も確認してください。")
@@ -742,6 +743,26 @@ head_block("日用品 ＞ 引っ越し","引っ越し段ボール必要数｜荷
 + related([x for x in ALL if x[0]!="/nichiyou/hikkoshi-danboru/"]),
 faq=[("引っ越しの段ボールは何箱必要ですか？","荷物の総量を箱の容量で割ると概算できます。120サイズ（約60L）換算では荷物600Lで10箱、1,800Lで30箱、3,600Lで60箱が目安で、予備1割を足して11箱・33箱・66箱を用意すると不足しにくくなります。"),
 ("段ボールのサイズはどう使い分けますか？","重い物は小さい箱、軽くてかさばる物は大きい箱が基本です。1箱15kgを上限の目安にすると、1冊300gの本は50冊で15kgに達するため、本や食器は100サイズ、衣類や寝具は140サイズに分けると持ちやすくなります。")]))
+
+
+urls.append(page("/kaden/joshitsuki/", "除湿機の除湿量とタンク満水時間｜部屋干し何時間で乾く計算【2026年12月更新】",
+"梅雨前の除湿機選びを除湿能力（L/日）から計算。洗濯物の水分が2Lなら除湿能力6L/日で8時間、10L/日で4.8時間、12L/日で4時間が目安。タンクが満水になるまでの時間も表で確認できます。",
+head_block("家電 ＞ 除湿機","除湿機の除湿量とタンク満水時間｜部屋干し何時間で乾く計算","結論：除湿機の「除湿能力○L/日」は、24時間で取り除ける水の量です。洗濯物に残る水分を2Lと置くと、除湿能力6L/日では約8時間、10L/日では約4.8時間、12L/日では約4時間で取り切る計算になります。畳数の表示だけでなく、この時間で比べると部屋干しに足りるかが分かります。")
++ table(["除湿能力（表示例）","1時間あたりの除湿量","洗濯物の水分2Lを取り切る時間","洗濯物の水分3Lを取り切る時間"],
+[["6L/日","0.25L/時","8時間","12時間"],
+["10L/日","約0.42L/時","4.8時間","7.2時間"],
+["12L/日","0.5L/時","4時間","6時間"]])
++ rakuten_btn("除湿機 衣類乾燥 部屋干し","除湿機を楽天で見る")
++ f"""<h2>計算の根拠と読み方</h2>
+<p>1時間あたりの除湿量＝除湿能力（L/日）÷24、取り切る時間＝洗濯物の水分（L）÷1時間あたりの除湿量で計算しています。例えば除湿能力10L/日なら10÷24＝約0.42L/時で、水分2Lなら2÷0.42＝約4.8時間です。表の除湿能力6・10・12L/日と洗濯物の水分2L・3Lは計算例として置いた数値です。実際の洗濯物の水分は衣類の素材・量・脱水の強さで変わり、除湿能力の測定条件も方式やメーカーで異なるため、カタログの数値は同じ条件で機種を比べる物差しとして使い、実際の乾く時間は部屋の広さ・室温・湿度・干し方で前後すると考えてください。ドアを閉めて干す部屋を小さく区切るほど、同じ能力でも効きやすくなります。</p>
+<h2>タンク満水時間もセットで見る</h2>
+<p>除湿能力が大きくてもタンクが小さいと、途中で満水になって止まります。満水までの時間＝タンク容量÷1時間あたりの除湿量で、例えば除湿能力10L/日（約0.42L/時）では、タンク2Lで約4.8時間、3Lで約7.2時間、4Lで約9.6時間です。夜に干して朝まで運転したい場合は、洗濯物の水分を取り切る時間よりタンク満水時間が短くないかを確認してください。連続排水に対応する機種は水捨ての手間が変わるため、設置場所に排水先があるかも合わせて確認がおすすめです。</p>
+<h2>梅雨前に決める順番</h2>
+<p>季節カレンダーでは5月の「梅雨前除湿・衣類乾燥」が需要期です。直前より前に用意すると在庫と配送に余裕があります。決める順番は、①部屋干しが主用途か、部屋の除湿が主用途か ②洗濯物の量から必要な除湿能力を上の表で逆算する ③タンク容量と満水時間、運転音、置き場所を確認する、の3点です。冬の結露対策と湿度の目安は<a href="{BASE}/nichiyou/ketsuro/">結露対策比較</a>、加湿側の方式と電気代は<a href="{BASE}/kaden/kashitsuki-hoshiki/">加湿器の方式比較</a>、空気清浄機の能力計算は<a href="{BASE}/kaden/kuuki-seijouki/">空気清浄機の適用床面積</a>、日用品のまとめ買い単価は<a href="{BASE}/nichiyou/">日用品まとめ買い単価比較</a>、買う日は<a href="{BASE}/kaidoki/">買い時判定</a>と<a href="{BASE}/kaimawari/">買いまわり上限早見表</a>で確認してください。</p>
+<div class="note">出典: 1時間あたりの除湿量・取り切る時間・タンク満水時間は「除湿能力÷24」「水分÷1時間あたりの除湿量」「タンク容量÷1時間あたりの除湿量」の当サイト計算（2026年12月29日作成）。除湿能力6〜12L/日、洗濯物の水分2〜3L、タンク2〜4Lは計算例の仮定です。個別機種の除湿能力の測定条件・性能・価格は推測値を載せず、各商品ページとメーカー仕様の最新表示をご確認ください。</div>"""
++ related([x for x in ALL if x[0]!="/kaden/joshitsuki/"]),
+faq=[("除湿能力10L/日の除湿機で部屋干しは何時間で乾きますか？","洗濯物に残る水分を2Lと置いた計算では、10L/日は1時間あたり約0.42Lを取り除くため、2÷0.42＝約4.8時間です。水分が3Lなら約7.2時間になります。実際の時間は室温・湿度・干し方・脱水の強さで変わります。"),
+("除湿機のタンク容量はどう選べばいいですか？","満水までの時間＝タンク容量÷1時間あたりの除湿量で確認してください。除湿能力10L/日ではタンク2Lで約4.8時間、3Lで約7.2時間、4Lで約9.6時間が目安です。夜通し運転したい場合は満水時間が運転時間より短くない容量が安心です。")]))
 
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:

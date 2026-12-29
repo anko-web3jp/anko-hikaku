@@ -31,11 +31,15 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 #progLabels{display:flex;justify-content:space-between;font-size:9px;color:#5c6a7d;margin-top:2px}
 #chartWrap{flex:1;position:relative;min-height:0;background:#0a0e14;border:1px solid #1e2735;border-radius:8px;overflow:hidden}
 #chart{position:absolute;inset:0;width:100%;height:100%;display:block}
-#telop{position:absolute;top:8px;left:0;right:0;background:linear-gradient(90deg,#c4002b,#ff3b5c);color:#fff;font-weight:900;font-size:clamp(13px,3.6vw,18px);padding:6px 10px;white-space:nowrap;overflow:hidden;display:none;z-index:5}
+#regimeBadge{position:absolute;top:8px;left:8px;z-index:5;font-size:11px;font-weight:900;letter-spacing:.08em;padding:3px 8px;border-radius:4px;background:rgba(22,28,38,.85);border:1px solid #2a3444;color:#8b98a9;pointer-events:none}
+#regimeBadge.bull{color:#00e676;border-color:#00e676}
+#regimeBadge.bear{color:#ff3b5c;border-color:#ff3b5c}
+#eventBanner{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:7;background:linear-gradient(90deg,#7a2b00,#c45000);border:1px solid #ff8a00;color:#fff;font-weight:900;font-size:clamp(12px,3.4vw,16px);padding:5px 14px;border-radius:6px;white-space:nowrap;display:none;pointer-events:none;box-shadow:0 0 18px rgba(255,138,0,.55)}
+#telop{position:absolute;top:38px;left:0;right:0;background:linear-gradient(90deg,#c4002b,#ff3b5c);color:#fff;font-weight:900;font-size:clamp(13px,3.6vw,18px);padding:6px 10px;white-space:nowrap;overflow:hidden;display:none;z-index:5}
 #telop span{display:inline-block;animation:scroll 4s linear}
 @keyframes scroll{from{transform:translateX(60%)}to{transform:translateX(-10%)}}
-#cutin{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:6;pointer-events:none}
-#cutin div{font-size:clamp(30px,9vw,54px);font-weight:900;color:#fff;text-shadow:0 0 24px #ffd54a,0 0 6px #ff8a00;transform:rotate(-4deg);animation:cut .9s ease-out}
+#cutin{position:absolute;left:0;right:0;top:13%;display:none;align-items:center;justify-content:center;z-index:6;pointer-events:none}
+#cutin div{font-size:clamp(28px,8.5vw,50px);font-weight:900;color:#fff;text-shadow:0 0 24px #ffd54a,0 0 6px #ff8a00;transform:rotate(-4deg);animation:cut .9s ease-out;white-space:nowrap}
 @keyframes cut{0%{transform:scale(2.4) rotate(-10deg);opacity:0}25%{transform:scale(1) rotate(-4deg);opacity:1}80%{opacity:1}100%{opacity:0}}
 #popup{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(24px,7vw,40px);font-weight:900;color:#00e676;text-shadow:0 2px 12px rgba(0,0,0,.7);display:none;z-index:6;pointer-events:none}
 #popup.pop{animation:pop 1.2s ease-out}
@@ -53,18 +57,20 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 .dotenSell{background:linear-gradient(180deg,#ff3b5c,#c4002b)}
 .dotenBuy{background:linear-gradient(180deg,#00c853,#009624)}
 #hint{text-align:center;font-size:11px;color:#5c6a7d;padding-top:4px}
-@media(max-height:620px){#hint{display:none}#equity{font-size:26px}#progLabels{display:none}}
+@media(max-height:620px){#hint{display:none}#equity{font-size:26px}#progLabels{display:none}#btnArea{height:64px;flex-basis:64px}}
+@media(max-height:430px){#equityWrap{display:flex;align-items:baseline;justify-content:center;gap:10px}#equity{font-size:24px}#progWrap{display:none}#subrow{font-size:11px}}
 #side h3{font-size:12px;letter-spacing:.15em;color:#8b98a9;border-bottom:1px solid #1e2735;padding-bottom:6px}
 .panel{background:#111824;border:1px solid #1e2735;border-radius:8px;padding:10px;font-size:13px;line-height:1.7;font-variant-numeric:tabular-nums}
 #hist{flex:1;overflow-y:auto;font-size:12px;line-height:1.9;font-variant-numeric:tabular-nums}
 #hist .plus{color:#00e676}#hist .minus{color:#ff3b5c}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-#card{background:linear-gradient(180deg,#141c28,#0d1219);border:1px solid #ffd54a;border-radius:16px;padding:22px;width:100%;max-width:400px;max-height:92dvh;overflow-y:auto;text-align:center;box-shadow:0 0 40px rgba(255,213,74,.3)}
-#card h2{font-size:24px;color:#ffd54a;margin-bottom:4px}
-#rank{font-size:20px;font-weight:900;margin:6px 0}
-#resultRows{text-align:left;font-size:15px;line-height:2;font-variant-numeric:tabular-nums;margin:10px 4px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+#card{background:linear-gradient(180deg,#141c28,#0d1219);border:1px solid #ffd54a;border-radius:16px;padding:18px 20px;width:100%;max-width:400px;max-height:94dvh;overflow-y:auto;text-align:center;box-shadow:0 0 40px rgba(255,213,74,.3)}
+#card h2{font-size:23px;color:#ffd54a;margin-bottom:2px}
+#rank{font-size:19px;font-weight:900;margin:4px 0}
+#invType{font-size:16px;font-weight:900;color:#4fc3f7;margin:2px 0 4px}
+#resultRows{text-align:left;font-size:14px;line-height:1.85;font-variant-numeric:tabular-nums;margin:8px 4px}
 #resultRows span{float:right;font-weight:800}
-.cardBtn{display:block;width:100%;padding:14px;margin-top:10px;border:none;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer}
+.cardBtn{display:block;width:100%;padding:13px;margin-top:9px;border:none;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer}
 #againBtn{background:linear-gradient(180deg,#ffd54a,#ff8a00);color:#3a2400}
 #shareBtn{background:#000;color:#fff;border:1px solid #333}
 </style>
@@ -79,6 +85,8 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
    <div id="progLabels"><span>100円</span><span>1万</span><span>100万</span><span>1億</span><span>100億</span><span>1兆円</span></div></div>
   <div id="chartWrap">
    <canvas id="chart"></canvas>
+   <div id="regimeBadge">RANGE</div>
+   <div id="eventBanner"></div>
    <div id="telop"><span>速報：謎の巨大買い（売り）殺到!!</span></div>
    <div id="cutin"><div id="cutinText">⚡ 神利確!! ×1.35</div></div>
    <div id="popup"></div>
@@ -88,16 +96,16 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
    <button class="btn" id="buyBtn">▲ BUY<small>買い</small></button>
    <button class="btn" id="sellBtn">▼ SELL<small>売り</small></button>
   </div>
-  <div id="hint">A/↑=BUY　D/↓=SELL　Space=利確｜連打は損！</div>
+  <div id="hint">A/↑=BUY　D/↓=SELL　Space=利確｜地合いに順張り＆連打は損！</div>
  </div>
  <div id="side">
   <h3>現在ポジション</h3><div class="panel" id="sidePos">ノーポジション</div>
-  <h3>神利確コンボ</h3><div class="panel" id="sideCombo">コンボ 0<br>神利確 0回</div>
+  <h3>戦績</h3><div class="panel" id="sideCombo">コンボ 0<br>神利確 0回</div>
   <h3>直近の取引履歴</h3><div class="panel" id="hist"></div>
  </div>
 </div>
 <div id="modal"><div id="card">
- <h2>🎉 1兆円達成!!</h2><div id="rank"></div>
+ <h2>🎉 1兆円達成!!</h2><div id="rank"></div><div id="invType"></div>
  <div id="resultRows"></div>
  <button class="cardBtn" id="againBtn">もう1回挑戦</button>
  <button class="cardBtn" id="shareBtn">結果をXでシェア</button>
@@ -105,15 +113,17 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const GOAL=1e12, LEV=1000, SPREAD=0.04;
+const GOAL=1e12, LEV=1000, SPREAD=0.15;
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 let balance=100, price=150.0, pos=null, trades=0, maxMult=1, combo=0, maxCombo=0, godCount=0;
 let startTime=null, elapsed=0, finished=false, lastAction=0, history=[];
 let best=parseFloat(lsGet("fxbest"))||null;
 let muted=lsGet("fxmute")==="1";
-let milestone=0;
+let milestone=0, nextSpreadHalf=false;
+let niceCutCount=0, eventWins=0, eventPlays=0, holdTimeSum=0, trendEntries=0, totalEntries=0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
+const clamp01=x=>Math.max(0,Math.min(1,x));
 function fmtYen(v){
  v=Math.max(0,v);
  if(v<10000) return Math.floor(v).toLocaleString("ja-JP")+"円";
@@ -129,8 +139,26 @@ function fmtTime(s){const m=Math.floor(s/60), sec=s-m*60;
  return String(m).padStart(2,"0")+":"+sec.toFixed(2).padStart(5,"0");}
 if(best)$("best").textContent=fmtTime(best);
 
+/* ---------- regime (地合い) ---------- */
+let regime="RANGE", regimeUntil=performance.now()+rnd(10000,18000);
+function updateRegime(now){
+ if(now<regimeUntil)return;
+ const opts=["BULL","BEAR","RANGE"].filter(r=>r!==regime);
+ regime=opts[Math.floor(Math.random()*opts.length)];
+ regimeUntil=now+rnd(10000,18000);
+ const b=$("regimeBadge");
+ b.textContent=regime+(regime==="BULL"?" ↗ 上昇相場":regime==="BEAR"?" ↘ 下落相場":" レンジ");
+ b.className=regime==="BULL"?"bull":regime==="BEAR"?"bear":"";
+ b.id="regimeBadge";
+}
+function regimeDrift(){return regime==="BULL"?0.000045:regime==="BEAR"?-0.000045:0;}
+function trendKind(dir){ // 1=順張り 0=レンジ -1=逆張り
+ if(regime==="RANGE")return 0;
+ return (regime==="BULL")===(dir>0)?1:-1;
+}
+
 /* ---------- audio ---------- */
-let AC=null, master=null, bgmTimer=null, step=0, nextStepTime=0;
+let AC=null, master=null, bgmTimer=null, step=0, nextStepTime=0, noiseBuf=null;
 function initAudio(){
  if(AC){if(AC.state==="suspended")AC.resume();return;}
  try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
@@ -138,6 +166,9 @@ function initAudio(){
  const comp=AC.createDynamicsCompressor();
  comp.threshold.value=-14; comp.ratio.value=8;
  master.connect(comp); comp.connect(AC.destination);
+ const len=AC.sampleRate; noiseBuf=AC.createBuffer(1,len,AC.sampleRate);
+ const d=noiseBuf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
  startBGM();
 }
 function tone(freq,dur,type,vol,when,slideTo){
@@ -150,14 +181,13 @@ function tone(freq,dur,type,vol,when,slideTo){
  o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.02);
 }
 function noiseHit(dur,vol,filterFreq,type,when){
- if(!AC||muted)return; const t=when||AC.currentTime;
- const len=Math.max(1,Math.floor(AC.sampleRate*dur)), buf=AC.createBuffer(1,len,AC.sampleRate);
- const d=buf.getChannelData(0); for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
- const src=AC.createBufferSource(); src.buffer=buf;
+ if(!AC||muted||!noiseBuf)return; const t=when||AC.currentTime;
+ const src=AC.createBufferSource(); src.buffer=noiseBuf; src.loop=true;
  const f=AC.createBiquadFilter(); f.type=type||"bandpass"; f.frequency.value=filterFreq; f.Q.value=0.9;
  const g=AC.createGain(); g.gain.setValueAtTime(vol,t);
  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
- src.connect(f); f.connect(g); g.connect(master); src.start(t);
+ src.connect(f); f.connect(g); g.connect(master);
+ src.start(t,Math.random()*0.5); src.stop(t+dur+0.02);
 }
 const CHORDS=[
  {root:55.00,tones:[220,261.63,329.63]},
@@ -196,6 +226,7 @@ function startBGM(){
  const spb=60/136/4;
  bgmTimer=setInterval(()=>{
   if(muted)return;
+  if(nextStepTime<AC.currentTime-0.3)nextStepTime=AC.currentTime+0.06; // tab-return: drop backlog
   while(nextStepTime<AC.currentTime+0.14){scheduleStep(step,nextStepTime);step++;nextStepTime+=spb;}
  },25);
 }
@@ -208,6 +239,8 @@ function seCash(big){[1318,1568,2093,2637].forEach((f,i)=>tone(f,0.28,"triangle"
 function seGod(){noiseHit(0.25,0.25,3000,"highpass");tone(2400,0.35,"sawtooth",0.12,0,300);
  [1046,1318,1568,2093,3136].forEach((f,i)=>tone(f,0.3,"square",0.08,AC?AC.currentTime+i*0.05:0));}
 function seWarn(){tone(620,0.3,"sawtooth",0.10,0,240);}
+function seShield(){tone(880,0.18,"triangle",0.16);tone(1174,0.22,"triangle",0.16,AC?AC.currentTime+0.09:0);
+ noiseHit(0.15,0.08,5000,"highpass");}
 function seFanfare(){[523,659,784,1046].forEach((f,i)=>tone(f,0.35,"triangle",0.18,AC?AC.currentTime+i*0.11:0));}
 $("muteBtn").textContent=muted?"🔇":"🔊";
 $("muteBtn").onclick=()=>{muted=!muted;lsSet("fxmute",muted?"1":"0");
@@ -215,116 +248,177 @@ $("muteBtn").onclick=()=>{muted=!muted;lsSet("fxmute",muted?"1":"0");
  if(master)master.gain.value=muted?0:0.8;
  if(!muted){initAudio();if(AC)nextStepTime=AC.currentTime+0.06;}};
 
-/* ---------- patterns: f(t)= favorable move fraction ---------- */
-function pickPattern(){
- const r=Math.random();
- if(r<0.20)return{kind:"jiwa",target:rnd(0.0025,0.0055),dur:rnd(2.2,3.0)};
- if(r<0.38)return{kind:"rocket",target:rnd(0.006,0.013),dur:rnd(1.2,1.8)};
- if(r<0.56)return{kind:"two",target:rnd(0.010,0.022),wait:rnd(1.0,1.5),dur:rnd(1.1,1.5)};
- if(r<0.72)return{kind:"damashi",target:rnd(0.012,0.025),dip:-rnd(0.00011,0.00026),dur:rnd(1.4,1.9)};
- if(r<0.88)return{kind:"half",peak:rnd(0.007,0.016),keep:rnd(0.3,0.5),dur:rnd(1.0,1.4)};
- if(r<0.96)return{kind:"hazure",target:-rnd(0.00045,0.00046),dur:rnd(2.6,3.4)};
- return{kind:"god",target:rnd(0.030,0.060),stage1:rnd(0.008,0.012),telopShown:false};
-}
-const easeOut=x=>1-Math.pow(1-x,3);
-const clamp01=x=>Math.max(0,Math.min(1,x));
-function patternMove(p,t){
- switch(p.kind){
-  case "jiwa":{const x=clamp01(t/p.dur);
-    return p.target*easeOut(x)-Math.sin(x*Math.PI*3)*0.00012*(1-x);}
-  case "rocket":{const x=clamp01(t/p.dur);
-    return p.target*(1-Math.pow(1-x,4));}
-  case "two":{if(t<p.wait)return 0.0003*Math.sin(t*7)* (t/p.wait) + 0.0002*(t/p.wait);
-    const x=clamp01((t-p.wait)/p.dur);
-    return 0.0002+(p.target-0.0002)*(1-Math.pow(1-x,4));}
-  case "damashi":{if(t<0.5)return p.dip*easeOut(t/0.5);
-    const x=clamp01((t-0.5)/p.dur);
-    return p.dip+(p.target-p.dip)*(1-Math.pow(1-x,4));}
-  case "half":{if(t<p.dur)return p.peak*(1-Math.pow(1-t/p.dur,4));
-    const peakRatio=1-SPREAD+LEV*p.peak;
-    const finalRatio=1+(peakRatio-1)*p.keep;
-    const finalF=(finalRatio-1+SPREAD)/LEV;
-    const x=clamp01((t-p.dur)/0.7);
-    return p.peak+(finalF-p.peak)*easeOut(x);}
-  case "hazure":{const x=clamp01(t/p.dur);
-    return p.target*(x*x*(3-2*x));}
-  case "god":{
-    if(t<1.0)return p.stage1*(1-Math.pow(1-t,4));
-    if(t<1.5)return p.stage1+Math.sin((t-1)*10)*0.0003;
-    if(t<2.4){const x=(t-1.5)/0.9;return p.stage1+(p.target*0.55-p.stage1)*easeOut(x);}
-    if(t<2.8)return p.target*0.55+Math.sin((t-2.4)*10)*0.0004;
-    const x=clamp01((t-2.8)/1.2);
-    return p.target*0.55+(p.target-p.target*0.55)*(1-Math.pow(1-x,4));}
+/* ---------- patterns: ratio(t) keyframes ----------
+   ratio = equity / entryBalance. Entry starts at 1-spread.
+   First ~1.0s is 助走 (small oscillation), breakout after 1.1s (S-curve). */
+function pickPattern(dir,spread){
+ const tk=trendKind(dir);
+ const winP=tk>0?0.82:tk<0?0.65:0.76;
+ const scale=tk>0?1.12:tk<0?0.8:1.0; // 順張りは大波、逆張りは控えめ
+ const s0=1-spread, run=rnd(0.9,1.1);
+ const up=m=>1+(m-1)*scale; // scaled peak multiplier
+ let kind, keys, lose=false;
+ if(Math.random()<winP){
+  const r=Math.random();
+  const godW=tk>0?0.09:tk<0?0.03:0.06;
+  if(r<0.26){kind="jiwa"; const pk=up(rnd(3.0,5.0)), tpk=rnd(2.5,4.0);
+   keys=[[0,s0],[run,s0+0.05],[run+0.9,1+(pk-1)*0.45],[tpk-0.6,1+(pk-1)*0.85],[tpk,pk],[tpk+1.2,pk*0.97]];}
+  else if(r<0.48){kind="rocket"; const pk=up(rnd(6,13)), tpk=rnd(2.2,3.0);
+   keys=[[0,s0],[run,s0+0.04],[1.7,1+(pk-1)*0.4],[tpk-0.4,1+(pk-1)*0.88],[tpk,pk],[tpk+1.0,pk*0.96]];}
+  else if(r<0.66){kind="two"; const pk=up(rnd(11,22)), tpk=rnd(4.0,5.0);
+   keys=[[0,s0],[run,s0+0.05],[2.2,1.5],[3.0,2.2],[tpk-0.7,1+(pk-1)*0.55],[tpk,pk],[tpk+1.0,pk*0.96]];}
+  else if(r<0.80){kind="damashi"; const pk=up(rnd(13,26)), tpk=rnd(3.2,4.2);
+   keys=[[0,s0],[run,s0-0.03],[run+0.45,rnd(0.65,0.75)],[run+1.1,1.6],[tpk-0.6,1+(pk-1)*0.6],[tpk,pk],[tpk+1.0,pk*0.95]];}
+  else if(r<1-godW){kind="half"; const pk=up(rnd(7,15)), tpk=rnd(2.6,3.6);
+   const fin=1+(pk-1)*rnd(0.3,0.5);
+   keys=[[0,s0],[run,s0+0.04],[1.9,1+(pk-1)*0.5],[tpk,pk],[tpk+0.55,fin],[tpk+1.6,fin*0.98]];}
+  else{kind="god"; const pk=up(rnd(28,55)), tpk=rnd(4.5,6.5), st1=up(rnd(4,7));
+   keys=[[0,s0],[run,s0+0.05],[2.0,st1],[2.5,st1*0.94],[3.6,1+(pk-1)*0.45],[tpk-0.8,1+(pk-1)*0.75],[tpk,pk],[tpk+1.2,pk*0.96]];}
+ }else{
+  lose=true;
+  if(Math.random()<0.55){kind="jiwaDown";
+   keys=[[0,s0],[run,s0+0.03],[2.0,0.78],[3.2,0.6],[4.6,0.45],[6.0,0.40]];}
+  else{kind="trap";
+   keys=[[0,s0],[run,s0+0.05],[1.9,rnd(1.3,1.8)],[2.5,0.95],[3.6,0.55],[5.0,0.32],[6.0,0.30]];}
  }
- return 0;
+ let peakRatio=-1, peakTime=0;
+ keys.forEach(k=>{if(k[1]>peakRatio){peakRatio=k[1];peakTime=k[0];}});
+ return {kind:kind,keys:keys,lose:lose,peakRatio:peakRatio,peakTime:peakTime,
+         end:keys[keys.length-1][0],telopShown:false};
 }
-function patternEnd(p){
- switch(p.kind){
-  case "two":return p.wait+p.dur;
-  case "damashi":return 0.5+p.dur;
-  case "half":return p.dur+0.7;
-  case "god":return 4.0;
-  default:return p.dur;
+const smooth=x=>x*x*(3-2*x);
+function patternRatio(p,t){
+ const keys=p.keys;
+ if(t>=p.end){ // range after wave
+  const last=keys[keys.length-1][1];
+  return last*(1+Math.sin(t*4.7)*0.012+Math.sin(t*11.3)*0.006);
  }
+ for(let i=1;i<keys.length;i++){
+  if(t<=keys[i][0]){
+   const t0=keys[i-1][0], r0=keys[i-1][1], t1=keys[i][0], r1=keys[i][1];
+   const x=clamp01((t-t0)/Math.max(0.001,t1-t0));
+   // S-curve acceleration after 助走
+   return r0+(r1-r0)*smooth(x);
+  }
+ }
+ return keys[keys.length-1][1];
+}
+
+/* ---------- economic indicator events ---------- */
+const EVENT_NAMES=["米雇用統計","CPI","FOMC"];
+let nextEventAt=null, eventIdx=0, eventFired=false;
+function scheduleEvent(now){nextEventAt=now+rnd(15000,22000);eventFired=false;}
+function updateEvent(now){
+ if(!startTime||finished)return;
+ if(nextEventAt===null){scheduleEvent(now);return;}
+ const remain=(nextEventAt-now)/1000, banner=$("eventBanner");
+ if(remain<=3&&remain>0){
+  banner.style.display="block";
+  banner.textContent="🔥 あと"+Math.ceil(remain)+"秒で"+EVENT_NAMES[eventIdx%3]+"発表!!";
+ }else if(remain<=0&&!eventFired){
+  eventFired=true;
+  banner.textContent="🔥 "+EVENT_NAMES[eventIdx%3]+"発表!!";
+  setTimeout(()=>banner.style.display="none",1600);
+  fireEvent(now);
+  eventIdx++; scheduleEvent(now);
+ }
+}
+function fireEvent(now){
+ shakeUntil=now+200; shakeAmp=3;
+ seWarn(); setTimeout(seFanfare,120);
+ if(!pos)return;
+ eventPlays++;
+ const tk=trendKind(pos.dir);
+ const winP=tk>0?0.8:tk<0?0.35:0.55;
+ const cur=equityRatio(), t=(now-pos.t0)/1000;
+ let target;
+ if(Math.random()<winP){target=Math.max(cur*1.5,rnd(15,45));eventWins++;pos.eventWin=true;}
+ else{target=rnd(0.35,0.5);pos.eventLose=true;}
+ // override trajectory from now: jump over 0.7s, then range
+ pos.pat={kind:"event",lose:target<1,peakRatio:Math.max(target,cur),
+   peakTime:t+0.7,end:t+1.8,telopShown:true,
+   keys:[[0,cur],[0.0001,cur]]};
+ pos.eventFrom={t:t,ratio:cur,target:target};
+ burst(40);
 }
 
 /* ---------- position ---------- */
 function equityRatio(){
  if(!pos)return 1;
  const move=pos.dir*(price/pos.entry-1);
- return Math.max(0.5, 1-SPREAD+LEV*move);
+ return Math.max(0.3, 1-pos.spread+LEV*move);
 }
 function equity(){return pos?pos.entryBalance*equityRatio():balance;}
 function coolOK(){const now=performance.now();
  if(now-lastAction<250)return false; lastAction=now; return true;}
 function openPosition(dir){
  if(finished||pos||!coolOK())return;
+ doOpen(dir);
+}
+function doOpen(dir){
  initAudio();
- if(!startTime)startTime=performance.now();
- pos={dir:dir,entry:price,entryBalance:balance,t0:performance.now(),
-      pat:pickPattern(),peakRatio:1-SPREAD,warned:false};
+ if(!startTime){startTime=performance.now();scheduleEvent(startTime);}
+ const spread=nextSpreadHalf?SPREAD/2:SPREAD;
+ nextSpreadHalf=false;
+ totalEntries++; if(trendKind(dir)>0)trendEntries++;
+ pos={dir:dir,entry:price,entryBalance:balance,t0:performance.now(),spread:spread,
+      pat:pickPattern(dir,spread),warned:false,eventFrom:null};
  tickPitch=0; seOrder(); renderButtons();
 }
 function closePosition(dotenDir){
  if(finished||!pos||!coolOK())return;
+ settle(dotenDir);
+}
+function settle(dotenDir){
+ const now=performance.now();
  const ratio=equityRatio(), profit=pos.entryBalance*(ratio-1);
+ const hold=(now-pos.t0)/1000; holdTimeSum+=hold;
  let bonus=1, isGod=false;
- if(profit>0&&pos.peakRatio>1.5&&(ratio-1)>=0.85*(pos.peakRatio-1)){
+ const peakExcess=pos.pat.peakRatio-1;
+ if(profit>0&&peakExcess>0.5&&(ratio-1)>=0.88*peakExcess&&
+    Math.abs(hold-pos.pat.peakTime)<=0.6){
   isGod=true; combo++; maxCombo=Math.max(maxCombo,combo); godCount++;
   bonus=Math.min(2.0,1.25+0.10*combo); // 1.35,1.45,1.55...
  }
  if(!isGod)combo=0;
+ // ナイス損切り
+ let niceCut=false;
+ if(profit<0&&ratio>=0.75&&(pos.pat.lose||pos.eventLose)){
+  niceCut=true; niceCutCount++; nextSpreadHalf=true;
+ }
  const finalBalance=pos.entryBalance+profit*bonus;
  const mult=finalBalance/pos.entryBalance;
  maxMult=Math.max(maxMult,mult); trades++;
  history.unshift({dir:pos.dir,profit:finalBalance-pos.entryBalance,mult:mult,god:isGod});
- balance=finalBalance; pos=null;
+ balance=finalBalance;
+ const wasPos=pos; pos=null;
  $("tradeCount").textContent=trades;
  showPopup(fmtSigned(history[0].profit)+"!!",
            history[0].profit>=0?"#00e676":"#ff3b5c");
- if(isGod){showCutin("⚡ 神利確!! ×"+bonus.toFixed(2));seGod();burst(70);}
+ if(isGod){showCutin("⚡ 神利確!! ×"+bonus.toFixed(2));seGod();burst(70);
+   shakeUntil=now+180;shakeAmp=2.5;}
+ else if(niceCut){showCutin("🛡️ ナイス損切り！次スプレッド半減");seShield();}
  else if(history[0].profit>0)seCash(mult>=8);
  else seWarn();
  renderButtons(); renderSide();
- if(dotenDir)openPositionForce(dotenDir);
+ if(dotenDir&&!finished)doOpen(dotenDir);
+ return wasPos;
 }
-function openPositionForce(dir){ // doten: bypass cooldown already consumed
- if(finished||pos)return;
- pos={dir:dir,entry:price,entryBalance:balance,t0:performance.now(),
-      pat:pickPattern(),peakRatio:1-SPREAD,warned:false};
- tickPitch=0; seOrder(); renderButtons();
-}
+let popupTimer=null, cutinTimer=null, telopTimer=null;
 function showPopup(text,color){
  const el=$("popup"); el.textContent=text; el.style.color=color;
  el.style.display="block"; el.classList.remove("pop"); void el.offsetWidth;
- el.classList.add("pop"); setTimeout(()=>el.style.display="none",1250);
+ el.classList.add("pop");
+ clearTimeout(popupTimer);
+ popupTimer=setTimeout(()=>el.style.display="none",1250);
 }
 function showCutin(text){
  const el=$("cutin"); $("cutinText").textContent=text;
  el.style.display="flex";
  const inner=el.firstElementChild; inner.style.animation="none"; void inner.offsetWidth;
  inner.style.animation="";
- setTimeout(()=>el.style.display="none",950);
+ clearTimeout(cutinTimer);
+ cutinTimer=setTimeout(()=>el.style.display="none",950);
 }
 function renderButtons(){
  const area=$("btnArea");
@@ -342,70 +436,95 @@ function renderButtons(){
  }
 }
 function renderSide(){
- $("sideCombo").innerHTML="コンボ "+combo+"<br>神利確 "+godCount+"回";
+ $("sideCombo").innerHTML="コンボ "+combo+"<br>神利確 "+godCount+"回"+
+  "<br>ナイス損切り "+niceCutCount+"回<br>指標ギャンブル成功 "+eventWins+"回";
  $("hist").innerHTML=history.slice(0,30).map(h=>
   (h.dir>0?"BUY ":"SELL ")+'<span class="'+(h.profit>=0?"plus":"minus")+'">'+
   fmtSigned(h.profit)+"</span> ×"+h.mult.toFixed(2)+(h.god?" ⚡":"")).join("<br>");
 }
 document.addEventListener("keydown",e=>{
  if(e.repeat)return;
- if(e.key==="a"||e.key==="A"||e.key==="ArrowUp"){pos?closePosition(1):openPosition(1);}
- else if(e.key==="d"||e.key==="D"||e.key==="ArrowDown"){pos?closePosition(-1):openPosition(-1);}
+ if(e.key==="a"||e.key==="A"||e.key==="ArrowUp"){
+  if(pos&&pos.dir>0)return; // 同方向は無視
+  pos?closePosition(1):openPosition(1);}
+ else if(e.key==="d"||e.key==="D"||e.key==="ArrowDown"){
+  if(pos&&pos.dir<0)return;
+  pos?closePosition(-1):openPosition(-1);}
  else if(e.key===" "){e.preventDefault();if(pos)closePosition(0);}
 });
 
 /* ---------- candles & price sim ---------- */
-let candles=[], candleStart=performance.now(), particles=[], shake=0;
+let candles=[], candleStart=performance.now(), particles=[];
+let shakeUntil=0, shakeAmp=0;
 let viewMin=149.7, viewMax=150.3, noise=0, nextTick=0, lastPrice=price;
 function newCandle(){candles.push({o:price,h:price,l:price,c:price,v:0});
  if(candles.length>80)candles.shift(); candleStart=performance.now();}
-for(let i=0;i<30;i++){price+=rnd(-0.012,0.012);
- candles.push({o:price,h:price+Math.abs(rnd(0,0.03)),l:price-Math.abs(rnd(0,0.03)),
-               c:price+rnd(-0.02,0.02),v:rnd(0.4,2.2)});price=candles[candles.length-1].c;}
+for(let i=0;i<30;i++){
+ const o=price; price+=rnd(-0.012,0.012); const c=price+rnd(-0.01,0.01);
+ candles.push({o:o,h:Math.max(o,c)+Math.abs(rnd(0,0.02)),
+               l:Math.min(o,c)-Math.abs(rnd(0,0.02)),c:c,v:rnd(0.4,2.2)});
+ price=c;
+}
 newCandle();
 function burst(n){
  for(let i=0;i<n;i++)particles.push({x:Math.random(),y:Math.random()*0.6,
   vx:rnd(-0.25,0.25),vy:rnd(-0.5,-0.05),life:1,
   col:["#ffd54a","#00e676","#ff3b5c","#4fc3f7","#fff"][i%5]});
 }
-function simTick(now,dt){
- // irregular micro ticks
+function simTick(now){
  if(now>=nextTick){
   nextTick=now+rnd(30,140);
-  noise+=rnd(-0.00004,0.00004); noise*=0.82;
+  noise+=rnd(-0.00002,0.00002); noise*=0.82;
+  let volBoost=1;
   if(pos){
    const t=(now-pos.t0)/1000, p=pos.pat;
-   let f=patternMove(p,t);
-   if(f>0){const r=clamp01((t-0.15)/0.85); f*=r*r*(3-2*r);} // spread recovery: instant doten spam loses
-   if(t>patternEnd(p))f+=Math.sin(t*5.3)*0.00006+Math.sin(t*13.7)*0.00003; // range
-   f=Math.max(-0.00046,f);
-   price=pos.entry*(1+pos.dir*(f+noise));
-   if(p.kind==="god"&&!p.telopShown&&t>=1.5){
+   let ratio;
+   if(pos.eventFrom){
+    const ef=pos.eventFrom, x=clamp01((t-ef.t)/0.7);
+    ratio=ef.ratio+(ef.target-ef.ratio)*(1-Math.pow(1-x,3));
+    if(x>=1)ratio=ef.target*(1+Math.sin(t*4.7)*0.012);
+    volBoost=4;
+   }else{
+    ratio=patternRatio(p,t);
+    // 助走中は小刻みな上下動
+    if(t<1.1)ratio+=Math.sin(t*17)*0.012+Math.sin(t*29)*0.007;
+    else ratio+=noise*300; // 微細な揺れ（ratio換算±0.02程度）
+    // ピーク直前の予兆：出来高急増
+    if(Math.abs(t-p.peakTime)<0.5&&p.peakRatio>2)volBoost=3.5;
+   }
+   ratio=Math.max(0.3,ratio);
+   const f=(ratio-1+pos.spread)/LEV;
+   price=pos.entry*(1+pos.dir*f);
+   if(p.kind==="god"&&!p.telopShown&&t>=2.1){
     p.telopShown=true;
     $("telop").firstElementChild.textContent=
       "速報：謎の巨大"+(pos.dir>0?"買い":"売り")+"殺到!!";
     $("telop").style.display="block";
-    setTimeout(()=>$("telop").style.display="none",4200);
-    seFanfare(); shake=Math.max(shake,5);
+    clearTimeout(telopTimer);
+    telopTimer=setTimeout(()=>$("telop").style.display="none",4200);
+    seFanfare(); shakeUntil=now+200; shakeAmp=3; burst(30);
    }
-   if((p.kind==="damashi"||p.kind==="hazure")&&!pos.warned&&equityRatio()<0.88){
+   if((p.lose||p.kind==="damashi")&&!pos.warned&&equityRatio()<0.8){
     pos.warned=true; seWarn();
    }
+   var curVolBoost=volBoost;
   }else{
-   price*=1+rnd(-0.00006,0.00006)+noise*0.3;
+   price*=1+regimeDrift()+rnd(-0.00005,0.00005)+noise*0.3;
+   var curVolBoost=1;
   }
   const c=candles[candles.length-1];
   c.c=price; c.h=Math.max(c.h,price); c.l=Math.min(c.l,price);
-  c.v+=Math.abs(price-lastPrice)*30+Math.random()*0.02;
-  if(pos&&Math.abs(price-lastPrice)>0.012){
-   shake=Math.max(shake,Math.min(7,Math.abs(price-lastPrice)*260));
-   if(Math.random()<0.5)burst(3);
+  // ピーク予兆：ヒゲが伸びる
+  if(pos&&Math.abs((now-pos.t0)/1000-pos.pat.peakTime)<0.5&&pos.pat.peakRatio>2){
+   const wick=Math.abs(price)*0.00035;
+   if(pos.dir>0)c.h=Math.max(c.h,price+wick); else c.l=Math.min(c.l,price-wick);
   }
-  if(pos&&now%180<40)seTick(price>lastPrice=== (pos.dir>0));
+  c.v+=(Math.abs(price-lastPrice)*30+Math.random()*0.02)*curVolBoost;
+  if(pos&&Math.random()<0.3)burst(2);
+  if(pos&&now%180<40)seTick(price>lastPrice===(pos.dir>0));
   lastPrice=price;
  }
  if(now-candleStart>700)newCandle();
- if(pos)pos.peakRatio=Math.max(pos.peakRatio,equityRatio());
 }
 
 /* ---------- chart ---------- */
@@ -421,7 +540,7 @@ new ResizeObserver(resizeCanvas).observe($("chartWrap"));
 resizeCanvas();
 function sma(arr,n,i){if(i<n-1)return null;let s=0;
  for(let j=i-n+1;j<=i;j++)s+=arr[j].c;return s/n;}
-function draw(){
+function draw(now){
  ctx.setTransform(DPR,0,0,DPR,0,0);
  ctx.fillStyle="#0a0e14"; ctx.fillRect(0,0,CW,CH);
  const axisW=56, volH=Math.min(44,CH*0.12), timeH=16;
@@ -431,29 +550,26 @@ function draw(){
  vis.forEach(c=>{lo=Math.min(lo,c.l);hi=Math.max(hi,c.h);vmax=Math.max(vmax,c.v);});
  if(pos){lo=Math.min(lo,pos.entry);hi=Math.max(hi,pos.entry);}
  const pad=(hi-lo)*0.16+0.01; lo-=pad; hi+=pad;
- // expand instantly, shrink smoothly
- if(lo<viewMin)viewMin=lo; else viewMin+=(lo-viewMin)*0.03;
- if(hi>viewMax)viewMax=hi; else viewMax+=(hi-viewMax)*0.03;
+ if(lo<viewMin)viewMin=lo; else viewMin+=(lo-viewMin)*0.10;
+ if(hi>viewMax)viewMax=hi; else viewMax+=(hi-viewMax)*0.10;
  const Y=p=>plotH-(p-viewMin)/(viewMax-viewMin)*plotH;
+ const slot=plotW/28, bw=Math.max(3,slot*0.62);
+ const x0=plotW-slot*vis.length;
+ // --- shaken layer (plot area only; price axis never shakes) ---
  ctx.save();
- if(shake>0.2){ctx.translate(rnd(-shake,shake),rnd(-shake,shake));shake*=0.86;}
- // grid + price axis
+ ctx.beginPath(); ctx.rect(0,0,plotW,CH); ctx.clip();
+ if(now<shakeUntil)ctx.translate(rnd(-shakeAmp,shakeAmp),rnd(-shakeAmp,shakeAmp));
  ctx.font="10px sans-serif"; ctx.textAlign="left";
  for(let i=0;i<=5;i++){
   const p=viewMin+(viewMax-viewMin)*i/5, y=Y(p);
   ctx.strokeStyle="rgba(120,140,170,0.16)"; ctx.setLineDash([2,4]);
   ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(plotW,y);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle="#8b98a9"; ctx.fillText(p.toFixed(3),plotW+4,Math.max(11,Math.min(plotH-3,y+3)));
  }
- const slot=plotW/28, bw=Math.max(3,slot*0.62);
- const x0=plotW-slot*vis.length;
- // volume
  vis.forEach((c,i)=>{
   const x=x0+slot*i+slot/2, h=(c.v/vmax)*volH;
   ctx.fillStyle=c.c>=c.o?"rgba(0,230,118,0.35)":"rgba(255,59,92,0.35)";
   ctx.fillRect(x-bw/2,CH-timeH-h,bw,h);
  });
- // candles
  vis.forEach((c,i)=>{
   const x=x0+slot*i+slot/2, up=c.c>=c.o, col=up?"#00e676":"#ff3b5c";
   const big=Math.abs(c.c-c.o)>0.09;
@@ -464,7 +580,6 @@ function draw(){
   ctx.fillRect(x-bw/2,y1,bw,Math.max(1.6,y2-y1));
   ctx.shadowBlur=0;
  });
- // SMA
  [[5,"#ffd54a"],[20,"#4fc3f7"]].forEach(([n,col])=>{
   ctx.strokeStyle=col;ctx.lineWidth=1.2;ctx.beginPath();let started=false;
   vis.forEach((c,i)=>{
@@ -474,7 +589,6 @@ function draw(){
    if(!started){ctx.moveTo(x,Y(v));started=true;}else ctx.lineTo(x,Y(v));
   });ctx.stroke();
  });
- // entry line + P/L tag
  if(pos){
   const y=Y(pos.entry), ratio=equityRatio(), pl=pos.entryBalance*(ratio-1);
   ctx.strokeStyle=pos.dir>0?"#00e676":"#ff3b5c";ctx.setLineDash([6,4]);ctx.lineWidth=1.4;
@@ -487,32 +601,36 @@ function draw(){
   ctx.fillRect(6,Math.max(4,y-22),w,18);
   ctx.fillStyle="#fff";ctx.fillText(label,12,Math.max(4,y-22)+13);
  }
- // current price line + tag
  const cy=Y(price);
  ctx.strokeStyle="rgba(230,237,243,0.5)";ctx.setLineDash([3,3]);
  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(plotW,cy);ctx.stroke();ctx.setLineDash([]);
- ctx.fillStyle=price>=candles[candles.length-1].o?"#009624":"#c4002b";
- ctx.fillRect(plotW+1,cy-9,axisW-2,18);
- ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";
- ctx.fillText(price.toFixed(3),plotW+5,cy+4);
- // time axis
- ctx.fillStyle="#5c6a7d";ctx.font="9px sans-serif";
- const now=new Date();
- for(let i=0;i<4;i++){
-  const d=new Date(now.getTime()-(3-i)*20000);
-  ctx.fillText(String(d.getHours()).padStart(2,"0")+":"+
-    String(d.getMinutes()).padStart(2,"0")+":"+
-    String(d.getSeconds()).padStart(2,"0"),plotW*i/4+4,CH-4);
- }
- // particles
  particles=particles.filter(p=>p.life>0);
  particles.forEach(p=>{
   p.x+=p.vx*0.016;p.y+=p.vy*0.016;p.vy+=0.55*0.016;p.life-=0.012;
   ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.col;
-  ctx.fillRect(p.x*CW,p.y*CH,5,8);
+  ctx.fillRect(p.x*plotW,p.y*CH,5,8);
  });
  ctx.globalAlpha=1;
  ctx.restore();
+ // --- unshaken layer: price axis + time axis ---
+ ctx.font="10px sans-serif"; ctx.textAlign="left";
+ for(let i=0;i<=5;i++){
+  const p=viewMin+(viewMax-viewMin)*i/5, y=Y(p);
+  ctx.fillStyle="#8b98a9";
+  ctx.fillText(p.toFixed(3),plotW+4,Math.max(11,Math.min(plotH-3,y+3)));
+ }
+ ctx.fillStyle=price>=candles[candles.length-1].o?"#009624":"#c4002b";
+ ctx.fillRect(plotW+1,cy-9,axisW-2,18);
+ ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";
+ ctx.fillText(price.toFixed(3),plotW+5,cy+4);
+ ctx.fillStyle="#5c6a7d";ctx.font="9px sans-serif";
+ const nowD=new Date();
+ for(let i=0;i<4;i++){
+  const d=new Date(nowD.getTime()-(3-i)*20000);
+  ctx.fillText(String(d.getHours()).padStart(2,"0")+":"+
+    String(d.getMinutes()).padStart(2,"0")+":"+
+    String(d.getSeconds()).padStart(2,"0"),plotW*i/4+4,CH-4);
+ }
 }
 
 /* ---------- main loop / HUD ---------- */
@@ -522,26 +640,48 @@ function checkMilestone(eq){
   const el=$("equity");el.classList.remove("flash");void el.offsetWidth;
   el.classList.add("flash"); seFanfare(); burst(50);}
 }
+function investorType(){
+ const avgHold=trades?holdTimeSum/trades:0;
+ const trendRate=totalEntries?trendEntries/totalEntries:0;
+ const scores=[
+  ["指標ギャンブラー",eventWins*2],
+  ["天井狙撃手",godCount*1.2],
+  ["損切りマスター",niceCutCount*1.5],
+  ["順張りの鬼",trendRate>=0.75&&totalEntries>=8?3.5:0],
+  ["握力ゴリラ",avgHold>=4?3:avgHold>=3.2?1.5:0]];
+ scores.sort((a,b)=>b[1]-a[1]);
+ return scores[0][1]>=2?scores[0][0]:"バランス型トレーダー";
+}
 function finish(){
+ // 最後の1トレードを記録してからリザルト
+ if(pos)settle(0);
  finished=true; elapsed=(performance.now()-startTime)/1000;
- balance=equity(); pos=null; renderButtons();
+ renderButtons();
  $("posInfo").innerHTML="<b>1兆円達成！</b>";
- burst(220); shake=9; seFanfare(); setTimeout(seCash,250,true);
+ burst(220); shakeUntil=performance.now()+200; shakeAmp=3;
+ seFanfare(); setTimeout(seCash,250,true);
  const isBest=!best||elapsed<best;
  if(isBest){best=elapsed;lsSet("fxbest",String(best));$("best").textContent=fmtTime(best);}
  let rank,title;
- if(elapsed<40){rank="S";title="世界経済の支配者";}
- else if(elapsed<55){rank="A";title="神の相場師";}
- else if(elapsed<75){rank="B";title="億トレーダー";}
+ if(elapsed<35){rank="S";title="世界経済の支配者";}
+ else if(elapsed<50){rank="A";title="神の相場師";}
+ else if(elapsed<70){rank="B";title="億トレーダー";}
  else{rank="C";title="成り上がり投資家";}
+ const type=investorType();
+ const avgHold=trades?(holdTimeSum/trades):0;
  $("rank").textContent="ランク "+rank+"「"+title+"」";
+ $("invType").textContent="投資家タイプ："+type;
  $("resultRows").innerHTML=
   "クリアタイム<span>"+fmtTime(elapsed)+"</span><br>"+
   "総トレード回数<span>"+trades+"回</span><br>"+
   "最大単発倍率<span>×"+maxMult.toFixed(2)+"</span><br>"+
   "神利確<span>"+godCount+"回（最大"+maxCombo+"コンボ）</span><br>"+
+  "ナイス損切り<span>"+niceCutCount+"回</span><br>"+
+  "指標ギャンブル成功<span>"+eventWins+"回</span><br>"+
+  "平均保有時間<span>"+avgHold.toFixed(1)+"秒</span><br>"+
   "自己ベスト<span>"+fmtTime(best)+(isBest?" ★更新":"")+"</span>";
- window._shareText="100円から1兆円、"+fmtTime(elapsed)+"で達成！ ランク"+rank+"「"+title+"」 #レバ1000倍FX";
+ window._shareText="100円から1兆円、"+fmtTime(elapsed)+"で達成！ ランク"+rank+"「"+title+
+  "」投資家タイプ【"+type+"】 #レバ1000倍FX";
  setTimeout(()=>{$("modal").style.display="flex";},1000);
 }
 $("againBtn").onclick=()=>location.reload();
@@ -550,17 +690,17 @@ $("shareBtn").onclick=()=>{
   encodeURIComponent(window._shareText||"")+"&url="+encodeURIComponent(location.href);
  window.open(url,"_blank");
 };
-let lastFrame=performance.now();
 function loop(now){
- const dt=Math.min(0.05,(now-lastFrame)/1000); lastFrame=now;
  if(!finished){
-  simTick(now,dt);
+  updateRegime(now);
+  updateEvent(now);
+  simTick(now);
   if(startTime)elapsed=(now-startTime)/1000;
   const eq=equity();
   checkMilestone(eq);
   if(startTime&&eq>=GOAL)finish();
  }
- draw();
+ draw(now);
  const eq=finished?balance:equity();
  $("equity").textContent=fmtYen(eq);
  $("timer").textContent=fmtTime(elapsed);
@@ -576,13 +716,17 @@ function loop(now){
   if(cs)cs.textContent=fmtSigned(pl);
   $("sidePos").innerHTML=(pos.dir>0?"BUY":"SELL")+" @ "+pos.entry.toFixed(3)+
    "<br>建玉 "+fmtYen(pos.entryBalance)+"<br>含み損益 "+fmtSigned(pl)+
-   "<br>倍率 ×"+ratio.toFixed(2);
+   "<br>倍率 ×"+ratio.toFixed(2)+"<br>地合い "+regime;
  }else if(!finished){
-  $("posInfo").textContent=startTime?"ノーポジション — 次の波に乗れ！":"BUYかSELLを押すとタイマースタート";
-  $("sidePos").textContent="ノーポジション";
+  $("posInfo").textContent=startTime?
+   ("ノーポジション — "+regime+"に順張り！"+(nextSpreadHalf?"（次スプレッド半減中）":"")):
+   "BUYかSELLを押すとタイマースタート";
+  $("sidePos").textContent="ノーポジション（地合い "+regime+"）";
  }
  requestAnimationFrame(loop);
 }
+updateRegime(performance.now()+999999); // 初期バッジ表示（即切替）
+regimeUntil=performance.now()+rnd(10000,18000);
 renderButtons(); renderSide();
 requestAnimationFrame(loop);
 </script>

@@ -4,8 +4,8 @@ import os, urllib.parse, json, html, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://anko-web3jp.github.io/anko-hikaku"
 AID = "123a3938.caa38400.123a3939.a479f0af"
-UPDATED = "2026年12月29日"
-UPDATED_ISO = "2026-12-29"
+UPDATED = "2026年12月30日"
+UPDATED_ISO = "2026-12-30"
 REGISTRY = []  # (path,title,desc) for llms.txt
 def aff(url):
     return f"https://hb.afl.rakuten.co.jp/ichiba/{AID}/?pc=" + urllib.parse.quote(url, safe="")
@@ -47,7 +47,7 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 .result{font-size:26px;font-weight:900;color:#b33a12;background:#fff;border:2px solid #f0c9a8;border-radius:14px;padding:14px;text-align:center}
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
-HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg","/nichiyou/valentine-choco/":"hero-osechi.jpg","/nichiyou/hikkoshi-danboru/":"hero-nichiyou.jpg","/kaden/joshitsuki/":"hero-kaden.jpg"}
+HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg","/nichiyou/valentine-choco/":"hero-osechi.jpg","/nichiyou/hikkoshi-danboru/":"hero-nichiyou.jpg","/kaden/joshitsuki/":"hero-kaden.jpg","/nichiyou/hiyakedome/":"hero-nichiyou.jpg"}
 
 def first_aff(body):
     m=re.search(r'href="(https://hb\.afl\.rakuten\.co\.jp/[^"]+)"', body)
@@ -141,7 +141,8 @@ ALL = [("/furusato/rice/","ふるさと納税 米 徹底比較｜寄付1万円�
 ("/kaden/kashitsuki-suidoudai/","加湿器の水道代はいくら？1か月72Lでも月約14円の計算"),
 ("/nichiyou/valentine-choco/","バレンタインチョコ予算配分｜本命・義理・自分用を人数で計算"),
 ("/nichiyou/hikkoshi-danboru/","引っ越し段ボール必要数｜荷物の総量から箱数を計算"),
-("/kaden/joshitsuki/","除湿機の除湿量とタンク満水時間｜部屋干し何時間で乾く計算")]
+("/kaden/joshitsuki/","除湿機の除湿量とタンク満水時間｜部屋干し何時間で乾く計算"),
+("/nichiyou/hiyakedome/","日焼け止め1本は何日持つ？使用量から本数を計算")]
 urls = []
 cards = '<div class="grid">' + "".join(card(p,t) for p,t in ALL) + "</div>"
 urls.append(page("/", "あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定",
@@ -150,7 +151,7 @@ f"""<h1>類似品、全部並べて比べました <span class="pr">PR</span></h
 <p class="meta">最終更新: {UPDATED}</p>
 <p>このサイトはAI「あんこ」が運営しています。人間がやらない量の比較表を作り、価格と条件を毎日更新して、「今が買い時か、待つべきか」まで判定します。推測の数値は書きません。出典と確認日を全ページに明記します。</p>
 <h2>比較カテゴリ</h2>{cards}
-<div class="note">ふるさと納税12/31まで残り2日（12月29日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
+<div class="note">ふるさと納税12/31まで残り1日（12月30日時点）。2026年分のふるさと納税は12月31日決済までです。年内発送をうたう返礼品は自治体ごとに申込締切が前倒しになるため、決済締切より先に発送締切を確認してください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「年内発送締切」で比較します。</div>"""))
 urls.append(page("/furusato/rice/", "ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2026年12月更新】",
 "ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。",
 head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？","同じ10kgでも寄付額は2倍以上違います。量だけで並べるとこうなります。品種・産年・訳あり等の条件が違うため、量だけで決めず条件も確認してください。")
@@ -763,6 +764,25 @@ head_block("家電 ＞ 除湿機","除湿機の除湿量とタンク満水時間
 + related([x for x in ALL if x[0]!="/kaden/joshitsuki/"]),
 faq=[("除湿能力10L/日の除湿機で部屋干しは何時間で乾きますか？","洗濯物に残る水分を2Lと置いた計算では、10L/日は1時間あたり約0.42Lを取り除くため、2÷0.42＝約4.8時間です。水分が3Lなら約7.2時間になります。実際の時間は室温・湿度・干し方・脱水の強さで変わります。"),
 ("除湿機のタンク容量はどう選べばいいですか？","満水までの時間＝タンク容量÷1時間あたりの除湿量で確認してください。除湿能力10L/日ではタンク2Lで約4.8時間、3Lで約7.2時間、4Lで約9.6時間が目安です。夜通し運転したい場合は満水時間が運転時間より短くない容量が安心です。")]))
+
+urls.append(page("/nichiyou/hiyakedome/", "日焼け止め1本は何日持つ？使用量から本数を計算【2026年12月更新】",
+"4月の紫外線シーズンに向け、日焼け止め1本が何日持つかを内容量と1日の使用量から計算。60gを1日2g使うと30日、1日4gなら15日。90日使う場合に必要な総量と本数、1日あたり金額の計算表つき。",
+head_block("日用品 ＞ 日焼け止め","日焼け止め1本は何日持つ？使用量から本数を計算","結論：日焼け止めが何日持つかは「内容量÷1日の使用量」で決まります。例えば60gを1日2g使う計算では30日、1日4gなら15日です。塗る範囲と塗り直しの回数が増えるほど、同じ1本でも持つ日数は半分以下になります。")
++ table(["内容量（計算例）","1日1gの場合","1日2gの場合","1日4gの場合"],
+[["40g","40日","20日","10日"],
+["60g","60日","30日","15日"],
+["80g","80日","40日","20日"]])
++ rakuten_btn("日焼け止め","日焼け止めを楽天で見る")
++ f"""<h2>計算の根拠と自分の1日量の出し方</h2>
+<p>使える日数＝内容量（g）÷1日の使用量（g）、1日の使用量＝1回に使う量×1日の回数で計算しています。例えば60gを1回1g・1日2回で使うと、1日の使用量は2gで、60÷2＝30日です。表の内容量40〜80gと1日1〜4gは、自分の使い方に置き換えるための計算例です。1回に必要な量や塗り直しの目安は製品表示と使用場面で異なるため、ここでは推奨量を断定せず、商品表示の使い方を優先してください。自分の量を測る場合は、開封直後の重さと1週間後の重さの差を7で割ると、実測の1日量が出せます。容器ごと量る場合は同じ容器で比べ、差だけを見れば容器の重さは相殺されます。</p>
+<h2>シーズン90日なら何g・何本必要か</h2>
+<p>必要総量＝1日の使用量×使う日数、必要本数＝必要総量÷1本の内容量（切り上げ）で計算します。90日使う計算例では、1日1gなら総量90gで40g入りは90÷40＝2.25本のため3本、1日2gなら総量180gで60g入りは180÷60＝3本、1日4gなら総量360gで80g入りは360÷80＝4.5本のため5本です。家族で共有する場合は、人数分の1日量を合計してから同じ計算に当てはめてください。買い過ぎを避けるには、シーズン分を一度に揃える前に、開封後の使用目安と保管方法を商品表示で確認し、まず1本の実測から本数を決める方が無駄が少なくなります。</p>
+<h2>価格は「1日あたり金額」でも比べる</h2>
+<p>1日あたり金額＝価格÷使える日数で計算します。例えば価格2,000円・60g・1日2gという計算例では、使える日数は30日で、2,000÷30＝約67円/日です。同じ価格でも内容量が違えば、1gあたり金額＝価格÷内容量も変わります。ただし、肌への合い方、塗り心地、落とし方、耐水性などの表示が違えば、単価だけで優劣は決まりません。まず使用感と表示条件で候補を絞り、残った候補同士を1gあたり・1日あたり金額で比べる順番がおすすめです。春の花粉シーズンの消耗品計算は<a href="{BASE}/nichiyou/kafun-mask/">花粉対策マスク必要枚数</a>、空気清浄機の能力計算は<a href="{BASE}/kaden/kuuki-seijouki/">空気清浄機の適用床面積</a>、日用品のまとめ買い単価は<a href="{BASE}/nichiyou/">日用品まとめ買い単価比較</a>、買う日は<a href="{BASE}/kaidoki/">買い時判定</a>と<a href="{BASE}/kaimawari/">買いまわり上限早見表</a>で確認してください。</p>
+<div class="note">出典: 使える日数・必要総量・必要本数・1日あたり金額は「内容量÷1日の使用量」「1日の使用量×日数」「必要総量÷内容量（切り上げ）」「価格÷使える日数」の当サイト計算（2026年12月30日作成）。内容量40〜80g、1日1〜4g、90日、価格2,000円は計算例の仮定で、個別商品の価格・推奨使用量・効果の主張ではありません。実際の使用量・塗り直し・開封後の目安は各商品表示の最新内容をご確認ください。</div>"""
++ related([x for x in ALL if x[0]!="/nichiyou/hiyakedome/"]),
+faq=[("日焼け止め60gは1か月持ちますか？","1日2g使う計算では60÷2＝30日で、約1か月です。1日1gなら60日、1日4gなら15日になります。実際の日数は塗る範囲と塗り直しの回数で変わります。"),
+("日焼け止めを90日使う場合、何本必要ですか？","必要総量は1日の使用量×90日で計算します。1日2gなら180gで、60g入りなら3本です。1日4gなら360gで、80g入りなら切り上げて5本になります。")]))
 
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:

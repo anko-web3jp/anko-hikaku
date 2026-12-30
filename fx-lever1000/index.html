@@ -99,6 +99,8 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 .cardBtn{display:block;width:100%;padding:13px;margin-top:9px;border:none;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer}
 #againBtn{background:linear-gradient(180deg,#ffd54a,#ff8a00);color:#3a2400}
 #shareBtn{background:#000;color:#fff;border:1px solid #333}
+#creditHint a,#creditCard a{color:#8b98a9;text-decoration:underline;text-underline-offset:2px}
+#creditCard{text-align:center;font-size:12px;color:#5c6a7d;margin-top:12px;padding-bottom:2px}
 </style>
 </head>
 <body>
@@ -122,7 +124,7 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
    <button class="btn" id="buyBtn">▲ BUY<small>買い</small></button>
    <button class="btn" id="sellBtn">▼ SELL<small>売り</small></button>
   </div>
-  <div id="hint">A/↑=BUY　D/↓=SELL　Space=利確｜地合いに順張り＆連打は損！</div>
+  <div id="hint">A/↑=BUY　D/↓=SELL　Space=利確｜地合いに順張り＆連打は損！<span id="creditHint">　製作者：<a href="https://x.com/moukon_genius" target="_blank" rel="noopener noreferrer">毛根女子（X）</a></span></div>
  </div>
  <div id="side">
   <h3>現在ポジション</h3><div class="panel" id="sidePos">ノーポジション</div>
@@ -141,6 +143,7 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <button class="cardBtn" id="saveBtn">📸 診断カードを画像保存</button>
  <button class="cardBtn" id="shareBtn">結果をXでシェア</button>
  <button class="cardBtn" id="againBtn">もう1回挑戦</button>
+ <div id="creditCard">製作者：<a href="https://x.com/moukon_genius" target="_blank" rel="noopener noreferrer">毛根女子（X）</a></div>
 </div></div>
 <script>
 "use strict";
@@ -975,5 +978,7 @@ regimeUntil=performance.now()+rnd(10000,18000);
 renderButtons(); renderSide();
 requestAnimationFrame(loop);
 </script>
+<!-- access counter (hitscounter.dev): hidden 1x1, counts page loads today/total -->
+<img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fanko-web3jp.github.io%2Fanko-hikaku%2Ffx-lever1000%2F&label=Visitors&icon=eye-fill&color=%23198754&message=&style=flat&tz=Asia%2FTokyo" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true">
 </body>
 </html>

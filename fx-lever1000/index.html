@@ -169,7 +169,7 @@ let muted=lsGet("fxmute")==="1";
 let milestone=0, nextSpreadHalf=false;
 let niceCutCount=0, eventWins=0, eventPlays=0, holdTimeSum=0, trendEntries=0, totalEntries=0;
 let holdRatioSum=0, winCount=0, gorillaCount=0, deepLossCount=0, lateCutCount=0;
-let eventTotal=0, earlyCutCount=0, deepWinCount=0, gripSum=0, gripCount=0;
+let eventTotal=0, eventSnipes=0, earlyCutCount=0, deepWinCount=0, gripSum=0, gripCount=0;
 let zoneStreak=0, perfectCount=0, niceTakeCount=0, lossCount=0, counterEntries=0;
 let peakEquity=100, maxDrawdown=0, equityHistory=[{t:0,eq:100,star:false,mult:1}], diagResult=null;
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -382,6 +382,7 @@ function fireEvent(now){
  eventTotal++;
  if(!pos)return;
  eventPlays++;
+ if(pos.t0>=now-5000)eventSnipes++; // 発表5秒前以降に狙って入ったポジションだけ数える
  const tk=trendKind(pos.dir);
  const winP=tk>0?0.8:tk<0?0.35:0.55;
  const cur=equityRatio(), t=(now-pos.t0)/1000;
@@ -767,34 +768,38 @@ function calcRank(elapsedSec,winRate){
  const titles={5:"世界経済の支配者",4:"神の相場師",3:"億トレーダー",2:"成り上がり投資家",1:"駆け出し投資家"};
  return {rank:["","C","B","A","S","SS"][r],title:titles[r]};
 }
-// 人間らしいプレイ（天井付近で利確・クリア1〜4分・順張り多め・たまに指標突入）の
-// 自動シミュレーション10,000回で求めた特徴値の平均・標準偏差（タイプ順）。
-// 診断は各特徴値の「(値-平均)/標準偏差」が最も大きいタイプ。ランク・タイムは使わない。
+// プレイヤー混合シミュレーション20,000回で求めた特徴値の平均・標準偏差（タイプ順）。
+// 混合割合：A下落を見てから利確（天井過ぎ0.5〜2秒後決済・順張り多め）35%／
+// B天井付近狙い（±1秒誤差）20%／C早め損切り慎重（-15〜25%）15%／
+// D指標直前狙い（バナーでエントリー）10%／E逆張り多め・粘る10%／Fランダム連打10%。
+// 指標突入率は発表5秒前以降のエントリーのみ、粘り度は深い含み損からの利益決済が
+// 2回未満なら0として集計。標準偏差0.02未満は0.02に引き上げ（該当なし）。
+// 診断は各特徴値の「(値-平均)/標準偏差」（上限3.0）が最も大きいタイプ。ランク・タイムは使わない。
 const DIAG_STATS=[
- [0.2858,0.2616], // 草コイン：指標突入率
- [0.3482,0.3081], // スキャル：損切りの早さ
- [0.1814,0.1629], // 帝王：神利確率
- [0.7628,0.1847], // スナイパー：順張り率
- [0.8090,0.1087], // ゴリラ：握力
- [0.2372,0.1847], // 狂戦士：逆張り率
- [0.3379,0.1762], // NISA：安定度
- [0.0025,0.0131]  // イナゴ：粘り度
+ [0.6328,0.2451], // 草コイン：指標突入率（狙って突っ込んだ割合）
+ [0.2448,0.3360], // スキャル：損切りの早さ
+ [0.2345,0.2651], // 帝王：神利確率
+ [0.7316,0.2310], // スナイパー：順張り率
+ [0.9105,0.1310], // ゴリラ：握力
+ [0.2684,0.2310], // 狂戦士：逆張り率
+ [0.1805,0.1683], // NISA：安定度
+ [0.0054,0.0295]  // イナゴ：粘り度
 ];
 function diagnose(rank){ // rankは診断に使わない（上手い人が全員帝王になるのを防ぐ）
  const avgHold=trades?holdTimeSum/trades:0;
  const directional=trendEntries+counterEntries;
  // 特徴値8つ。サンプル不足（分母0）の項目はnull＝偏差0（平均）として扱う
  const feats=[
-  eventTotal?eventPlays/eventTotal:null,          // 指標突入率
+  eventTotal?eventSnipes/eventTotal:null,         // 指標突入率（発表5秒前以降に狙って入った割合）
   lossCount?earlyCutCount/lossCount:null,         // 損切りの早さ（-25%以内で切った負けの割合）
   winCount?godCount/winCount:null,                // 神利確率
   directional?trendEntries/directional:null,      // 順張り率
   gripCount?gripSum/gripCount:null,               // 握力（天井時点まで持てた割合。天井後の下落は含めない）
   directional?counterEntries/directional:null,    // 逆張り率
   1-maxDrawdown,                                  // 安定度
-  trades?deepWinCount/trades:null                 // 粘り度（-40%経験後に利益決済した割合）
+  deepWinCount<2?0:deepWinCount/trades           // 粘り度（-40%経験後に利益決済。1回だけでは数えない）
  ];
- const zs=feats.map((v,i)=>v===null?0:(v-DIAG_STATS[i][0])/DIAG_STATS[i][1]);
+ const zs=feats.map((v,i)=>v===null?0:Math.min((v-DIAG_STATS[i][0])/DIAG_STATS[i][1],3)); // z上限3.0
  let bi=0; zs.forEach((v,i)=>{if(v>zs[bi])bi=i;});
  const clamp100=v=>Math.max(0,Math.min(100,Math.round(v)));
  const featOrMean=i=>feats[i]===null?DIAG_STATS[i][0]:feats[i];

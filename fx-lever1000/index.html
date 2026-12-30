@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>脳汁トレード 〜100円から1兆円タイムアタック〜</title>
+<meta property="og:title" content="脳汁トレード 〜100円から1兆円タイムアタック〜">
+<meta property="og:description" content="100円からレバ1000倍で1兆円を目指すタイムアタックFXゲーム！クリア後にあなたの投資家適性を8タイプで診断！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anko-web3jp.github.io/anko-hikaku/fx-lever1000/">
+<meta property="og:image" content="https://anko-web3jp.github.io/anko-hikaku/fx-lever1000/img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="脳汁トレード 〜100円から1兆円タイムアタック〜">
+<meta name="twitter:description" content="100円からレバ1000倍で1兆円を目指すタイムアタックFXゲーム！クリア後にあなたの投資家適性を8タイプで診断！">
+<meta name="twitter:image" content="https://anko-web3jp.github.io/anko-hikaku/fx-lever1000/img/ogp.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
@@ -742,8 +751,8 @@ function diagnose(){
   (elapsed<28?5:elapsed<32?3.5:elapsed<36?1.5:0)+Math.min(perfectCount,3)*2.2+Math.min(godCount,4)*0.4,
   // 4 スナイパー：順張り率が高く大波を抜く（通常順張りの中心）
   trendRate*6.5+(maxMult>=15?2:maxMult>=10?1:0)+Math.min(godCount,4)*0.4,
-  // 5 握力ゴリラ：平均保有が長く大波まで耐える（通常順張りの中心）
-  (avgHold>=4?6:avgHold>=3.5?5:avgHold>=3.1?3.5:avgHold>=2.8?1.5:0)+Math.min(2,maxMult/12)+trendRate*1.2,
+  // 5 握力ゴリラ：本当に平均保有がかなり長い／大きめ含み損に耐えて逆転した時だけ高得点
+  (avgHold>=4.8?6:avgHold>=4.4?5:avgHold>=4.0?3.8:avgHold>=3.7?2.6:avgHold>=3.4?1.4:avgHold>=3.1?0.6:0)+Math.min(2,maxMult/10)+trendRate*1.2+(maxDrawdown>=0.45&&maxMult>=15?1.5:maxDrawdown>=0.4&&maxMult>=12?0.7:0),
   // 6 狂戦士：逆張り多め＆ダメージ上等
   counterRate*7+maxDrawdown*2.5+(counterRate>=0.4?1.5:0),
   // 7 NISA堅実派：大事故なし・手堅く着実
@@ -900,7 +909,7 @@ $("saveBtn").onclick=async()=>{
  }
  aptBox("向いている投資",type.good,"rgba(0,120,60,.35)","#00e676","#00e676");
  aptBox("やっちゃダメな投資",type.bad,"rgba(150,10,40,.35)","#ff3b5c","#ff3b5c");
- y+=8;
+ y+=20;
  diagResult.params.forEach(([lb,v])=>{
   c.fillStyle="#e6edf3";c.font="900 24px sans-serif";c.fillText(lb,70,y+8);
   c.fillStyle="#1a2332";c.fillRect(210,y-14,450,22);

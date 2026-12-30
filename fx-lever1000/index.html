@@ -880,7 +880,9 @@ function finish(){
 // 審査が通った証券口座や仮想通貨取引所の案件はAD_MAPに追加するだけで差し替えられる
 const AD_DMM={label:"【PR】初心者も安心！FXならDMM FX！",href:"https://px.a8.net/svt/ejp?a8mat=4BJ32H+21TRSI+1WP2+6A4FM",imp:"https://www10.a8.net/0.gif?a8mat=4BJ32H+21TRSI+1WP2+6A4FM"};
 const AD_FXTF={label:"FX・KO・CFD はじめるなら FXTF",href:"https://px.a8.net/svt/ejp?a8mat=4BJ32H+2HWH4I+48D0+5YJRM",imp:"https://www11.a8.net/0.gif?a8mat=4BJ32H+2HWH4I+48D0+5YJRM"};
-const AD_MAP={0:{head:"その指さばき、本物の相場で試す？",ads:[AD_DMM,AD_FXTF]},1:{head:"その指さばき、本物の相場で試す？",ads:[AD_FXTF,AD_DMM]},2:{head:"本当のトレードがしたくなった？",ads:[AD_DMM,AD_FXTF]},3:{head:"本当のトレードがしたくなった？",ads:[AD_FXTF,AD_DMM]},4:{head:"本当のトレードがしたくなった？",ads:[AD_DMM,AD_FXTF]},5:{head:"その指さばき、本物の相場で試す？",ads:[AD_FXTF,AD_DMM]},6:{head:"堅実派でも、FXのデモ口座で練習はアリ",ads:[AD_DMM,AD_FXTF]},7:{head:"その指さばき、本物の相場で試す？",ads:[AD_DMM,AD_FXTF]}};
+const AD_TOSSY={label:"【PR】ウルトラ投資アプリ【TOSSY】",href:"https://px.a8.net/svt/ejp?a8mat=4BJ32H+FK8X0Y+1WP2+1HL85U",imp:"https://www19.a8.net/0.gif?a8mat=4BJ32H+FK8X0Y+1WP2+1HL85U"};
+const AD_DMMKABU={label:"DMM 株",href:"https://px.a8.net/svt/ejp?a8mat=4BJ32I+11IBW2+1WP2+15OK2A",imp:"https://www18.a8.net/0.gif?a8mat=4BJ32I+11IBW2+1WP2+15OK2A"};
+const AD_MAP={0:{head:"その指さばき、本物の相場で試す？",ads:[AD_DMM,AD_FXTF]},1:{head:"その指さばき、本物の相場で試す？",ads:[AD_FXTF,AD_DMM]},2:{head:"本当のトレードがしたくなった？",ads:[AD_DMM,AD_FXTF]},3:{head:"本当のトレードがしたくなった？",ads:[AD_FXTF,AD_DMM]},4:{head:"本当のトレードがしたくなった？",ads:[AD_DMM,AD_FXTF]},5:{head:"その指さばき、本物の相場で試す？",ads:[AD_FXTF,AD_DMM]},6:{head:"堅実派でも、FXのデモ口座で練習はアリ",ads:[AD_TOSSY,AD_DMMKABU]},7:{head:"その指さばき、本物の相場で試す？",ads:[AD_DMM,AD_FXTF]}};
 let adShown=false;
 function showAds(idx){if(adShown)return;adShown=true;const m=AD_MAP[idx]||AD_MAP[2];$("adHeadText").textContent=m.head;const box=$("adLinks");box.innerHTML="";m.ads.forEach(ad=>{const a=document.createElement("a");a.className="adBtn";a.href=ad.href;a.rel="nofollow sponsored noopener";a.target="_blank";a.textContent=ad.label;box.appendChild(a);const im=document.createElement("img");im.className="adImp";im.alt="";im.src=ad.imp;box.appendChild(im);});}
 $("againBtn").onclick=()=>location.reload();

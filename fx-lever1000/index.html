@@ -104,6 +104,14 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 #creditHint a,#creditCard a{color:#8b98a9;text-decoration:underline;text-underline-offset:2px}
 #creditCard{text-align:center;font-size:12px;color:#5c6a7d;margin-top:12px;padding-bottom:2px}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTS3NK8TK6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NTS3NK8TK6');
+</script>
 </head>
 <body>
 <div id="app">
@@ -849,7 +857,7 @@ function finish(){
   "トレード "+trades+"回 ｜ 最大 ×"+maxMult.toFixed(2)+" ｜ 神利確 "+godCount+"回（PERFECT "+perfectCount+"）<br>"+
   "ナイス損切り "+niceCutCount+"回 ｜ 指標成功 "+eventWins+"回 ｜ 平均保有 "+avgHold.toFixed(1)+"秒";
  window._shareText="『脳汁トレード』で100円から1兆円、"+fmtTime(elapsed)+"で達成！ ランク"+rank+
-  " 投資家タイプ【"+type.name+"】向いている投資："+type.good+" #脳汁トレード";
+  " 投資家タイプ【"+type.name+"】向いている投資："+type.good+" #脳汁トレード @moukon_genius";
  window._rankTitle="ランク"+rank+"「"+title+"」"; window._rankSS=(rank==="SS");
  setTimeout(()=>{$("modal").style.display="flex";},1000);
 }

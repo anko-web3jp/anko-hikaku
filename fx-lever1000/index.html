@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>レバ1000倍 必ず勝てるFX 〜100円から1兆円タイムアタック〜</title>
+<title>脳汁トレード 〜100円から1兆円タイムアタック〜</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
@@ -686,17 +686,17 @@ function checkMilestone(eq){
 }
 /* ---------- 投資家適性診断 ---------- */
 const CHAR_IMGS=[
- "img/char1.png", // 仮想通貨・草コインの申し子
- "img/char2.png", // 海外FX・ゴールドスキャル職人
- "img/char3.png", // ヘッジファンドの帝王
- "img/char4.png", // グロース株・仕手株スナイパー
- "img/char5.png", // 伝説の握力ゴリラ
- "img/char6.png", // 先物・レバナス狂戦士
- "img/char7.png", // 新NISA・オルカン堅実派
- "img/char8.png"  // お祈りイナゴ・ギャンブラー
+ "img/char1.webp", // 仮想通貨・草コインの申し子
+ "img/char2.webp", // 海外FX・ゴールドスキャル職人
+ "img/char3.webp", // ヘッジファンドの帝王
+ "img/char4.webp", // グロース株・仕手株スナイパー
+ "img/char5.webp", // 伝説の握力ゴリラ
+ "img/char6.webp", // 先物・レバナス狂戦士
+ "img/char7.webp", // 新NISA・オルカン堅実派
+ "img/char8.webp"  // お祈りイナゴ・ギャンブラー
 ];
-// 事前ロード（結果画面表示・PNG保存で確実に描画できるよう先読み）
-const charImgCache=CHAR_IMGS.map(src=>{const im=new Image();im.src=src;return im;});
+// 遅延ロード（起動時は読まず、診断結果表示・PNG保存時に必要な1枚だけ読む。転送量削減）
+const charImgCache=new Array(CHAR_IMGS.length).fill(null);
 function loadCharImage(idx){
  return new Promise((resolve,reject)=>{
   let im=charImgCache[idx];
@@ -814,8 +814,8 @@ function finish(){
  $("resultRows").innerHTML=
   "トレード "+trades+"回 ｜ 最大 ×"+maxMult.toFixed(2)+" ｜ 神利確 "+godCount+"回（PERFECT "+perfectCount+"）<br>"+
   "ナイス損切り "+niceCutCount+"回 ｜ 指標成功 "+eventWins+"回 ｜ 平均保有 "+avgHold.toFixed(1)+"秒";
- window._shareText="100円から1兆円、"+fmtTime(elapsed)+"で達成！ ランク"+rank+
-  " 投資家タイプ【"+type.name+"】向いている投資："+type.good+" #レバ1000倍FX";
+ window._shareText="『脳汁トレード』で100円から1兆円、"+fmtTime(elapsed)+"で達成！ ランク"+rank+
+  " 投資家タイプ【"+type.name+"】向いている投資："+type.good+" #脳汁トレード";
  window._rankTitle="ランク"+rank+"「"+title+"」";
  setTimeout(()=>{$("modal").style.display="flex";},1000);
 }
@@ -872,7 +872,7 @@ $("saveBtn").onclick=async()=>{
  c.fillText(fmtTime(elapsed),400,192);
  c.fillStyle="#8b98a9";c.font="24px sans-serif";
  c.fillText("自己ベスト "+fmtTime(best),400,228);
- // キャラクター画像（事前ロード済みを確認してから描画）
+ // キャラクター画像（必要な1枚をロード完了まで待ってから描画）
  try{
   const img=await loadCharImage(diagResult.idx);
   const ix=275,iy=240,iw=250,ih=250;
@@ -918,7 +918,7 @@ $("saveBtn").onclick=async()=>{
  c.fillText("トレード "+trades+"回 ｜ 最大 ×"+maxMult.toFixed(2)+
   " ｜ 神利確 "+godCount+"回 ｜ ナイス損切り "+niceCutCount+"回",400,y);
  c.fillStyle="#5c6a7d";c.font="21px sans-serif";
- c.fillText("レバ1000倍 必ず勝てるFX 〜100円から1兆円タイムアタック〜",400,y+38);
+ c.fillText("脳汁トレード 〜100円から1兆円タイムアタック〜",400,y+38);
  const a=document.createElement("a");
  a.download="fx1000-diagnosis.png";
  a.href=cv.toDataURL("image/png");

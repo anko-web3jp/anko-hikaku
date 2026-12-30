@@ -101,8 +101,8 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 .cardBtn{display:block;width:100%;padding:13px;margin-top:9px;border:none;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer}
 #againBtn{background:linear-gradient(180deg,#ffd54a,#ff8a00);color:#3a2400}
 #shareBtn{background:#000;color:#fff;border:1px solid #333}
-#creditHint a,#creditCard a{color:#8b98a9;text-decoration:underline;text-underline-offset:2px}
-#creditCard{text-align:center;font-size:12px;color:#5c6a7d;margin-top:12px;padding-bottom:2px}
+#creditHint a{color:#8b98a9;text-decoration:underline;text-underline-offset:2px}
+#followBtn{display:block;box-sizing:border-box;width:100%;padding:13px;margin-top:9px;border-radius:12px;font-size:16px;font-weight:900;text-align:center;text-decoration:none;background:linear-gradient(180deg,#ff9eb5,#f06292);color:#fff;box-shadow:0 4px 14px rgba(240,98,146,.35)}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NTS3NK8TK6"></script>
@@ -153,7 +153,7 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <button class="cardBtn" id="saveBtn">📸 診断カードを画像保存</button>
  <button class="cardBtn" id="shareBtn">結果をXでシェア</button>
  <button class="cardBtn" id="againBtn">もう1回挑戦</button>
- <div id="creditCard">製作者：<a href="https://x.com/moukon_genius" target="_blank" rel="noopener noreferrer">毛根女子（X）</a></div>
+ <a id="followBtn" href="https://x.com/moukon_genius" target="_blank" rel="noopener noreferrer">製作者・毛根女子をフォロー</a>
 </div></div>
 <script>
 "use strict";
@@ -963,7 +963,7 @@ $("saveBtn").onclick=async()=>{
  c.fillText("トレード "+trades+"回 ｜ 最大 ×"+maxMult.toFixed(2)+
   " ｜ 神利確 "+godCount+"回 ｜ ナイス損切り "+niceCutCount+"回",400,y);
  c.fillStyle="#5c6a7d";c.font="21px sans-serif";
- c.fillText("脳汁トレード 〜100円から1兆円タイムアタック〜",400,y+38);
+ c.fillText("脳汁トレード 〜100円から1兆円タイムアタック〜　製作者 @moukon_genius",400,y+38);
  const a=document.createElement("a");
  a.download="fx1000-diagnosis.png";
  a.href=cv.toDataURL("image/png");

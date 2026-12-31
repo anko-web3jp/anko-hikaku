@@ -113,15 +113,31 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 #followBtn{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;padding:8px 13px;margin-top:9px;border-radius:12px;font-size:16px;font-weight:900;text-align:center;text-decoration:none;background:linear-gradient(180deg,#ff9eb5,#f06292);color:#fff;box-shadow:0 4px 14px rgba(240,98,146,.35)}
 #followBtn img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;box-sizing:border-box;border:2px solid #fff}
 
-#fullAd{display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,8,13,.96);color:#fff;text-align:center;padding:18px;box-sizing:border-box;overflow:auto}
-#fullAd .faPR{font-size:12px;color:#8b98a9;text-align:left}
-#fullAd img.faImg{width:min(92vw,420px);max-height:58vh;object-fit:contain;border-radius:12px}
-#fullAd .faTitle{font-size:24px;font-weight:900;margin-top:10px}
-#fullAd .faCatch{font-size:17px;font-weight:800;color:#ffd54a;margin-top:4px}
-#fullAd .faPrice{font-size:18px;font-weight:900;margin-top:4px}
-#fullAd a.faBtn{display:block;width:min(92vw,420px);margin:14px auto 0;padding:14px;background:#ff9900;color:#111;font-weight:900;font-size:18px;border-radius:12px;text-decoration:none;box-sizing:border-box}
-#fullAd button.faClose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:none;background:#2a3444;color:#fff;font-size:22px;cursor:pointer}
-#fullAd button.faClose:disabled{opacity:.35;cursor:default}
+#fullAd{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);color:#fff;align-items:center;justify-content:center;box-sizing:border-box}
+#fullAd .faCard{position:relative;width:92vw;max-width:420px;max-height:92vh;max-height:92dvh;background:#121821;border:1px solid #2a3444;border-radius:16px;box-sizing:border-box;overflow:auto;padding:0 16px 16px;text-align:center}
+#fullAd .faTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#121821;padding:10px 0 6px}
+#fullAd .faPR{font-size:11px;color:#8b98a9}
+#fullAd button.faClose{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #2a3444;background:#2a3444;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+#fullAd a.faImgLink{display:block}
+#fullAd img.faImg{display:block;margin:0 auto;max-width:100%;max-height:45vh;max-height:45dvh;object-fit:contain;border-radius:12px}
+#fullAd .faTitle{font-size:22px;font-weight:900;margin-top:10px}
+#fullAd .faPrice{font-size:28px;font-weight:900;color:#ffd54a;margin-top:6px;line-height:1.25}
+#fullAd .faUntil{font-size:15px;font-weight:800;margin-top:4px}
+#fullAd .faCatch{font-size:16px;font-weight:800;margin-top:6px}
+#fullAd a.faBtn{display:block;width:100%;margin:14px auto 0;padding:14px;background:#ffd54a;color:#111;font-weight:900;font-size:18px;border-radius:12px;text-decoration:none;box-sizing:border-box}
+@media (orientation:landscape){
+ #fullAd .faCard{padding-bottom:10px}
+ #fullAd .faTop{padding:6px 0 2px}
+ #fullAd .faBody{display:flex;align-items:center;gap:16px;text-align:left}
+ #fullAd a.faImgLink{flex:0 1 46%}
+ #fullAd img.faImg{max-height:55vh;max-height:55dvh}
+ #fullAd .faText{flex:1;min-width:0}
+ #fullAd .faTitle{margin-top:0;font-size:19px}
+ #fullAd .faPrice{margin-top:2px;line-height:1.15}
+ #fullAd .faUntil{margin-top:2px}
+ #fullAd .faCatch{font-size:14px;margin-top:4px}
+ #fullAd a.faBtn{margin-top:8px;padding:10px}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NTS3NK8TK6"></script>
@@ -175,7 +191,7 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <a id="followBtn" href="https://x.com/moukon_genius" target="_blank" rel="noopener noreferrer"><img src="https://unavatar.io/x/moukon_genius" alt="" loading="lazy" onerror="this.style.display='none'">製作者・毛根女子をフォロー</a>
  <button class="cardBtn" id="againBtn">もう1回挑戦</button>
 </div></div>
-<div id="fullAd"><div class="faPR">PR・今日のKindle漫画お得1選</div><button class="faClose" id="faClose" disabled>×</button><img class="faImg" id="faImg" alt=""><div class="faTitle" id="faTitle"></div><div class="faCatch" id="faCatch"></div><div class="faPrice" id="faPrice"></div><a class="faBtn" id="faLink" href="#" target="_blank" rel="nofollow sponsored noopener">Amazonで見る</a></div>
+<div id="fullAd"><div class="faCard"><div class="faTop"><span class="faPR">PR</span><button class="faClose" id="faClose" aria-label="閉じる">×</button></div><div class="faBody"><a class="faImgLink" id="faImgLink" href="#" target="_blank" rel="nofollow sponsored noopener"><img class="faImg" id="faImg" alt=""></a><div class="faText"><div class="faTitle" id="faTitle"></div><div class="faPrice" id="faPrice"></div><div class="faUntil" id="faUntil"></div><div class="faCatch" id="faCatch"></div><a class="faBtn" id="faLink" href="#" target="_blank" rel="nofollow sponsored noopener">Amazonで見る</a></div></div></div></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -896,16 +912,31 @@ const AD_DMMKABU={label:"DMM 株",href:"https://px.a8.net/svt/ejp?a8mat=4BJ32I+1
 const AD_MAP={0:{head:"その指さばき、本物の相場で試す？",ads:[AD_DMM,AD_FXTF]},1:{head:"その指さばき、本物の相場で試す？",ads:[AD_FXTF,AD_DMM]},2:{head:"本当のトレードがしたくなった？",ads:[AD_DMM,AD_FXTF]},3:{head:"本当のトレードがしたくなった？",ads:[AD_FXTF,AD_DMM]},4:{head:"本当のトレードがしたくなった？",ads:[AD_DMM,AD_FXTF]},5:{head:"その指さばき、本物の相場で試す？",ads:[AD_FXTF,AD_DMM]},6:{head:"堅実派でも、FXのデモ口座で練習はアリ",ads:[AD_TOSSY,AD_DMMKABU]},7:{head:"その指さばき、本物の相場で試す？",ads:[AD_DMM,AD_FXTF]}};
 let adShown=false;
 function showAds(idx){if(adShown)return;adShown=true;const m=AD_MAP[idx]||AD_MAP[2];$("adHeadText").textContent=m.head;const box=$("adLinks");box.innerHTML="";m.ads.forEach(ad=>{const a=document.createElement("a");a.className="adBtn";a.href=ad.href;a.rel="nofollow sponsored noopener";a.target="_blank";a.textContent=ad.label;box.appendChild(a);const im=document.createElement("img");im.className="adImp";im.alt="";im.src=ad.imp;box.appendChild(im);});}
-let faData=null,faTried=false;
-fetch("ad/ad.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.until>=new Date().toISOString().slice(0,10))faData=d;}).catch(()=>{});
-$("againBtn").onclick=()=>{
- if(faTried||!faData){location.reload();return;}
- faTried=true;
- $("faImg").src=faData.image;$("faTitle").textContent=faData.title;$("faCatch").textContent=faData.catch;$("faPrice").textContent=faData.price;$("faLink").href=faData.url;
- const ov=$("fullAd");ov.style.display="block";
- const cl=$("faClose");cl.disabled=true;cl.textContent="3";
- let n=3;const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);cl.disabled=false;cl.textContent="×";}else cl.textContent=n;},1000);
- cl.onclick=()=>location.reload();
+function faTodayJST(){
+ const p={};new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(x=>{p[x.type]=x.value;});
+ return p.year+"-"+p.month+"-"+p.day;
+}
+let faBusy=false;
+$("faClose").onclick=()=>location.reload();
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$("fullAd").style.display==="flex")location.reload();
+});
+[$("faImgLink"),$("faLink")].forEach(a=>a.addEventListener("click",()=>setTimeout(()=>location.reload(),100)));
+$("againBtn").onclick=async()=>{
+ if(faBusy)return;faBusy=true;
+ let n=0;
+ try{n=(parseInt(sessionStorage.getItem("faRetryCount")||"0",10)||0)+1;sessionStorage.setItem("faRetryCount",String(n));}
+ catch(e){location.reload();return;}
+ if(n%3!==0){location.reload();return;}
+ const today=faTodayJST(),v=today.replace(/-/g,"");
+ let d=null;
+ try{const r=await fetch("ad/ad.json?v="+v);if(r.ok)d=await r.json();}catch(e){}
+ if(!d||!d.until||today>d.until){location.reload();return;}
+ $("faImg").src=d.image+(d.image.includes("?")?"&":"?")+"v="+v;
+ $("faTitle").textContent=d.title;$("faPrice").textContent=d.price;$("faCatch").textContent=d.catch;
+ const u=d.until.split("-");$("faUntil").textContent=parseInt(u[1],10)+"/"+parseInt(u[2],10)+"まで";
+ $("faImgLink").href=d.url;$("faLink").href=d.url;
+ $("fullAd").style.display="flex";
 };
 $("shareBtn").onclick=()=>{
  const url="https://twitter.com/intent/tweet?text="+

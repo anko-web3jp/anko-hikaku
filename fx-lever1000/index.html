@@ -100,7 +100,9 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 #resultRows span{float:right;font-weight:800}
 .cardBtn{display:block;width:100%;padding:13px;margin-top:9px;border:none;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer}
 #againBtn{background:linear-gradient(180deg,#ffd54a,#ff8a00);color:#3a2400}
-#shareBtn{background:#000;color:#fff;border:1px solid #333}
+#shareQuoteBtn{background:#000;color:#fff;border:2px solid #ffd54a;padding:16px 10px;font-size:clamp(15px,4.3vw,18px);box-shadow:0 4px 18px rgba(255,213,74,.35)}
+#sharePlainBtn{background:transparent;color:#8b98a9;border:1px solid #2a3444;padding:9px 13px;margin-top:7px;font-size:13px;font-weight:700}
+#sharePlainBtn.shareSolo{background:#000;color:#fff;border:2px solid #ffd54a;padding:16px 13px;font-size:18px;font-weight:900;box-shadow:0 4px 18px rgba(255,213,74,.35)}
 #creditHint a{color:#8b98a9;text-decoration:underline;text-underline-offset:2px}
 
 #adBox{margin-top:14px;padding:10px;border:1px solid #2a3444;border-radius:12px;background:#121821;text-align:center}
@@ -170,7 +172,8 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <canvas id="miniChart" width="720" height="184"></canvas>
  <div id="resultRows"></div>
  <button class="cardBtn" id="saveBtn">📸 診断カードを画像保存</button>
- <button class="cardBtn" id="shareBtn">結果をXでシェア</button>
+ <button class="cardBtn" id="shareQuoteBtn">Xでシェア（毛根女子のポストを引用）</button>
+ <button class="cardBtn" id="sharePlainBtn">引用なしでシェア</button>
  <div id="adBox"><div class="adPR">PR</div><div class="kindleBox" id="kindleBox"><div class="kindleHead">📚今日のKindleおすすめ</div><a class="kindleTitle" id="kindleTitle" href="#" rel="nofollow sponsored noopener" target="_blank"></a><div class="kindlePrice" id="kindlePrice"></div><div class="kindleChecked" id="kindleChecked"></div><div class="kindleCatch" id="kindleCatch"></div><a class="kindleBtn" id="kindleBtn" href="#" rel="nofollow sponsored noopener" target="_blank">Amazonで見る</a></div><div class="adHead"><img src="img/moukon.png" alt=""> <span id="adHeadText"></span></div><div id="adLinks"></div><div style="text-align:center;margin-top:8px"><a href="https://px.a8.net/svt/ejp?a8mat=4BJ32H+2HWH4I+48D0+6BOGL" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="320" height="50" alt="" src="https://www21.a8.net/svt/bgt?aid=261230921151&wid=001&eno=01&mid=s00000019746001009000&mc=1" style="max-width:100%;height:auto"></a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ32H+2HWH4I+48D0+6BOGL" alt=""></div><div class="adNote">※このゲームのレバ1000倍はフィクションです。国内FXの個人向けレバレッジは最大25倍。FXは元本を超える損失が出るおそれがあります。</div></div>
  <a id="followBtn" href="https://x.com/moukon_genius" target="_blank" rel="noopener noreferrer"><img src="https://unavatar.io/x/moukon_genius" alt="" loading="lazy" onerror="this.style.display='none'">製作者・毛根女子をフォロー</a>
  <button class="cardBtn" id="againBtn">もう1回挑戦</button>
@@ -920,8 +923,17 @@ async function loadKindle(){
  $("kindleBox").style.display="block";
 }
 $("againBtn").onclick=()=>location.reload();
-// 引用シェア先は share/share.json の quotePostUrl で差し替えられる（空・読み込み失敗時はゲームURLをシェア文に入れる）
+// シェアは2ボタン: ①引用（share/share.json の quotePostUrl を最後の行に）②引用なし（ゲームURLを最後の行に）
+// quotePostUrl が空・読み込めないときは②だけを「Xでシェア」として表示する
+const GAME_URL="https://anko-web3jp.github.io/anko-hikaku/fx-lever1000/";
 let quotePostUrl="";
+function updateShareButtons(){
+ const hasQuote=!!quotePostUrl;
+ $("shareQuoteBtn").style.display=hasQuote?"block":"none";
+ const plain=$("sharePlainBtn");
+ plain.textContent=hasQuote?"引用なしでシェア":"Xでシェア";
+ plain.classList.toggle("shareSolo",!hasQuote);
+}
 async function loadShareConfig(){
  const v=adTodayJST().replace(/-/g,"");
  try{
@@ -929,14 +941,18 @@ async function loadShareConfig(){
   if(!r.ok)throw new Error("share.json "+r.status);
   const d=await r.json();
   quotePostUrl=(d&&typeof d.quotePostUrl==="string")?d.quotePostUrl.trim():"";
- }catch(e){/* 読み込み失敗時は前回値を保持（未取得なら空のまま＝ゲームURLにフォールバック） */}
+ }catch(e){/* 読み込み失敗時は前回値を保持（未取得なら空のまま＝②だけ表示） */}
+ updateShareButtons();
 }
+updateShareButtons();
 loadShareConfig();
-$("shareBtn").onclick=()=>{
+function openShare(lastLine){
  // 文の最後の行にポストURLを置くと引用ポストとして表示される（urlパラメータは使わない）
- const text=(window._shareText||"")+"\n"+(quotePostUrl||location.href);
+ const text=(window._shareText||"")+"\n"+lastLine;
  window.open("https://x.com/intent/post?text="+encodeURIComponent(text),"_blank");
-};
+}
+$("shareQuoteBtn").onclick=()=>openShare(quotePostUrl||GAME_URL);
+$("sharePlainBtn").onclick=()=>openShare(GAME_URL);
 function wrapLines(c,text,maxW){
  const KINSOKU="。、！？・：；）」』】〉》”’...‥ー";
  const lines=[]; let line="";

@@ -894,7 +894,7 @@ const AD_TOSSY={label:"【PR】ウルトラ投資アプリ【TOSSY】",href:"htt
 const AD_DMMKABU={label:"DMM 株",href:"https://px.a8.net/svt/ejp?a8mat=4BJ32I+11IBW2+1WP2+15OK2A",imp:"https://www18.a8.net/0.gif?a8mat=4BJ32I+11IBW2+1WP2+15OK2A"};
 const AD_MAP={0:{head:"その指さばき、本物の相場で試す？",ads:[AD_DMM,AD_FXTF]},1:{head:"その指さばき、本物の相場で試す？",ads:[AD_FXTF,AD_DMM]},2:{head:"本当のトレードがしたくなった？",ads:[AD_DMM,AD_FXTF]},3:{head:"本当のトレードがしたくなった？",ads:[AD_FXTF,AD_DMM]},4:{head:"本当のトレードがしたくなった？",ads:[AD_DMM,AD_FXTF]},5:{head:"その指さばき、本物の相場で試す？",ads:[AD_FXTF,AD_DMM]},6:{head:"堅実派でも、FXのデモ口座で練習はアリ",ads:[AD_TOSSY,AD_DMMKABU]},7:{head:"その指さばき、本物の相場で試す？",ads:[AD_DMM,AD_FXTF]}};
 let adShown=false;
-function showAds(idx){loadKindle();if(adShown)return;adShown=true;const m=AD_MAP[idx]||AD_MAP[2];$("adHeadText").textContent=m.head;const box=$("adLinks");box.innerHTML="";m.ads.forEach(ad=>{const a=document.createElement("a");a.className="adBtn";a.href=ad.href;a.rel="nofollow sponsored noopener";a.target="_blank";a.textContent=ad.label;box.appendChild(a);const im=document.createElement("img");im.className="adImp";im.alt="";im.src=ad.imp;box.appendChild(im);});}
+function showAds(idx){loadKindle();loadShareConfig();if(adShown)return;adShown=true;const m=AD_MAP[idx]||AD_MAP[2];$("adHeadText").textContent=m.head;const box=$("adLinks");box.innerHTML="";m.ads.forEach(ad=>{const a=document.createElement("a");a.className="adBtn";a.href=ad.href;a.rel="nofollow sponsored noopener";a.target="_blank";a.textContent=ad.label;box.appendChild(a);const im=document.createElement("img");im.className="adImp";im.alt="";im.src=ad.imp;box.appendChild(im);});}
 function adTodayJST(){
  const p={};new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(x=>{p[x.type]=x.value;});
  return p.year+"-"+p.month+"-"+p.day;
@@ -920,10 +920,22 @@ async function loadKindle(){
  $("kindleBox").style.display="block";
 }
 $("againBtn").onclick=()=>location.reload();
+// 引用シェア先は share/share.json の quotePostUrl で差し替えられる（空・読み込み失敗時はゲームURLをシェア文に入れる）
+let quotePostUrl="";
+async function loadShareConfig(){
+ const v=adTodayJST().replace(/-/g,"");
+ try{
+  const r=await fetch("share/share.json?v="+v);
+  if(!r.ok)throw new Error("share.json "+r.status);
+  const d=await r.json();
+  quotePostUrl=(d&&typeof d.quotePostUrl==="string")?d.quotePostUrl.trim():"";
+ }catch(e){/* 読み込み失敗時は前回値を保持（未取得なら空のまま＝ゲームURLにフォールバック） */}
+}
+loadShareConfig();
 $("shareBtn").onclick=()=>{
- const url="https://twitter.com/intent/tweet?text="+
-  encodeURIComponent(window._shareText||"")+"&url="+encodeURIComponent(location.href);
- window.open(url,"_blank");
+ // 文の最後の行にポストURLを置くと引用ポストとして表示される（urlパラメータは使わない）
+ const text=(window._shareText||"")+"\n"+(quotePostUrl||location.href);
+ window.open("https://x.com/intent/post?text="+encodeURIComponent(text),"_blank");
 };
 function wrapLines(c,text,maxW){
  const KINSOKU="。、！？・：；）」』】〉》”’...‥ー";

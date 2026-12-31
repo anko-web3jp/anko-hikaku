@@ -110,34 +110,15 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 #adBox a.adBtn{display:block;width:100%;max-width:360px;margin:0 auto 8px;padding:10px 14px;background:#ffd54a;color:#111;font-weight:900;border-radius:8px;text-decoration:none;box-sizing:border-box}
 #adBox .adNote{font-size:11px;color:#8b98a9;margin-top:8px;line-height:1.5}
 #adBox img.adImp{display:block;width:1px;height:1px}
+#adBox .kindleBox{display:none;border-bottom:1px solid #2a3444;padding-bottom:10px;margin-bottom:10px}
+#adBox .kindleHead{font-weight:900;margin:4px 0 6px}
+#adBox a.kindleTitle{display:block;font-weight:900;color:#e6edf3;text-decoration:none}
+#adBox .kindleCatch{font-size:13px;color:#c9d4e3;margin:4px 0 8px;line-height:1.5}
+#adBox a.kindleBtn{display:block;width:100%;max-width:360px;margin:0 auto;padding:10px 14px;background:#ffd54a;color:#111;font-weight:900;border-radius:8px;text-decoration:none;box-sizing:border-box}
+#associateNote{font-size:12px;color:#8b98a9;text-align:center;padding-top:4px;line-height:1.5}
 #followBtn{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;padding:8px 13px;margin-top:9px;border-radius:12px;font-size:16px;font-weight:900;text-align:center;text-decoration:none;background:linear-gradient(180deg,#ff9eb5,#f06292);color:#fff;box-shadow:0 4px 14px rgba(240,98,146,.35)}
 #followBtn img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;box-sizing:border-box;border:2px solid #fff}
 
-#fullAd{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);color:#fff;align-items:center;justify-content:center;box-sizing:border-box}
-#fullAd .faCard{position:relative;width:92vw;max-width:420px;max-height:92vh;max-height:92dvh;background:#121821;border:1px solid #2a3444;border-radius:16px;box-sizing:border-box;overflow:auto;padding:0 16px 16px;text-align:center}
-#fullAd .faTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:#121821;padding:10px 0 6px}
-#fullAd .faPR{font-size:11px;color:#8b98a9}
-#fullAd button.faClose{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #2a3444;background:#2a3444;color:#fff;font-size:24px;line-height:1;cursor:pointer}
-#fullAd a.faImgLink{display:block}
-#fullAd img.faImg{display:block;margin:0 auto;max-width:100%;max-height:45vh;max-height:45dvh;object-fit:contain;border-radius:12px}
-#fullAd .faTitle{font-size:22px;font-weight:900;margin-top:10px}
-#fullAd .faPrice{font-size:28px;font-weight:900;color:#ffd54a;margin-top:6px;line-height:1.25}
-#fullAd .faUntil{font-size:15px;font-weight:800;margin-top:4px}
-#fullAd .faCatch{font-size:16px;font-weight:800;margin-top:6px}
-#fullAd a.faBtn{display:block;width:100%;margin:14px auto 0;padding:14px;background:#ffd54a;color:#111;font-weight:900;font-size:18px;border-radius:12px;text-decoration:none;box-sizing:border-box}
-@media (orientation:landscape){
- #fullAd .faCard{padding-bottom:10px}
- #fullAd .faTop{padding:6px 0 2px}
- #fullAd .faBody{display:flex;align-items:center;gap:16px;text-align:left}
- #fullAd a.faImgLink{flex:0 1 46%}
- #fullAd img.faImg{max-height:55vh;max-height:55dvh}
- #fullAd .faText{flex:1;min-width:0}
- #fullAd .faTitle{margin-top:0;font-size:19px}
- #fullAd .faPrice{margin-top:2px;line-height:1.15}
- #fullAd .faUntil{margin-top:2px}
- #fullAd .faCatch{font-size:14px;margin-top:4px}
- #fullAd a.faBtn{margin-top:8px;padding:10px}
-}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NTS3NK8TK6"></script>
@@ -170,6 +151,7 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
    <button class="btn" id="sellBtn">▼ SELL<small>売り</small></button>
   </div>
   <div id="hint">A/↑=BUY　D/↓=SELL　Space=利確｜地合いに順張り＆連打は損！<span id="creditHint">　製作者：<a href="https://x.com/moukon_genius" target="_blank" rel="noopener noreferrer">毛根女子（X）</a></span></div>
+  <div id="associateNote">Amazonのアソシエイトとして、毛根女子は適格販売により収入を得ています。</div>
  </div>
  <div id="side">
   <h3>現在ポジション</h3><div class="panel" id="sidePos">ノーポジション</div>
@@ -187,11 +169,10 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <div id="resultRows"></div>
  <button class="cardBtn" id="saveBtn">📸 診断カードを画像保存</button>
  <button class="cardBtn" id="shareBtn">結果をXでシェア</button>
- <div id="adBox"><div class="adPR">PR</div><div class="adHead"><img src="img/moukon.png" alt=""> <span id="adHeadText"></span></div><div id="adLinks"></div><div style="text-align:center;margin-top:8px"><a href="https://px.a8.net/svt/ejp?a8mat=4BJ32H+2HWH4I+48D0+6BOGL" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="320" height="50" alt="" src="https://www21.a8.net/svt/bgt?aid=261230921151&wid=001&eno=01&mid=s00000019746001009000&mc=1" style="max-width:100%;height:auto"></a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ32H+2HWH4I+48D0+6BOGL" alt=""></div><div class="adNote">※このゲームのレバ1000倍はフィクションです。国内FXの個人向けレバレッジは最大25倍。FXは元本を超える損失が出るおそれがあります。</div></div>
+ <div id="adBox"><div class="adPR">PR</div><div class="kindleBox" id="kindleBox"><div class="kindleHead">📚今日のKindleおすすめ</div><a class="kindleTitle" id="kindleTitle" href="#" rel="nofollow sponsored noopener" target="_blank"></a><div class="kindleCatch" id="kindleCatch"></div><a class="kindleBtn" id="kindleBtn" href="#" rel="nofollow sponsored noopener" target="_blank">Amazonで見る</a></div><div class="adHead"><img src="img/moukon.png" alt=""> <span id="adHeadText"></span></div><div id="adLinks"></div><div style="text-align:center;margin-top:8px"><a href="https://px.a8.net/svt/ejp?a8mat=4BJ32H+2HWH4I+48D0+6BOGL" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="320" height="50" alt="" src="https://www21.a8.net/svt/bgt?aid=261230921151&wid=001&eno=01&mid=s00000019746001009000&mc=1" style="max-width:100%;height:auto"></a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ32H+2HWH4I+48D0+6BOGL" alt=""></div><div class="adNote">※このゲームのレバ1000倍はフィクションです。国内FXの個人向けレバレッジは最大25倍。FXは元本を超える損失が出るおそれがあります。</div></div>
  <a id="followBtn" href="https://x.com/moukon_genius" target="_blank" rel="noopener noreferrer"><img src="https://unavatar.io/x/moukon_genius" alt="" loading="lazy" onerror="this.style.display='none'">製作者・毛根女子をフォロー</a>
  <button class="cardBtn" id="againBtn">もう1回挑戦</button>
 </div></div>
-<div id="fullAd"><div class="faCard"><div class="faTop"><span class="faPR">PR</span><button class="faClose" id="faClose" aria-label="閉じる">×</button></div><div class="faBody"><a class="faImgLink" id="faImgLink" href="#" target="_blank" rel="nofollow sponsored noopener"><img class="faImg" id="faImg" alt=""></a><div class="faText"><div class="faTitle" id="faTitle"></div><div class="faPrice" id="faPrice"></div><div class="faUntil" id="faUntil"></div><div class="faCatch" id="faCatch"></div><a class="faBtn" id="faLink" href="#" target="_blank" rel="nofollow sponsored noopener">Amazonで見る</a></div></div></div></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -911,33 +892,23 @@ const AD_TOSSY={label:"【PR】ウルトラ投資アプリ【TOSSY】",href:"htt
 const AD_DMMKABU={label:"DMM 株",href:"https://px.a8.net/svt/ejp?a8mat=4BJ32I+11IBW2+1WP2+15OK2A",imp:"https://www18.a8.net/0.gif?a8mat=4BJ32I+11IBW2+1WP2+15OK2A"};
 const AD_MAP={0:{head:"その指さばき、本物の相場で試す？",ads:[AD_DMM,AD_FXTF]},1:{head:"その指さばき、本物の相場で試す？",ads:[AD_FXTF,AD_DMM]},2:{head:"本当のトレードがしたくなった？",ads:[AD_DMM,AD_FXTF]},3:{head:"本当のトレードがしたくなった？",ads:[AD_FXTF,AD_DMM]},4:{head:"本当のトレードがしたくなった？",ads:[AD_DMM,AD_FXTF]},5:{head:"その指さばき、本物の相場で試す？",ads:[AD_FXTF,AD_DMM]},6:{head:"堅実派でも、FXのデモ口座で練習はアリ",ads:[AD_TOSSY,AD_DMMKABU]},7:{head:"その指さばき、本物の相場で試す？",ads:[AD_DMM,AD_FXTF]}};
 let adShown=false;
-function showAds(idx){if(adShown)return;adShown=true;const m=AD_MAP[idx]||AD_MAP[2];$("adHeadText").textContent=m.head;const box=$("adLinks");box.innerHTML="";m.ads.forEach(ad=>{const a=document.createElement("a");a.className="adBtn";a.href=ad.href;a.rel="nofollow sponsored noopener";a.target="_blank";a.textContent=ad.label;box.appendChild(a);const im=document.createElement("img");im.className="adImp";im.alt="";im.src=ad.imp;box.appendChild(im);});}
-function faTodayJST(){
+function showAds(idx){loadKindle();if(adShown)return;adShown=true;const m=AD_MAP[idx]||AD_MAP[2];$("adHeadText").textContent=m.head;const box=$("adLinks");box.innerHTML="";m.ads.forEach(ad=>{const a=document.createElement("a");a.className="adBtn";a.href=ad.href;a.rel="nofollow sponsored noopener";a.target="_blank";a.textContent=ad.label;box.appendChild(a);const im=document.createElement("img");im.className="adImp";im.alt="";im.src=ad.imp;box.appendChild(im);});}
+function adTodayJST(){
  const p={};new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(x=>{p[x.type]=x.value;});
  return p.year+"-"+p.month+"-"+p.day;
 }
-let faBusy=false;
-$("faClose").onclick=()=>location.reload();
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&$("fullAd").style.display==="flex")location.reload();
-});
-[$("faImgLink"),$("faLink")].forEach(a=>a.addEventListener("click",()=>setTimeout(()=>location.reload(),100)));
-$("againBtn").onclick=async()=>{
- if(faBusy)return;faBusy=true;
- let n=0;
- try{n=(parseInt(sessionStorage.getItem("faRetryCount")||"0",10)||0)+1;sessionStorage.setItem("faRetryCount",String(n));}
- catch(e){location.reload();return;}
- if(n%3!==0){location.reload();return;}
- const today=faTodayJST(),v=today.replace(/-/g,"");
+let kindleLoaded=false;
+async function loadKindle(){
+ if(kindleLoaded)return;kindleLoaded=true;
+ const today=adTodayJST(),v=today.replace(/-/g,"");
  let d=null;
  try{const r=await fetch("ad/ad.json?v="+v);if(r.ok)d=await r.json();}catch(e){}
- if(!d||!d.until||today>d.until){location.reload();return;}
- $("faImg").src=d.image+(d.image.includes("?")?"&":"?")+"v="+v;
- $("faTitle").textContent=d.title;$("faPrice").textContent=d.price;$("faCatch").textContent=d.catch;
- const u=d.until.split("-");$("faUntil").textContent=parseInt(u[1],10)+"/"+parseInt(u[2],10)+"まで";
- $("faImgLink").href=d.url;$("faLink").href=d.url;
- $("fullAd").style.display="flex";
-};
+ if(!d||!d.until||today>d.until||!d.title||!d.url)return;
+ $("kindleTitle").textContent=d.title;$("kindleTitle").href=d.url;
+ $("kindleCatch").textContent=d.catch||"";$("kindleBtn").href=d.url;
+ $("kindleBox").style.display="block";
+}
+$("againBtn").onclick=()=>location.reload();
 $("shareBtn").onclick=()=>{
  const url="https://twitter.com/intent/tweet?text="+
   encodeURIComponent(window._shareText||"")+"&url="+encodeURIComponent(location.href);

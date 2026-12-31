@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>ろくろで木を削る</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { width:100%; height:100%; overflow:hidden; background:#171310; }
+  body { font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; color:#f3e9d7; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; }
+  #hud {
+    position:fixed; top:0; left:0; right:0; z-index:10;
+    padding:calc(10px + env(safe-area-inset-top)) 16px 0;
+    text-align:center; pointer-events:none;
+    text-shadow:2px 2px 0 #000;
+  }
+  #hud h1 { font-size:26px; font-weight:900; letter-spacing:.08em; }
+  #hud p { margin-top:4px; font-size:14px; font-weight:700; color:#ffd98a; }
+  #resetBtn {
+    position:fixed; left:50%; transform:translateX(-50%);
+    bottom:calc(18px + env(safe-area-inset-bottom)); z-index:10;
+    min-width:200px; padding:14px 28px;
+    font-size:19px; font-weight:900; letter-spacing:.1em;
+    color:#1c1206; background:#ffb43a;
+    border:3px solid #000; border-radius:12px;
+    box-shadow:0 4px 0 #000; cursor:pointer; touch-action:manipulation;
+  }
+  #resetBtn:active { transform:translateX(-50%) translateY(3px); box-shadow:0 1px 0 #000; }
+  #loadError {
+    position:fixed; inset:0; z-index:20; display:none;
+    align-items:center; justify-content:center; padding:24px;
+    background:#171310; text-align:center;
+  }
+  #loadError .box {
+    max-width:420px; padding:24px 20px;
+    border:3px solid #ffb43a; border-radius:14px; background:#241b12;
+  }
+  #loadError h2 { font-size:20px; margin-bottom:10px; }
+  #loadError p { font-size:15px; line-height:1.7; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="hud">
+  <h1>ろくろで木を削る</h1>
+  <p>回る木を指でなぞると、その形に削れる</p>
+</div>
+<button id="resetBtn" type="button">削り直し</button>
+<div id="loadError">
+  <div class="box">
+    <h2>読み込みに失敗しました</h2>
+    <p>3Dライブラリ（Three.js）をCDNから読み込めませんでした。<br>
+    通信環境を確認して、ページを再読み込みしてください。</p>
+  </div>
+</div>
+<script>
+  window.__komaBootTimer = setTimeout(function () {
+    if (!window.__komaBooted) {
+      document.getElementById('loadError').style.display = 'flex';
+    }
+  }, 9000);
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ============ 基本パラメータ ============ */
+const SLICES = 80;
+const LENGTH = 4.6;
+const R_INIT = 1.0;
+const R_MIN  = 0.22;
+const SEGMENTS = 96;
+const SPIN_SPEED = 13.0;
+const BRUSH_SIGMA = 2.6;
+const MAX_SLOPE = 0.085;
+
+const radii = new Float32Array(SLICES).fill(R_INIT);
+
+/* ============ レンダラ / シーン / カメラ ============ */
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x171310);
+
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+
+function layout() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const fitH = (LENGTH / 2 + 0.62) / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
+  const fitV = 2.6 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const dist = Math.max(fitH, fitV, 6.2);
+  camera.position.set(0, dist * 0.30, dist * 0.95);
+  camera.lookAt(0, -0.38, 0);
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', layout);
+
+/* ============ ライト ============ */
+scene.add(new THREE.HemisphereLight(0xfff2dd, 0x33241a, 0.55));
+const sun = new THREE.DirectionalLight(0xffffff, 2.5);
+sun.position.set(3.5, 6, 5);
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xbfd4ff, 0.45);
+fill.position.set(-5, 2, 3);
+scene.add(fill);
+
+/* ============ トゥーン用グラデーション ============ */
+function makeGradientMap(steps) {
+  const data = new Uint8Array(steps);
+  for (let i = 0; i < steps; i++) data[i] = Math.round(255 * (0.22 + 0.78 * i / (steps - 1)));
+  const tex = new THREE.DataTexture(data, steps, 1, THREE.RedFormat);
+  tex.minFilter = THREE.NearestFilter;
+  tex.magFilter = THREE.NearestFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
+const gradientMap = makeGradientMap(4);
+
+/* ============ 木目テクスチャ（プロシージャル） ============ */
+function makeWoodTexture() {
+  const W = 1024, H = 512;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#c98d4e';
+  ctx.fillRect(0, 0, W, H);
+
+  let seed = 1234567;
+  const rand = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  for (let i = 0; i < 26; i++) {
+    const x = rand() * W, w = 30 + rand() * 110;
+    ctx.fillStyle = rand() < 0.5 ? 'rgba(146,90,38,0.20)' : 'rgba(232,178,110,0.20)';
+    ctx.fillRect(x, 0, w, H);
+    if (x + w > W) ctx.fillRect(x - W, 0, w, H);
+  }
+  for (let i = 0; i < 150; i++) {
+    const x0 = rand() * W;
+    const amp = 2 + rand() * 7;
+    const wave = 60 + rand() * 160;
+    const phase = rand() * Math.PI * 2;
+    const dark = rand() < 0.72;
+    ctx.strokeStyle = dark ? `rgba(110,62,24,${0.25 + rand() * 0.45})`
+                           : `rgba(240,196,130,${0.3 + rand() * 0.4})`;
+    ctx.lineWidth = 0.8 + rand() * 2.6;
+    for (const ox of [0, -W, W]) {
+      ctx.beginPath();
+      for (let y = -10; y <= H + 10; y += 14) {
+        const x = x0 + ox + Math.sin(y / wave * Math.PI * 2 + phase) * amp;
+        if (y === -10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+  for (let i = 0; i < 7; i++) {
+    const x = rand() * W, y = rand() * H;
+    for (const ox of [0, -W, W]) {
+      const g = ctx.createRadialGradient(x + ox, y, 1, x + ox, y, 30);
+      g.addColorStop(0, 'rgba(74,40,14,0.95)');
+      g.addColorStop(0.55, 'rgba(110,62,24,0.55)');
+      g.addColorStop(1, 'rgba(110,62,24,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(x + ox, y, 13, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  for (let i = 0; i < 5; i++) {
+    const x = (i / 5) * W + rand() * 60;
+    ctx.fillStyle = 'rgba(96,54,20,0.35)';
+    ctx.fillRect(x, 0, 7, H);
+    if (x + 7 > W) ctx.fillRect(x - W, 0, 7, H);
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+/* ============ 木材メッシュ ============ */
+function buildWoodGeometry() {
+  const pts = [];
+  pts.push(new THREE.Vector2(0.001, -LENGTH / 2));
+  for (let i = 0; i < SLICES; i++) {
+    const y = -LENGTH / 2 + LENGTH * i / (SLICES - 1);
+    pts.push(new THREE.Vector2(Math.max(radii[i], 0.001), y));
+  }
+  pts.push(new THREE.Vector2(0.001, LENGTH / 2));
+  return new THREE.LatheGeometry(pts, SEGMENTS);
+}
+
+const woodMat = new THREE.MeshToonMaterial({ map: makeWoodTexture(), gradientMap });
+
+const outlineMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  uniforms: { uThickness: { value: 0.042 } },
+  vertexShader: `
+    uniform float uThickness;
+    void main() {
+      vec3 p = position + normal * uThickness;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    }`,
+  fragmentShader: `
+    void main() { gl_FragColor = vec4(0.05, 0.03, 0.02, 1.0); }`
+});
+
+const spinGroup = new THREE.Group();
+scene.add(spinGroup);
+
+let woodGeo = buildWoodGeometry();
+const woodMesh = new THREE.Mesh(woodGeo, woodMat);
+const outlineMesh = new THREE.Mesh(woodGeo, outlineMat);
+for (const m of [woodMesh, outlineMesh]) {
+  m.rotation.z = Math.PI / 2;
+  spinGroup.add(m);
+}
+
+let geoDirty = false;
+function rebuildGeometry() {
+  const old = woodGeo;
+  woodGeo = buildWoodGeometry();
+  woodMesh.geometry = woodGeo;
+  outlineMesh.geometry = woodGeo;
+  old.dispose();
+  geoDirty = false;
+}
+
+/* ============ ろくろ本体 ============ */
+function toonBox(w, h, d, color, x, y, z) {
+  const geo = new THREE.BoxGeometry(w, h, d);
+  const mesh = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ color, gradientMap }));
+  mesh.position.set(x, y, z);
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(geo),
+    new THREE.LineBasicMaterial({ color: 0x0d0906 })
+  );
+  mesh.add(edges);
+  scene.add(mesh);
+  return mesh;
+}
+function toonCyl(rTop, rBottom, h, color, x, y, z) {
+  const geo = new THREE.CylinderGeometry(rTop, rBottom, h, 40);
+  const mesh = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ color, gradientMap }));
+  mesh.position.set(x, y, z);
+  mesh.rotation.z = Math.PI / 2;
+  scene.add(mesh);
+  return mesh;
+}
+
+const bedY = -1.55;
+toonBox(6.6, 0.34, 1.15, 0x3d4a52, 0, bedY, 0);
+toonBox(0.5, 1.15, 1.0, 0x2c363d, -2.7, bedY - 0.72, 0);
+toonBox(0.5, 1.15, 1.0, 0x2c363d,  2.7, bedY - 0.72, 0);
+toonBox(1.05, 1.9, 1.25, 0x52707d, -3.05, -0.55, 0);
+toonBox(1.2, 0.8, 1.35, 0x3d4a52, -3.05, -1.35, 0);
+const chuck = toonCyl(0.52, 0.52, 0.55, 0x8a8f96, -LENGTH / 2 - 0.22, 0, 0);
+const chuckRing = toonCyl(0.60, 0.60, 0.18, 0x5b6066, -LENGTH / 2 - 0.45, 0, 0);
+toonBox(0.8, 1.55, 1.1, 0x52707d, 3.0, -0.72, 0);
+toonCyl(0.30, 0.30, 0.5, 0x8a8f96, LENGTH / 2 + 0.42, 0, 0);
+const center = new THREE.Mesh(
+  new THREE.ConeGeometry(0.20, 0.55, 32),
+  new THREE.MeshToonMaterial({ color: 0xb9bec6, gradientMap })
+);
+center.position.set(LENGTH / 2 + 0.10, 0, 0);
+center.rotation.z = Math.PI / 2;
+scene.add(center);
+
+toonBox(4.9, 0.14, 0.34, 0x6b4a2a, 0, -1.18, 0.95);
+toonBox(0.28, 0.55, 0.28, 0x3d4a52, -1.9, -1.45, 0.95);
+toonBox(0.28, 0.55, 0.28, 0x3d4a52,  1.9, -1.45, 0.95);
+
+const grid = new THREE.GridHelper(30, 30, 0x4a3a28, 0x2e241a);
+grid.position.y = bedY - 1.32;
+grid.material.transparent = true;
+grid.material.opacity = 0.55;
+scene.add(grid);
+
+/* ============ 削る処理 ============ */
+function carveAt(axial, targetR) {
+  targetR = Math.max(R_MIN, Math.min(R_INIT, targetR));
+  const centerIdx = (axial + LENGTH / 2) / LENGTH * (SLICES - 1);
+  const reach = Math.ceil(BRUSH_SIGMA * 3);
+  let changed = false;
+  for (let i = Math.max(0, Math.floor(centerIdx - reach));
+       i <= Math.min(SLICES - 1, Math.ceil(centerIdx + reach)); i++) {
+    const d = (i - centerIdx) / BRUSH_SIGMA;
+    const w = Math.exp(-d * d);
+    const desired = radii[i] + (targetR - radii[i]) * w;
+    if (desired < radii[i] - 1e-5) {
+      radii[i] = Math.max(R_MIN, desired);
+      changed = true;
+    }
+  }
+  if (changed) {
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 1; i < SLICES; i++) {
+        if (radii[i] - radii[i - 1] > MAX_SLOPE) radii[i] = radii[i - 1] + MAX_SLOPE;
+        if (radii[i - 1] - radii[i] > MAX_SLOPE) radii[i - 1] = radii[i] + MAX_SLOPE;
+      }
+    }
+    geoDirty = true;
+  }
+}
+
+const raycaster = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+const hitPoint = new THREE.Vector3();
+
+function pointerToCarve(clientX, clientY) {
+  ndc.set((clientX / window.innerWidth) * 2 - 1,
+          -(clientY / window.innerHeight) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  if (!raycaster.ray.intersectPlane(hitPlane, hitPoint)) return null;
+  if (hitPoint.x < -LENGTH / 2 - 0.35 || hitPoint.x > LENGTH / 2 + 0.35) return null;
+  const axial = THREE.MathUtils.clamp(hitPoint.x, -LENGTH / 2, LENGTH / 2);
+  const targetR = Math.abs(hitPoint.y);
+  if (targetR > R_INIT + 0.45) return null;
+  return { axial, targetR };
+}
+
+let carving = false;
+let lastPos = null;
+const el = renderer.domElement;
+
+el.addEventListener('pointerdown', (e) => {
+  const p = pointerToCarve(e.clientX, e.clientY);
+  if (!p) return;
+  carving = true;
+  lastPos = p;
+  try { el.setPointerCapture(e.pointerId); } catch (_) {}
+  carveAt(p.axial, p.targetR);
+});
+el.addEventListener('pointermove', (e) => {
+  if (!carving) return;
+  const p = pointerToCarve(e.clientX, e.clientY);
+  if (!p) { lastPos = null; return; }
+  if (lastPos) {
+    const dist = Math.hypot(p.axial - lastPos.axial, p.targetR - lastPos.targetR);
+    const steps = Math.max(1, Math.ceil(dist / 0.03));
+    for (let s = 1; s <= steps; s++) {
+      carveAt(
+        lastPos.axial + (p.axial - lastPos.axial) * s / steps,
+        lastPos.targetR + (p.targetR - lastPos.targetR) * s / steps
+      );
+    }
+  } else {
+    carveAt(p.axial, p.targetR);
+  }
+  lastPos = p;
+});
+const endCarve = () => { carving = false; lastPos = null; };
+el.addEventListener('pointerup', endCarve);
+el.addEventListener('pointercancel', endCarve);
+
+/* ============ 削り直し ============ */
+function reset() {
+  radii.fill(R_INIT);
+  geoDirty = true;
+}
+document.getElementById('resetBtn').addEventListener('click', reset);
+
+/* ============ 外部公開API ============ */
+window.KOMA = {
+  getRadii() { return Array.from(radii); },
+  reset,
+  SLICES, LENGTH, R_INIT, R_MIN
+};
+
+/* ============ メインループ ============ */
+layout();
+let prev = performance.now();
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min((now - prev) / 1000, 0.05);
+  prev = now;
+  spinGroup.rotation.x -= SPIN_SPEED * dt;
+  chuck.rotation.x -= SPIN_SPEED * dt;
+  chuckRing.rotation.x -= SPIN_SPEED * dt;
+  if (geoDirty) rebuildGeometry();
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(tick);
+
+window.__komaBooted = true;
+clearTimeout(window.__komaBootTimer);
+</script>
+</body>
+</html>

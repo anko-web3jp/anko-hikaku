@@ -25,9 +25,9 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #hungerBar{background:repeating-linear-gradient(45deg,#ff9f2e 0 10px,#ffb84d 10px 20px)}
 #moodBar{background:repeating-linear-gradient(45deg,#ff5d8f 0 10px,#ff87ab 10px 20px)}
 #cond{font-size:12px;font-weight:900;color:#ffe9a8;margin-top:4px;min-height:16px;text-shadow:1px 1px 0 #000}
-#moneyRow{display:flex;align-items:baseline;gap:6px;margin-top:3px;font-weight:900;text-shadow:1px 1px 0 #000;flex-wrap:nowrap}
+#moneyRow{display:flex;align-items:baseline;gap:6px;margin-top:3px;font-weight:900;text-shadow:1px 1px 0 #000;flex-wrap:wrap}
 #moneyLabel{font-size:15px;color:#ffe082;white-space:nowrap;flex:none}
-#moneySub{font-size:11.5px;color:#bfe3ff;white-space:nowrap;flex:none}
+#moneySub{font-size:11.5px;color:#bfe3ff;white-space:nowrap;flex:none;word-break:keep-all}
 .iconBtns{display:flex;flex-direction:column;gap:8px;pointer-events:auto}
 .iconBtn{min-width:52px;min-height:44px;padding:6px 8px;font-size:13px;font-weight:900;color:#fff;cursor:pointer}
 .iconBtn:active{transform:translateY(2px)}
@@ -74,11 +74,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .shopItem .sBuy.owned{background:#c8e6c9;cursor:default}
 .shopItem .sBuy.cant{background:#eceff1;color:#b71c1c}
 .shopItem .sBuy:active{transform:translateY(2px)}
-#feedMenu{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,calc(100vw - 16px));bottom:calc(var(--actH) + 6px + env(safe-area-inset-bottom));z-index:11;padding:10px;display:none;max-height:calc(100dvh - var(--actH) - 132px);overflow-y:auto}
+#feedMenu{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,calc(100vw - 16px));bottom:calc(var(--actH) - 2px + env(safe-area-inset-bottom));z-index:11;padding:10px;display:none;max-height:calc(100dvh - var(--actH) - 104px);overflow-y:auto}
 #feedMenu.show{display:block}
 #feedMenu h2{font-size:15px;margin-bottom:6px;text-shadow:1px 1px 0 #000}
 .foodBtn{display:flex;width:100%;min-height:54px;align-items:center;gap:9px;margin-top:7px;padding:7px 10px;text-align:left;font-size:16px;font-weight:900;color:#17202e;background:#fff8e1;border:3px solid #111;border-radius:14px;cursor:pointer}
-.foodBtn small{display:block;font-size:12px;color:#5d4a1f;line-height:1.35}
+.foodBtn small{display:block;font-size:12px;color:#5d4a1f;line-height:1.35;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+.foodBtn>span:nth-child(2){flex:1;min-width:0}
+#feedMenu{background:rgba(18,24,38,.97)}
 .foodBtn .ico{font-size:28px}
 .foodBtn:disabled{filter:grayscale(1);opacity:.5}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(4,6,13,.94);display:none;align-items:center;justify-content:center;padding:14px}
@@ -90,6 +92,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .zStage{font-size:14px;font-weight:900;color:#ffd54a;margin:14px 0 2px;text-shadow:1px 1px 0 #000}
 #zukanChart{width:100%;height:82px;background:#10233c;border:3px solid #111;border-radius:12px;margin-top:8px}
 #zukanMeaning{font-size:14px;font-weight:800;line-height:1.55;margin-top:8px}
+#zukanDesc,#zukanMeaning,.legendGuide{word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+.nb{white-space:nowrap}
+#zukanScrollHint{position:static;flex:none;margin:8px 0 0}
+#zukanFooter{margin-top:8px}
 .signTag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:900;color:#17202e;background:#ffd54a;border:2px solid #111}
 .signTag.sell{background:#82b1ff}.signTag.neutral{background:#eceff1}
 .disclaimer{font-size:11px;opacity:.75;font-weight:700;margin-top:4px}
@@ -295,12 +301,14 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #tradeHead .headCap{font-size:11px;font-weight:900;color:#ffe9a8;text-shadow:1px 1px 0 #000;line-height:1.1}
 #tradeHead .fallHair{position:absolute;left:50%;top:8px;width:3px;height:13px;border-radius:2px;background:#263238;box-shadow:0 0 0 1px rgba(255,255,255,.35);animation:fallHair 1.5s ease-in forwards}
 @keyframes fallHair{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--fx,14px),58px) rotate(230deg);opacity:0}}
-#tradeBottom{width:min(980px,100%);margin:0 auto;padding:5px 8px calc(5px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:5px}
+#tradeBottom{position:relative;z-index:3;background:#0b1220;width:min(980px,100%);margin:0 auto;padding:5px 8px calc(5px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:5px}
+#tradeToast{min-height:26px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:900;color:#ffe9a8;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;border-radius:999px;padding:2px 10px}
+#tradeToast.show{background:rgba(255,213,74,.16);outline:2px solid rgba(255,213,74,.55)}
 #miniGame.tradeMode #miniMsg:empty{display:none}
 #miniGame.tradeMode #miniMsg{top:calc(60px + env(safe-area-inset-top));font-size:clamp(16px,4.6vw,24px);background:rgba(14,20,34,.92);border:3px solid #111;border-radius:999px;padding:5px 16px;max-width:92vw}
 #tradePosLine .posSeg{display:inline-block;white-space:nowrap;margin-right:8px}
 
-#tradeInfo{padding:7px 10px;background:rgba(18,24,38,.95);border:3px solid #111;border-radius:12px;font-size:13px;font-weight:900;line-height:1.45}
+#tradeInfo{padding:7px 10px;background:#121a2a;border:3px solid #111;border-radius:12px;font-size:13px;font-weight:900;line-height:1.45}
 #tradeInfo .tiRow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #tradeInfoR{flex:none}#tradeInfoL{min-width:0}
 #tradePosLine{color:#ffe9a8}
@@ -319,7 +327,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #tradeBuy{background:linear-gradient(#ff8a80,#e53935)}
 #tradeSell{background:linear-gradient(#82b1ff,#2563eb)}
 #tradeClose{background:linear-gradient(#ffe082,#ffb300);color:#17202e}
-#tradeNote{font-size:11px;line-height:1.35;text-align:center;color:#b9cee2;font-weight:700}
+#tradeNote{font-size:11px;line-height:1.35;text-align:center;color:#b9cee2;font-weight:700;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
 #tradeSetup{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:10px;background:#0b1220}
 #tradeSetup.show{display:flex}
 #tradeSetupCard{width:min(440px,100%);max-height:calc(100dvh - 20px);overflow:auto;padding:13px 14px;background:#141d30}
@@ -390,6 +398,14 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
  .foodBtn{font-size:15.5px}
  .foodBtn .ico{font-size:24px}
  .foodBtn .stock{font-size:12px;padding:3px 7px}
+ #feedMenu{padding:8px}
+ #feedMenu h2{font-size:14px;margin-bottom:2px}
+ .foodBtn{min-height:50px;margin-top:6px;padding:5px 8px;gap:7px;font-size:15px}
+ .foodBtn small{font-size:11px;line-height:1.3}
+ .foodBtn .ico{font-size:22px}
+ .foodBtn .stock{font-size:11.5px;padding:2px 6px}
+ #feedShopBtn{min-height:44px;margin-top:7px;font-size:15px}
+ #feedNote{font-size:11.5px;margin-top:5px;line-height:1.35}
 }
 @media (max-height:620px){
  #evoText{font-size:23px}
@@ -402,6 +418,108 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
  #zukanMeaning{font-size:13px;line-height:1.45;margin-top:6px}
  .zStage{margin:9px 0 2px;font-size:13px}
  .zItem{min-height:46px}
+}
+/* Phase 2: ジカンミー求人・ミニゲーム選択の読みやすさ／孵化表示 */
+.jikanLead,.jikanJobName,.jikanMeta,.jikanGoal,.jikanWorkTitle,#miniMenuNote,.miniItem small{word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+.jikanDiff{white-space:nowrap}
+#jikanMoreHint{position:static;flex:none;margin:0 8px 8px}
+#hatchBanner{position:fixed;left:50%;top:calc(122px + env(safe-area-inset-top));z-index:16;transform:translateX(-50%) scale(.85);width:max-content;max-width:94vw;padding:12px 20px;text-align:center;font-size:clamp(20px,6vw,30px);font-weight:900;line-height:1.3;color:#ffe082;background:rgba(14,20,34,.97);border:4px solid #ffd54a;border-radius:18px;box-shadow:0 5px 0 rgba(0,0,0,.5);text-shadow:2px 2px 0 #000;word-break:keep-all;pointer-events:none;opacity:0;transition:transform .2s}
+#hatchBanner.show{opacity:1;transform:translateX(-50%) scale(1)}
+/* 退場（Phase 3）：墓＋陰線おばけ＋新しい卵への案内。文字は11px以上・単語途中改行なし */
+#status.danger{outline:3px solid #ff5252;outline-offset:-3px}
+#status.danger #cond{color:#ffab91}
+#retireOverlay{position:fixed;inset:0;z-index:17;display:none;align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(10,16,34,.06) 42%,rgba(10,16,34,.42))}
+#retireOverlay.show{display:flex}
+#retireCard{width:min(460px,100%);padding:12px 14px;text-align:center}
+#retireTitle{font-size:clamp(24px,7vw,34px);font-weight:900;line-height:1.2;color:#b3e5fc;text-shadow:3px 3px 0 #111;letter-spacing:.06em}
+#retireBody{margin-top:6px;font-size:14px;font-weight:800;line-height:1.55;color:#fff;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+#retireBody .nb{white-space:nowrap}
+#retirePos{margin-top:5px;font-size:12.5px;font-weight:900;line-height:1.5;color:#ffe9a8;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+#retireBtns{display:flex;gap:8px;margin-top:10px}
+#retireBtns button{min-height:52px;font-size:15px;font-weight:900;border:3px solid #111;border-radius:14px;cursor:pointer;line-height:1.25;padding:6px 8px;white-space:nowrap}
+#retireNewEgg{flex:1.45;color:#17202e;background:linear-gradient(#ffe082,#ffb300)}
+#retireZukan,#retireTrade{flex:1;color:#17202e;background:#eceff1}
+#retireTrade{display:none}
+#retireTrade.show{display:block}
+@media (max-width:640px){
+ #retireCard{padding:10px 11px}
+ #retireBody{font-size:13px;line-height:1.5}
+ #retirePos{font-size:12px}
+ #retireBtns{gap:6px;margin-top:8px}
+ #retireBtns button{min-height:50px;font-size:13px;padding:5px 3px}
+}
+
+/* 殿堂入り（Phase 4）：表彰式＋殿堂の部屋。文字は11px以上・単語途中改行なし */
+#ceremonyOverlay{position:fixed;inset:0;z-index:18;display:none;align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(60,40,0,.04) 38%,rgba(40,26,0,.48))}
+#ceremonyOverlay.show{display:flex}
+#ceremonyCard{width:min(470px,100%);padding:12px 14px;text-align:center;background:rgba(38,28,8,.95);outline:3px solid #ffd54a;outline-offset:-7px;max-height:calc(100dvh - 20px);overflow-y:auto}
+#ceremonyTitle{font-size:clamp(26px,7.5vw,38px);font-weight:900;line-height:1.2;color:#ffd54a;text-shadow:3px 3px 0 #111;letter-spacing:.05em}
+#ceremonySub{margin-top:4px;font-size:14px;font-weight:900;line-height:1.5;color:#fff;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+.hallStats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px;text-align:left}
+.hallStat{background:#fff8e1;color:#17202e;border:3px solid #111;border-radius:12px;padding:7px 10px;min-width:0}
+.hallStat.wide{grid-column:1/-1}
+.hallStat .hsLab{font-size:11.5px;font-weight:900;color:#8a6d1f;white-space:nowrap}
+.hallStat .hsVal{font-size:16px;font-weight:900;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+#ceremonyNameRow{display:flex;gap:8px;align-items:center;margin-top:9px;text-align:left}
+#ceremonyNameRow label{font-size:13px;font-weight:900;color:#ffe9a8;white-space:nowrap;line-height:1.3}
+#ceremonyName{flex:1;min-width:0;min-height:46px;font-size:17px;font-weight:900;color:#17202e;background:#fff;border:3px solid #111;border-radius:12px;padding:6px 10px;font-family:inherit}
+#ceremonyPos,#hallNote{margin-top:7px;font-size:12.5px;font-weight:900;line-height:1.5;color:#ffe9a8;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+#ceremonyBtns{display:flex;gap:8px;margin-top:10px}
+#ceremonyBtns button{white-space:nowrap;min-height:54px;font-size:15px;font-weight:900;border:3px solid #111;border-radius:14px;cursor:pointer;line-height:1.25;padding:6px 8px}
+#ceremonyDecorate{flex:1.5;color:#17202e;background:linear-gradient(#ffe082,#ffb300)}
+#ceremonyLater{flex:1;color:#17202e;background:#eceff1}
+#hallModal{z-index:24}
+#hallModal .modalCard{width:min(620px,100%);height:min(96%,820px);display:flex;flex-direction:column;overflow:hidden;padding:13px;background:rgba(30,22,10,.97);outline:3px solid #ffd54a;outline-offset:-7px}
+#hallHead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#hallHead h2{margin:0;color:#ffd54a}
+#hallCount{font-size:13px;font-weight:900;color:#ffe9a8;white-space:nowrap}
+#hallCanvasWrap{flex:none;height:min(38dvh,340px);min-height:190px;border:3px solid #111;border-radius:14px;overflow:hidden;background:linear-gradient(#3a2c14,#171106);margin:9px 0;touch-action:none}
+#hallCanvasWrap canvas{width:100%;height:100%}
+#hallScroll{overflow-y:auto;min-height:0;flex:1;padding-right:2px;padding-bottom:4px}
+#hallPlaque{background:#fff8e1;color:#17202e;border:3px solid #111;border-radius:14px;padding:10px 12px}
+#hallPlaqueName{font-size:21px;font-weight:900;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+#hallPlaqueSub{font-size:12.5px;font-weight:900;color:#8a6d1f;line-height:1.45;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+#hallPlaque .hallStats{margin-top:8px}
+#hallPlaque .hallStat{background:#fff}
+#hallPlaque #hallNote{color:#6a4a00}
+#hallChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.hallChip{flex:1 1 30%;min-height:46px;padding:5px 6px;font-size:13px;font-weight:900;color:#17202e;background:#eceff1;border:3px solid #111;border-radius:12px;cursor:pointer;line-height:1.25;word-break:keep-all;font-family:inherit}
+.hallChip.sel{background:#ffd54a}
+.hallChip.locked{background:#455a6b;color:#d7e3ec}
+.hallChip small{display:block;font-size:11px}
+#hallFooter{flex:none}
+#hallFooter button{white-space:nowrap}
+#hallNewEgg{display:none;background:linear-gradient(#ffe082,#ffb300)}
+#hallNewEgg.show{display:block;flex:2.1}
+#hallOverview,#hallClose{flex:.9}
+#hallTrade{display:none}
+#hallTrade.show{display:block}
+@media (max-width:640px){
+ #ceremonyCard{padding:10px 11px}
+ #ceremonySub{font-size:13px}
+ .hallStat .hsVal{font-size:15px}
+ #ceremonyBtns{gap:6px}
+ #ceremonyBtns button{min-height:52px;font-size:14px;padding:5px 4px}
+ #hallModal .modalCard{padding:11px}
+ #hallCanvasWrap{height:min(34dvh,300px);min-height:168px;margin:7px 0}
+ #hallPlaqueName{font-size:19px}
+ #hallFooter{gap:6px}
+ #hallFooter button{font-size:13px;padding:5px 2px;min-height:50px}
+}
+@media (max-height:620px){
+ #ceremonyCard{padding:8px 10px}
+ #ceremonyTitle{font-size:23px}
+ #ceremonySub{font-size:12.5px;line-height:1.4;margin-top:2px}
+ #ceremonyNameRow{margin-top:6px}
+ #ceremonyName{min-height:40px;font-size:15px}
+ .hallStats{gap:5px;margin-top:6px}
+ .hallStat{padding:5px 8px}
+ .hallStat .hsVal{font-size:14px}
+ #ceremonyBtns{margin-top:7px}
+ #ceremonyBtns button{min-height:47px}
+ #hallCanvasWrap{height:150px;min-height:140px}
+ #hallPlaque{padding:8px 10px}
+ .hallChip{min-height:42px}
 }
 </style>
 <script type="importmap">
@@ -427,6 +545,28 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div id="bubble"></div>
 <div id="investorBubble"></div>
 <div id="mangaText"></div>
+<div id="hatchBanner" role="status"></div>
+<div id="retireOverlay"><div id="retireCard" class="panel">
+  <div id="retireTitle">上場廃止…</div>
+  <div id="retireBody"></div>
+  <div id="retirePos"></div>
+  <div id="retireBtns">
+    <button id="retireZukan">📖 図鑑を見る</button>
+    <button id="retireTrade">💇 ポジションを見る</button>
+    <button id="retireNewEgg">🥚 新しい卵から始める</button>
+  </div>
+</div></div>
+<div id="ceremonyOverlay"><div id="ceremonyCard" class="panel">
+  <div id="ceremonyTitle">🏆 殿堂入り！</div>
+  <div id="ceremonySub"></div>
+  <div id="ceremonyNameRow"><label for="ceremonyName">名前を<br>つけよう</label><input id="ceremonyName" maxlength="12" autocomplete="off"></div>
+  <div class="hallStats" id="ceremonyStats"></div>
+  <div id="ceremonyPos"></div>
+  <div id="ceremonyBtns">
+    <button id="ceremonyLater">あとで飾る</button>
+    <button id="ceremonyDecorate">🏆 殿堂に飾る</button>
+  </div>
+</div></div>
 <div id="toast" class="panel"></div>
 <div id="feedMenu" class="panel">
   <h2>どの養分をあげる？</h2>
@@ -452,9 +592,29 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <div id="zukanMeaning"></div>
     <div id="zukanList"></div>
     <div id="zukanFood"></div>
-    <div class="scrollHint" id="zukanScrollHint">▼ 下に続きがあるよ</div>
   </div>
-  <div class="rowBtns" id="zukanFooter"><button id="zukanShare">𝕏 でシェア</button><button class="sub" id="zukanClose">閉じる</button></div>
+  <div class="scrollHint" id="zukanScrollHint">▼ 下に続きがあるよ</div>
+  <div class="rowBtns" id="zukanFooter"><button id="zukanHall">🏆 殿堂</button><button id="zukanShare">𝕏 でシェア</button><button class="sub" id="zukanClose">閉じる</button></div>
+</div></div>
+<div class="modal" id="hallModal"><div class="modalCard panel">
+  <div id="hallHead"><h2>🏆 ローソク足殿堂</h2><span id="hallCount"></span></div>
+  <div id="hallCanvasWrap" title="ドラッグで少し回せるよ"></div>
+  <div id="hallScroll">
+    <div id="hallPlaque">
+      <div id="hallPlaqueName"></div>
+      <div id="hallPlaqueSub"></div>
+      <div class="hallStats" id="hallPlaqueStats"></div>
+      <div id="hallNote"></div>
+    </div>
+    <div id="hallChips"></div>
+  </div>
+  <div class="scrollHint" id="hallScrollHint">▼ 下に続きがあるよ</div>
+  <div class="rowBtns" id="hallFooter">
+    <button id="hallTrade">💇 ポジションを見る</button>
+    <button id="hallOverview" class="sub">全体を見る</button>
+    <button id="hallClose" class="sub">閉じる</button>
+    <button id="hallNewEgg">🥚 新しい卵へ</button>
+  </div>
 </div></div>
 <div class="modal" id="shopModal"><div class="modalCard panel">
   <div id="shopHead"><h2>🛒 ローソク足ショップ</h2><span id="shopMoney">💰 ¥3,000</span><span id="shopAssets"></span></div>
@@ -480,7 +640,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <div id="rhythmJudge"></div><div id="rhythmCombo"></div>
   <div id="jikanWrap"><div id="jikanPhone">
     <div id="jikanHead"><div class="jhTop"><span class="jhLogo">📱 ジカンミー</span><span class="jhSub">スキマで稼ぐ</span><span class="jhMoney" id="jikanMoney"></span></div></div>
-    <div id="jikanBody"></div>
+    <div id="jikanBody"></div><div class="scrollHint" id="jikanMoreHint">▼ 下にも求人があるよ</div>
   </div></div>
   <div id="miniMsg"></div><div id="miniSub"></div>
   <div id="miniControls"></div>
@@ -491,6 +651,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       <div id="tradeHeadline"></div>
     </div>
     <div id="tradeBottom">
+      <div id="tradeToast" aria-live="polite"></div>
       <div id="tradeInfo">
         <div class="tiRow"><span id="tradeInfoL"></span><span id="tradeInfoR"></span></div>
         <div id="tradePosLine"></div>
@@ -503,7 +664,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
         <button id="tradeSell">📉 売り<small>ショート</small></button>
         <button id="tradeClose">💰 決済<small>ポジションなし</small></button>
       </div>
-      <div id="tradeNote">※このゲームのレバ1000倍はフィクションです。国内FXの個人向けレバレッジは最大25倍。</div>
+      <div id="tradeNote"><span class="nb">※このゲームのレバ1000倍はフィクションです。</span><span class="nb">国内FXの個人向けレバレッジは最大25倍。</span></div>
     </div>
   </div>
   <div id="tradeSetup"><div id="tradeSetupCard" class="panel">
@@ -516,15 +677,15 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <input type="range" id="tradeLevRange" min="0" max="100" value="33" aria-label="レバレッジ">
     <p id="tradeSetupInfo"></p>
     <button id="tradeStartBtn">▶ チャートを見る</button>
-    <p class="disclaimer">※このゲームのレバ1000倍はフィクションです。国内FXの個人向けレバレッジは最大25倍。ゲーム内のお金だけを使うよ。</p>
+    <p class="disclaimer"><span class="nb">※このゲームのレバ1000倍はフィクションです。</span><span class="nb">国内FXの個人向けレバレッジは最大25倍。</span><span class="nb">ゲーム内のお金だけを使うよ。</span></p>
   </div></div>
   <div id="miniResult"><div class="modalCard panel"><h2 id="miniResultTitle"></h2><p id="miniResultBody"></p>
     <div class="rowBtns"><button id="miniAgainBtn">もう1回</button><button class="sub" id="miniBackBtn">もどる</button></div></div></div>
 </div>
 <div class="modal" id="confirmModal"><div class="modalCard panel">
-  <h2>卵から育て直す？</h2><p>いまの子とはお別れして、新しい卵から育てるよ。</p>
-  <div class="rowBtns"><button id="confirmNewEgg">もう一度卵から育てる<small style="display:block;font-size:11px">図鑑は残る</small></button></div>
-  <div class="rowBtns"><button class="sub" id="confirmYes">図鑑も消して最初から</button><button class="sub" id="confirmNo">やめる</button></div>
+  <h2>卵から育て直す？</h2><p>いまの子とはお別れして、新しい卵から育てるよ。図鑑・殿堂・お金は残るよ。</p>
+  <div class="rowBtns"><button id="confirmNewEgg">もう一度卵から育てる<small style="display:block;font-size:11px">図鑑・殿堂は残る</small></button></div>
+  <div class="rowBtns"><button class="sub" id="confirmYes">図鑑・殿堂も消して最初から</button><button class="sub" id="confirmNo">やめる</button></div>
 </div></div>
 <div class="modal" id="awayModal"><div class="modalCard panel">
   <h2>🌱 留守の間に育ったよ</h2><p id="awayBody"></p>
@@ -560,6 +721,11 @@ const CARE={ // お世話の進行（進化間隔とは別定数）
 };
 const dur=ms=>ms/TIME.SPEED;
 const SAVE_KEY='candlePetV1';
+/* 退場（Phase 3）：おなか0 or 病気のまま現実時間で約12時間たつと退場。
+   閉じている間も数える。トレードの強制ロスカットとは無関係。
+   前ぶれ段階：1=顔色が悪い（危険開始〜）/ 2=ヒゲがだらんと垂れる（4時間〜）/
+   3=「損切りしてくれ…」とつぶやく（8時間〜）。餌やり・治療で回復したら全て解消。 */
+const RETIRE={LIMIT_MS:12*3600*1000,STAGE2_MS:4*3600*1000,STAGE3_MS:8*3600*1000};
 
 /* ========= お金・ショップ（Phase 2） =========
    ゲーム内通貨「円」だけ。現実のお金は一切使わない。
@@ -646,8 +812,8 @@ const SHOP_ITEMS=[
 ];
 const SHOP_BY_ID={};for(const it of SHOP_ITEMS)SHOP_BY_ID[it.id]=it;
 const FOOD_DEFS=[
- {type:'takane',icon:'📈',name:'高値づかみ養分',desc:'天井買い…上昇系に育ちやすい',price:600},
- {type:'panic',icon:'📉',name:'狼狽売り養分',desc:'底売り…下落系に育ちやすい',price:600},
+ {type:'takane',icon:'📈',name:'高値づかみ養分',desc:'上昇系に育ちやすい',price:600},
+ {type:'panic',icon:'📉',name:'狼狽売り養分',desc:'下落系に育ちやすい',price:600},
  {type:'lever',icon:'🎰',name:'レバ100倍養分',desc:'一気に育つが上下は賭け',price:3000},
 ];
 const WEALTH_LINES=[
@@ -678,7 +844,7 @@ const POINT_TEXT={
  eveningStar:{line:'反転の境目',text:'大陽線→小さな星→大陰線。上昇が止まった合図。'},
  doubleBottom:{line:'ネックライン',text:'同じ安値を2回つけて跳ねた。間の山（ネックライン）を抜けると強い。'},
  doubleTop:{line:'ネックライン',text:'同じ高値を2回つけて落ちた。間の谷（ネックライン）を割ると強い。'},
- pennant:{line:null,text:'高値が切り下がり安値が切り上がる三角。抜けた方向につきやすい。'},
+ pennant:{line:null,text:'高値が切り下がり、安値が切り上がる三角。抜けた方向につきやすい。'},
  windowGap:{line:'窓の下限',text:'前日の高値を飛び越えて始まり、すき間（窓）が空いている。'},
  gyakuSansan:{line:'ネックライン',text:'真ん中が一番深い3つの谷。ネックライン突破で底打ち確定に近づく。'},
  sansan:{line:'ネックライン',text:'真ん中が一番高い3つの山。ネックライン割れで天井確定に近づく。'},
@@ -686,7 +852,7 @@ const POINT_TEXT={
  saucer:{line:null,text:'お皿のような丸い底。ゆっくり買いが増えている形。'},
  legendGyaku:{line:'ネックライン',text:'真ん中が一番深い3つの谷。ネックライン突破で底打ち確定に近づく。'},
  legendSansan:{line:'ネックライン',text:'真ん中が一番高い3つの山。ネックライン割れで天井確定に近づく。'},
- legendPennant:{line:null,text:'高値が切り下がり安値が切り上がる黄金の三角。抜けた方向に大きく動きやすい。'},
+ legendPennant:{line:null,text:'高値が切り下がり、安値が切り上がる黄金の三角。抜けた方向に大きく動きやすい。'},
  legendSaucer:{line:null,text:'お皿のような丸い底が完成し、縁を越えて上がり始めた形。'},
  legendSanku:{line:'窓（すき間）',text:'窓を3回開けて踏み上げた形。勢いは最強だが、行き過ぎの反動にも注意。'},
 };
@@ -828,7 +994,22 @@ const rand=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function blankCounts(){return{takane:0,panic:0,lever:0,leverBull:0,leverBear:0,neglect:0,sick:0,cured:0,feeds:0,flushes:0};}
 function blankInventory(){return{food:{takane:0,panic:0,lever:0},owned:{}};}
-function defaultState(){const now=Date.now();return{ver:4,form:'egg',pol:0,stageStart:now,bornAt:now,eggTaps:0,hunger:70,mood:70,sick:false,overeatUntil:0,cureImmuneUntil:0,poops:[],counts:blankCounts(),stageCounts:blankCounts(),discovered:['egg'],sound:true,lastSeen:now,nextPoopAt:now+dur(CARE.POOP_EVERY_MS),route:null,expMs:0,leverReady:false,leverNextDrawAt:0,miniExpGrants:[],miniStats:{},stats:blankStats(),totalEaten:0,todayEaten:{date:'',items:[]},returnGraceUntil:0,money:ECON.INITIAL_MONEY,inventory:blankInventory(),salaryDate:todayStr(),tradeSettings:{betSel:500,lev:10,tpPct:0,slPct:0},tradePos:null};}
+/* 殿堂記録（Phase 4）：伝説5種ごとに1枠。name=表彰式で付けた名前（既定は最終の形の名前）
+   days=卵から殿堂入りまでの育てた日数 / bestProfit=その子を育てた期間中の
+   トレード1回決済の最高利益 / totalBestProfit=その伝説の歴代最高 / count=殿堂入り回数 */
+function sanitizeHallRecord(r,formId){
+  if(!r||typeof r!=='object'||!legendEntry(formId))return null;
+  const name=(typeof r.name==='string'&&r.name.trim())?r.name.trim().slice(0,24):FORMS[formId].name;
+  const best=Math.max(0,Math.round(+r.bestProfit||0));
+  return{form:formId,name,
+    days:clamp(Math.round(+r.days)||1,1,99999),bestProfit:best,
+    totalBestProfit:Math.max(best,Math.round(+r.totalBestProfit||0)),
+    count:clamp(Math.round(+r.count)||1,1,99999),
+    at:(typeof r.at==='number'&&isFinite(r.at)&&r.at>0)?r.at:Date.now(),
+    bornAt:(typeof r.bornAt==='number'&&isFinite(r.bornAt)&&r.bornAt>0)?r.bornAt:0};
+}
+function defaultState(){const now=Date.now();return{ver:4,form:'egg',pol:0,stageStart:now,bornAt:now,eggTaps:0,hunger:70,mood:70,sick:false,overeatUntil:0,cureImmuneUntil:0,poops:[],counts:blankCounts(),stageCounts:blankCounts(),discovered:['egg'],sound:true,lastSeen:now,nextPoopAt:now+dur(CARE.POOP_EVERY_MS),route:null,expMs:0,leverReady:false,leverNextDrawAt:0,miniExpGrants:[],miniStats:{},stats:blankStats(),totalEaten:0,todayEaten:{date:'',items:[]},returnGraceUntil:0,money:ECON.INITIAL_MONEY,inventory:blankInventory(),salaryDate:todayStr(),tradeSettings:{betSel:500,lev:10,tpPct:0,slPct:0},tradePos:null,
+  dangerSince:null,dangerCause:null,retirePending:null,retireCount:0,retireLog:[],petBestTradeProfit:0,hall:{},hallPending:null};}
 let S=defaultState();
 try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const p=JSON.parse(raw);S=Object.assign(defaultState(),p);
   S.counts=Object.assign(blankCounts(),p.counts||{});
@@ -865,13 +1046,67 @@ try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const p=JSON.parse(raw);S=O
     entryFrac:clamp(+tp0.entryFrac||0,0,1),
     tp:(+tp0.tp>0)?+tp0.tp:null,sl:(+tp0.sl>0)?+tp0.sl:null,
     lastCheckIdx:+tp0.lastCheckIdx||+tp0.entryIdx||0}:null;
+  // Phase 3 移行：退場タイマー・退場記録（古いセーブには無いので空から。
+  // すでに おなか0 / 病気 の旧セーブは applyOffline が lastSeen から数え始める）
+  S.dangerSince=(typeof p.dangerSince==='number'&&isFinite(p.dangerSince)&&p.dangerSince>0)?p.dangerSince:null;
+  S.dangerCause=['hunger','sick','both'].includes(p.dangerCause)?p.dangerCause:null;
+  const rp=(p.retirePending&&typeof p.retirePending==='object')?p.retirePending:null;
+  S.retirePending=(rp&&FORMS[rp.form]&&rp.form!=='egg')?{
+    at:+rp.at||Date.now(),detectedAt:+rp.detectedAt||+rp.at||Date.now(),form:rp.form,
+    cause:['hunger','sick','both'].includes(rp.cause)?rp.cause:'hunger',
+    money:(typeof rp.money==='number'&&isFinite(rp.money))?Math.round(rp.money):S.money,
+    posHeld:!!rp.posHeld}:null;
+  S.retireCount=Math.max(0,Math.floor(+p.retireCount||0));
+  S.retireLog=Array.isArray(p.retireLog)?p.retireLog.filter(r=>r&&FORMS[r.form]).slice(-20)
+    .map(r=>({at:+r.at||0,form:r.form,cause:['hunger','sick','both'].includes(r.cause)?r.cause:'hunger'})):[];
+  if(S.retireCount<S.retireLog.length)S.retireCount=S.retireLog.length;
+  // Phase 4 移行：殿堂記録・この子のトレード最高利益（古いセーブには無いので空/¥0から。
+  // 過去の決済ぶんは分からないので無理に推測しない）
+  S.petBestTradeProfit=Math.max(0,Math.round(+p.petBestTradeProfit||0));
+  S.hall={};
+  if(p.hall&&typeof p.hall==='object')
+    for(const e of LEGEND_TABLE.forms){const rec=sanitizeHallRecord(p.hall[e.id],e.id);if(rec)S.hall[e.id]=rec;}
+  const hp=sanitizeHallRecord(p.hallPending,p.hallPending&&p.hallPending.form);
+  S.hallPending=hp?Object.assign(hp,{
+    stage:(p.hallPending.stage==='hall')?'hall':'ceremony',
+    deferred:!!p.hallPending.deferred,offline:!!p.hallPending.offline}):null;
+  // 殿堂の枠と食い違う保留記録は枠側を正として直す。退場確定済みなら表彰式は出さない
+  if(S.hallPending&&!S.hall[S.hallPending.form])S.hall[S.hallPending.form]=sanitizeHallRecord(S.hallPending,S.hallPending.form);
+  if(S.retirePending)S.hallPending=null;
   S.ver=4;}}catch(e){}
-let pendingEvolve=false,awaySummary=null,miniActive=false;
+let pendingEvolve=false,awaySummary=null,miniActive=false,applyingOffline=false;
 function stageDuration(stage){return dur(TIME.STAGE_MS[stage]||3600*1000);}
 function evolveDueAt(){const st=FORMS[S.form].stage;if(st<1||st>=7)return Infinity;
   let due=S.stageStart+stageDuration(st)-(S.expMs||0);
   if(st===1&&(S.stageCounts.feeds||0)>=TIME.BABY_FEEDS_TO_EVOLVE)due=Math.min(due,Date.now());
   return due;}
+/* 伝説に到達した瞬間に殿堂の枠へ記録し、表彰式待ち（hallPending）にする。
+   同じ伝説への複数回到達：枠は最新の子で上書きし、countを増やして
+   歴代最高利益（totalBestProfit）は残す。同じ子の二重記録は bornAt で防ぐ。 */
+function recordLegendHall(formId,at,offline){
+  if(!legendEntry(formId))return null;
+  if(S.hallPending&&S.hallPending.form===formId&&S.hallPending.bornAt===S.bornAt)
+    return S.hallPending;
+  const prev=S.hall&&S.hall[formId];
+  if(prev&&prev.bornAt===S.bornAt)return null; // 記録済み（退場で表彰式を畳んだ場合など）
+  const when=(typeof at==='number'&&isFinite(at)&&at>0)?at:Date.now();
+  const days=Math.max(1,Math.round(Math.max(0,when-(S.bornAt||when))/86400000));
+  const best=Math.max(0,Math.round(S.petBestTradeProfit||0));
+  const rec={form:formId,name:FORMS[formId].name,days,bestProfit:best,
+    totalBestProfit:Math.max(best,prev?prev.totalBestProfit||0:0),
+    count:(prev?prev.count||0:0)+1,at:when,bornAt:S.bornAt||when};
+  if(!S.hall||typeof S.hall!=='object')S.hall={};
+  S.hall[formId]=rec;
+  S.hallPending=Object.assign({},rec,{stage:'ceremony',deferred:false,offline:!!offline});
+  return S.hallPending;
+}
+/* すでに伝説の旧セーブ／オフライン復帰時の取りこぼし防止。
+   伝説になった時刻は stageStart（進化時刻）として日数を数える。 */
+function ensureLegendHallPending(){
+  if(S.retirePending||S.hallPending)return null;
+  if(!FORMS[S.form]||FORMS[S.form].stage<7)return null;
+  return recordLegendHall(S.form,S.stageStart||Date.now(),true);
+}
 function applyEvolutionAt(atTime,forceRoute=null){
   const stage=FORMS[S.form].stage;if(stage<1||stage>=7)return null;
   const route=forceRoute||decideRoute(S);S.route=route;
@@ -885,11 +1120,64 @@ function applyEvolutionAt(atTime,forceRoute=null){
   S.form=next;S.stageStart=atTime;S.expMs=0;S.stageCounts=blankCounts();
   if(FORMS[next].pol!==undefined)S.pol=FORMS[next].pol;
   if(!S.discovered.includes(next))S.discovered.push(next);
+  if(FORMS[next].stage>=7)recordLegendHall(next,atTime,applyingOffline);
   return next;
 }
+/* ========= 退場タイマー（Phase 3） =========
+   dangerSince = おなか0 / 病気 のどちらか（または両方）が始まった現実時刻。
+   どちらか一方でも続いていれば数え続け、両方回復したらリセット。
+   卵のあいだ・退場確定後は数えない。ロスカットでは一切動かない。 */
+function dangerCauseNow(){
+  const h=S.hunger<=0,s=!!S.sick;
+  return h&&s?'both':h?'hunger':s?'sick':null;
+}
+function dangerActive(){return S.form!=='egg'&&!S.retirePending&&!!dangerCauseNow();}
+function refreshDanger(now=Date.now(),sinceHint=null){
+  if(!dangerActive()){S.dangerSince=null;S.dangerCause=null;return 0;}
+  if(!S.dangerSince||S.dangerSince>now)
+    S.dangerSince=Math.min(now,(sinceHint&&sinceHint>0)?sinceHint:now);
+  S.dangerCause=dangerCauseNow();
+  return dangerStage(now);
+}
+function dangerElapsedMs(now=Date.now()){
+  if(!dangerActive()||!S.dangerSince)return 0;
+  return Math.max(0,now-S.dangerSince);
+}
+function dangerStage(now=Date.now()){
+  if(!dangerActive())return 0;
+  const e=S.dangerSince?Math.max(0,now-S.dangerSince):0;
+  return e>=RETIRE.STAGE3_MS?3:e>=RETIRE.STAGE2_MS?2:1;
+}
+function dangerRemainMs(now=Date.now()){
+  if(!dangerActive())return Infinity;
+  return Math.max(0,RETIRE.LIMIT_MS-dangerElapsedMs(now));
+}
+/* 退場確定（状態のみ。墓・おばけの表示は startRetireScene）。
+   図鑑・所持金・持ち物・ポジションには一切触らない。 */
+function doRetire(at,now=Date.now()){
+  if(S.retirePending||S.form==='egg')return false;
+  const cause=dangerCauseNow()||S.dangerCause||'hunger';
+  S.retirePending={at,detectedAt:now,form:S.form,cause,money:S.money,posHeld:!!S.tradePos};
+  S.retireCount=(S.retireCount||0)+1;
+  S.retireLog=(Array.isArray(S.retireLog)?S.retireLog:[]).concat([{at,form:S.form,cause}]).slice(-20);
+  S.dangerSince=null;S.dangerCause=null;S.hallPending=null;
+  S.poops=[];awaySummary=null;pendingEvolve=false;
+  return true;
+}
+function checkRetire(now=Date.now()){
+  refreshDanger(now);
+  if(dangerActive()&&dangerElapsedMs(now)>=RETIRE.LIMIT_MS)
+    return doRetire(S.dangerSince+RETIRE.LIMIT_MS,now);
+  return false;
+}
 function applyOffline(isReturn=false){
-  const now=Date.now();const elapsed=Math.max(0,now-(S.lastSeen||now));const min=elapsed/60000;
+  const now=Date.now();const prevSeen=S.lastSeen||now;
+  const elapsed=Math.max(0,now-prevSeen);const min=elapsed/60000;
   const grown=[];
+  if(S.retirePending){ // 墓の画面のまま閉じていた：育成は進めない（トレード・給料は別処理）
+    S.dangerSince=null;S.dangerCause=null;awaySummary=null;
+    S.lastSeen=now;return grown;
+  }
   if(S.form==='egg'&&now-S.bornAt>=dur(TIME.EGG_MS)){
     const bull=Math.random()<0.5;
     S.form=bull?'smallBull':'smallBear';S.pol=bull?0.7:-0.7;
@@ -897,6 +1185,26 @@ function applyOffline(isReturn=false){
     if(!S.discovered.includes(S.form))S.discovered.push(S.form);
     grown.push(FORMS[S.form].name);
   }
+  /* 退場判定はオフライン減少キャップより先に、時刻で決める。
+     - すでに おなか0 / 病気 で閉じていたら、その全期間を数える
+       （旧セーブで開始時刻が無い場合は lastSeen から）。
+     - おなかが途中で0に到達する場合は、到達した時刻から数える。
+       キャップ（38）で0に届かない場合は退場しない（従来どおり守られる）。 */
+  let retireAt=null;
+  if(S.form!=='egg'){
+    if(dangerCauseNow()){
+      if(!S.dangerSince||S.dangerSince>now)S.dangerSince=Math.min(now,prevSeen);
+      S.dangerCause=dangerCauseNow();
+    }else if(S.hunger>0&&min>0.2){
+      const drop=Math.min(CARE.OFFLINE_HUNGER_CAP,CARE.HUNGER_PER_MIN*min*0.5);
+      if(S.hunger-drop<=0){
+        const hitAt=prevSeen+(S.hunger/(CARE.HUNGER_PER_MIN*0.5))*60000;
+        if(hitAt<=now){S.dangerSince=hitAt;S.dangerCause='hunger';}
+      }
+    }
+    if(S.dangerSince&&S.dangerSince+RETIRE.LIMIT_MS<=now)
+      retireAt=S.dangerSince+RETIRE.LIMIT_MS;
+  }else{S.dangerSince=null;S.dangerCause=null;}
   if(S.form!=='egg'&&min>0.2){
     S.hunger=clamp(S.hunger-Math.min(CARE.OFFLINE_HUNGER_CAP,CARE.HUNGER_PER_MIN*min*0.5),0,100);
     S.mood=clamp(S.mood-Math.min(CARE.OFFLINE_MOOD_CAP,CARE.MOOD_PER_MIN*min),0,100);
@@ -905,20 +1213,25 @@ function applyOffline(isReturn=false){
     const addPoop=Math.min(room,Math.floor(elapsed/dur(CARE.POOP_EVERY_MS)));
     for(let i=0;i<addPoop;i++)S.poops.push({x:rand(-2,2),z:rand(-1.4,1.8),at:now-Math.max(0,elapsed-(i+1)*dur(CARE.POOP_EVERY_MS)),neglected:false});
     S.nextPoopAt=Math.max(S.nextPoopAt||0,now+dur(CARE.POOP_EVERY_MS)*0.9);
-    S.returnGraceUntil=now+dur(10*60*1000); // 復帰直後は病気にならない猶予
+    if(!retireAt)S.returnGraceUntil=now+dur(10*60*1000); // 復帰直後は病気にならない猶予
     // オフライン中は塩漬けにしない（流す猶予を残す）
   }
-  // 閉じている間も本来の時刻で複数段階進化
+  // 閉じている間も本来の時刻で複数段階進化（退場する場合は退場時刻まで）
+  const effNow=retireAt||now;
+  applyingOffline=true;
   let guard=0;
   while(S.form!=='egg'&&FORMS[S.form].stage<7&&guard++<8){
     const due=evolveDueAt();
-    if(now<due)break;
+    if(effNow<due)break;
     const before=S.form;
     const next=applyEvolutionAt(due);
     if(next)grown.push(FORMS[next].name);
     if(S.form===before)break; // 伝説判定外れ等
   }
-  if(grown.length&&(elapsed>90*1000||isReturn)){
+  applyingOffline=false;
+  if(retireAt)doRetire(retireAt,now);
+  else{refreshDanger(now);ensureLegendHallPending();}
+  if(!S.retirePending&&grown.length&&(elapsed>90*1000||isReturn)){
     awaySummary={grown,form:S.form};
   }else if(grown.length){
     pendingEvolve=false; // 短時間の復帰はそのまま表示
@@ -930,7 +1243,9 @@ delete S.dayAnchor; // 旧セーブの昼夜アンカーは使わない
 const BOOT_PREV_SEEN=S.lastSeen||Date.now();
 applyOffline();
 function save(){S.lastSeen=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
-setInterval(save,5000);addEventListener('visibilitychange',()=>{if(document.hidden){save();}else{const prevSeen=S.lastSeen;const g=applyOffline(true);setPetForm(S.form);syncPoops();checkSalary();updateHUD();save();const rep=tradeReturnCheck(prevSeen);if(!rep&&awaySummary)showAway();else if(rep&&awaySummary)tradeReportPendingAway=true;}});
+setInterval(save,5000);addEventListener('visibilitychange',()=>{if(document.hidden){save();}else{const prevSeen=S.lastSeen;const g=applyOffline(true);setPetForm(S.form);syncPoops();checkSalary();updateHUD();save();if(S.retirePending)startRetireScene();const rep=tradeReturnCheck(prevSeen);if(!rep&&awaySummary&&!S.retirePending)showAway();else if(rep&&awaySummary)tradeReportPendingAway=true;else if(!rep&&!awaySummary)setTimeout(()=>maybeShowHallFlow(),600);}});
+/* 退場チェックは画面によらず現実時間で（ミニ一時停止中・トレード画面でも数える） */
+setInterval(()=>{if(checkRetire()){save();startRetireScene();}},1000);
 /* ========= 毛根/円 相場エンジン（Phase 3） =========
    実在銘柄・過去データは使わない。価格は時刻インデックス（1本=0.3秒）の
    決定的関数：同じ時刻なら誰が開いても同じチャート。閉じている間も進む。
@@ -1270,6 +1585,17 @@ function settleTrade(kind,price,idx,source){
   S.tradePos=null;
   const st=S.miniStats.trade||{plays:0,best:0,total:0};
   st.plays++;st.total+=pnl;st.best=Math.max(st.best,pnl);S.miniStats.trade=st;
+  // 殿堂用：この子を育てた期間中の1回決済の最高利益。
+  // 殿堂入り待ちの間に決済された分も、その子の記録へ反映する（強制決済はしない）
+  if(pnl>(S.petBestTradeProfit||0))S.petBestTradeProfit=pnl;
+  if(S.hallPending&&S.hallPending.bornAt===S.bornAt&&pnl>S.hallPending.bestProfit){
+    S.hallPending.bestProfit=pnl;
+    S.hallPending.totalBestProfit=Math.max(S.hallPending.totalBestProfit||0,pnl);
+    const rec=S.hall&&S.hall[S.hallPending.form];
+    if(rec&&rec.bornAt===S.bornAt){rec.bestProfit=pnl;
+      rec.totalBestProfit=Math.max(rec.totalBestProfit||0,pnl);}
+    if(window.__petBooted&&typeof refreshHallPlaque==='function')refreshHallPlaque();
+  }
   if(kind==='cut')tradeBaldUntil=Date.now()+4000;
   save();updateHUD();updatePosBar();
   if(source!=='away')notifyTradeSettle(kind,pnl,pos);
@@ -1279,6 +1605,9 @@ function settleTrade(kind,price,idx,source){
 function notifyTradeSettle(kind,pnl,pos){
   const label={tp:'🎯 利確！',sl:'✂ 損切り',cut:'💥 強制ロスカット！！',manual:'💰 決済！'}[kind]||'決済';
   toast(label+' '+fmtSignedYen(pnl));
+  /* 強制ロスカットは退場ではない。退場中に決済された場合もお金はそのまま残り、
+     墓のカードの金額だけ更新する（おばけにセリフは言わせない）。 */
+  if(S.retirePending){updateRetireCard();return;}
   if(kind==='cut'){SE.sick();tone(880,0,0.7,'sawtooth',0.12,110);noise(0,0.35,0.2,500,0.8);
     setExpr('whiteeye',3);say('ツルツルになった…',3);}
   else if(pnl>0){SE.cure();setExpr('love',2.6);say('毛がフサフサだ！',2.6);}
@@ -1315,7 +1644,7 @@ function enterTrade(dir){
 function updatePosBar(){
   const bar=document.getElementById('posBar');if(!bar)return;
   const pos=S.tradePos;
-  if(!pos||miniActive){bar.classList.remove('show');return;}
+  if(!pos||miniActive||S.retirePending){bar.classList.remove('show');return;}
   const u=tradeUnrealized(pos);
   bar.innerHTML='💇 毛根/円 '+(pos.dir>0?'📈ロング':'📉ショート')+' '+pos.lev+'倍 含み損益 '
     +'<span class="pbPnl '+(u>=0?'pos':'neg')+'">'+fmtSignedYen(u)+'</span>';
@@ -1433,6 +1762,7 @@ const SE={
  sick(){tone(392,0,0.35,'triangle',0.12,311);tone(311,0.3,0.45,'triangle',0.12,233);},
  evolve(){[392,523,659,784,1046,1318].forEach((f,i)=>tone(f,i*0.13,0.5,'triangle',0.17));noise(0.2,1.2,0.06,5000,0.4);tone(1568,0.85,0.8,'sine',0.14);},
  coin(){[1568,2093,2637].forEach((f,i)=>tone(f,i*0.09,0.28,'triangle',0.16));noise(0.02,0.18,0.08,6500,1.2);tone(3136,0.28,0.42,'sine',0.12);},
+ fanfare(){[523,659,784,1046,784,1046,1318].forEach((f,i)=>tone(f,i*0.16,0.55,'triangle',0.17));noise(0.1,1.4,0.05,6000,0.4);tone(1568,1.15,0.9,'sine',0.14);},
 };
 
 /* 食べる音：se/ フォルダの音声ファイルがあれば使い、無ければWeb Audio生成音に切り替える。
@@ -1719,7 +2049,9 @@ function candleUnit(parent,x,w,h,d,color,wickTop=0.3,wickBot=0.22,baseY=0.34){
   if(wickBot>0)cyl(g,0.045,0.045,wickBot,DARK,0,baseY-wickBot/2+0.02,0,8,0.18);
   const body=box(g,w,h,d,color,0,baseY+h/2,0,0.035);
   let wt=null;
-  if(wickTop>0)wt=cyl(g,0.045,0.045,wickTop,DARK,0,baseY+h+wickTop/2,0,8,0.18);
+  if(wickTop>0){wt=cyl(g,0.045,0.045,wickTop,DARK,0,baseY+h+wickTop/2,0,8,0.18);
+    wt.userData.basePos=wt.position.clone(); // 退場前ぶれでヒゲを垂らすときの基準
+    if(wt.userData.outline)wt.userData.outline.userData.basePos=wt.userData.outline.position.clone();}
   return{g,body,wickTopMesh:wt,topY:baseY+h+wickTop,bodyTop:baseY+h,bodyCenterY:baseY+h/2};
 }
 function buildForm(formId){
@@ -1929,13 +2261,16 @@ const petRoot=new THREE.Group();scene.add(petRoot);
 let pet=null,petFormId=null;
 let petPos=new THREE.Vector3(0,0,0.6),petTarget=new THREE.Vector3(0,0,0.6),petYaw=0,petYawGoal=0;
 let aiState='idle',aiTimer=2,squash=1,squashV=0,hopPhase=0,expr='normal',exprTimer=0,blinkTimer=rand(2,4);
+let dangerLookStage=-1; // 退場前ぶれの見た目を適用済みの段階
 function disposeGroup(root){if(!root)return;root.traverse(m=>{if(m.isMesh){if(m.geometry)m.geometry.dispose();
   const mats=Array.isArray(m.material)?m.material:[m.material];
   for(const mt of mats){if(mt&&mt!==outlineMat&&!Object.values(matCache).includes(mt)){if(mt.map&&!Object.values(faceTex).includes(mt.map))mt.map.dispose();mt.dispose();}}}});}
 function setPetForm(id,keepPos=true){
   if(pet){petRoot.remove(pet.group);disposeGroup(pet.group);}
   petFormId=id;pet=buildForm(id);petRoot.add(pet.group);
+  dangerLookStage=-1;
   if(typeof applyFashion==='function')applyFashion();
+  syncDangerLook(true);
   petRoot.position.copy(petPos);
   if(!S.discovered.includes(id))S.discovered.push(id);
   updateHUD();
@@ -1975,10 +2310,14 @@ function updateParticles(dt){
 const bubbleEl=document.getElementById('bubble');let bubbleTimer=0;
 function say(text,dur=2.6){bubbleEl.textContent=text;bubbleEl.classList.add('show');bubbleTimer=dur;}
 const toastEl=document.getElementById('toast');let toastTimer=0;
-function toast(text){toastEl.textContent=text;toastEl.classList.add('show');toastTimer=2.6;
-  const tb=document.getElementById('tradeBottom');
-  toastEl.style.bottom=(miniActive&&tb&&document.getElementById('miniGame').classList.contains('tradeMode'))
-    ?(tb.offsetHeight+12)+'px':'';}
+function inTradeScreen(){return miniActive&&document.getElementById('miniGame').classList.contains('tradeMode');}
+function toast(text){toastTimer=2.6;
+  const slot=document.getElementById('tradeToast');
+  if(inTradeScreen()&&slot){ // チャートに重ねず、下部の専用行に出す
+    slot.textContent=text;slot.classList.add('show');
+    toastEl.classList.remove('show');return;}
+  if(slot){slot.textContent='';slot.classList.remove('show');}
+  toastEl.textContent=text;toastEl.classList.add('show');}
 const investorBubbleEl=document.getElementById('investorBubble');
 function investorSay(text){investorBubbleEl.textContent=text;investorBubbleEl.classList.add('show');}
 function investorSayHide(){investorBubbleEl.classList.remove('show');}
@@ -2028,6 +2367,7 @@ function buildInvestor(type){
   return{group:g,armL,armR,legL,legR,type,phase:0,state:'walk',t:0};
 }
 function feedInvestor(type){toastHide();
+  if(S.retirePending){toast('退場しちゃった…新しい卵から始めよう');return false;}
   if(S.form==='egg'){toast('まだ卵だよ');return false;}
   if(investor){toast('いま養分が向かってるよ');return false;}
   if(!S.inventory||(S.inventory.food[type]||0)<=0){
@@ -2134,6 +2474,7 @@ function finishEating(type){
     toast(dir>0?'レバが上昇に効いた！':'レバが下落に効いた…');}
   const wasFull=S.hunger>88;
   S.hunger=clamp(S.hunger+gain,0,100);S.mood=clamp(S.mood+moodGain,0,100);
+  refreshDanger();syncDangerLook(true); // 食べたら退場タイマー・前ぶれを解消（病気が残れば継続）
   squashKick(-3.2);
   spawnParticles(petPos.clone().add(new THREE.Vector3(0,pet.height*0.75,0)),'heart',16);
   spawnParticles(petPos.clone().add(new THREE.Vector3(0,pet.height*0.9,0)),'yen',10);
@@ -2146,7 +2487,8 @@ function finishEating(type){
   save();updateHUD();
 }
 let mouthOpen=0,regretT=0;
-function toastHide(){toastEl.classList.remove('show');toastTimer=0;}
+function toastHide(){toastEl.classList.remove('show');toastTimer=0;
+  const slot=document.getElementById('tradeToast');if(slot){slot.textContent='';slot.classList.remove('show');}}
 function updateInvestor(dt){
   if(!investor)return;
   const g=investor.group;investor.t+=dt;investor.phase+=dt*11;
@@ -2325,6 +2667,7 @@ function syncPoops(){
 }
 let flushAnim=null;
 function flushPoops(){
+  if(S.retirePending){toast('退場しちゃった…新しい卵から始めよう');return false;}
   wakeFromNap();toastHide();
   if(!S.poops.length){toast('うんちはないよ');return false;}
   if(flushAnim)return false;
@@ -2349,6 +2692,7 @@ function updateFlush(dt){
   if(k>=1){scene.remove(flushAnim.tube);flushAnim.tube.geometry.dispose();flushAnim.tube.material.dispose();for(const m of flushAnim.meshes){poopGroup.remove(m);disposeGroup(m);}flushAnim=null;}
 }
 function cureSick(){
+  if(S.retirePending){toast('退場しちゃった…新しい卵から始めよう');return false;}
   wakeFromNap();toastHide();
   if(!S.sick){toast('病気じゃないよ');return false;}
   if(S.money<ECON.CURE_PRICE){
@@ -2359,13 +2703,21 @@ function cureSick(){
   S.money-=ECON.CURE_PRICE;
   S.sick=false;S.counts.cured++;S.stageCounts.cured++;
   S.poops=[];syncPoops();S.cureImmuneUntil=Date.now()+dur(CARE.CURE_IMMUNE_MS);S.mood=clamp(S.mood+14,0,100);S.hunger=clamp(S.hunger-6,0,100);
+  refreshDanger();syncDangerLook(true); // 治したら退場タイマー・前ぶれを解消（おなか0が残れば継続）
   SE.cure();setExpr('happy',2.4);say('損切り完了！身軽になった！（くすり代 '+fmtYen(ECON.CURE_PRICE)+'）',2.8);
   spawnParticles(petPos.clone().add(new THREE.Vector3(0,pet.height*0.8,0)),'star',20);
   squashKick(-3);save();updateHUD();return true;
 }
 
 /* ========= 孵化・進化 ========= */
-let hatchAnim=null,evoAnim=null,hatchTimer=null,evoBannerTimer=null;
+let hatchAnim=null,evoAnim=null,hatchTimer=null,evoBannerTimer=null,hatchBannerTimer=null;
+function showHatchBanner(name){
+  const el=document.getElementById('hatchBanner');if(!el)return;
+  el.innerHTML='🐣 <span class="nb">'+name+'</span><span class="nb">が生まれた！</span>';
+  el.classList.add('show');
+  if(hatchBannerTimer)clearTimeout(hatchBannerTimer);
+  hatchBannerTimer=setTimeout(()=>{hatchBannerTimer=null;el.classList.remove('show');},3400);
+}
 function hatch(){
   if(S.form!=='egg'||hatchAnim)return false;
   const bull=Math.random()<0.5;
@@ -2380,10 +2732,11 @@ function hatch(){
   }
   hatchTimer=setTimeout(()=>{hatchTimer=null;
     S.form=bull?'smallBull':'smallBear';S.pol=bull?0.7:-0.7;S.stageStart=Date.now();S.hunger=62;S.mood=74;
+    S.dangerSince=null;S.dangerCause=null; // 卵のあいだは退場しない
     S.nextPoopAt=Date.now()+dur(CARE.POOP_EVERY_MS);
     setPetForm(S.form);setExpr('surprise',1.6);squashKick(-2.6);
     say(bull?'うまれた！上しか見てない！':'うまれた…もう反省してる',3.4);
-    toast(FORMS[S.form].name+' が生まれた！');showManga('うまれた！','#ffe082');save();updateHUD();
+    toast(FORMS[S.form].name+' が生まれた！');showHatchBanner(FORMS[S.form].name);showManga('うまれた！','#ffe082');save();updateHUD();
   },650);
   return true;
 }
@@ -2429,10 +2782,11 @@ function showEvoBanner(formId){
 function closeEvoBanner(){
   evoBanner.classList.remove('show');
   resetCam();
+  setTimeout(()=>maybeShowHallFlow(),350);
 }
 document.getElementById('evoClose').addEventListener('click',()=>{audio();SE.tap();closeEvoBanner();});
 function evolve(forceRoute=null){
-  if(S.form==='egg'||evoAnim)return false;
+  if(S.retirePending||S.form==='egg'||evoAnim)return false;
   cancelEatTimers();
   cancelIdleAction();
   const stage=FORMS[S.form].stage;
@@ -2464,6 +2818,7 @@ function updateEvo(dt){
     evoAnim.swapped=true;
     applyEvolutionAt(Date.now(),evoAnim.route);
     S.hunger=clamp(S.hunger+18,0,100);S.mood=clamp(S.mood+16,0,100);
+    refreshDanger();
     setPetForm(S.form);setExpr('happy',3);squashKick(-3);
     showEvoBanner(S.form);fitCameraToPet();
     spawnParticles(petPos.clone().add(new THREE.Vector3(0,pet.height*0.8,0)),'heart',18);
@@ -2478,7 +2833,7 @@ function showAway(){
   document.getElementById('awayModal').classList.add('show');
   awaySummary=null;
 }
-document.getElementById('awayClose').addEventListener('click',()=>{audio();document.getElementById('awayModal').classList.remove('show');});
+document.getElementById('awayClose').addEventListener('click',()=>{audio();document.getElementById('awayModal').classList.remove('show');setTimeout(()=>maybeShowHallFlow(),350);});
 function shareX(formId){
   const name=FORMS[formId||S.form].name;
   const text=formId==='egg'?'ローソク足の卵、育ててるんだけどw #ローソク足っち':`うちのローソク足、${name}に進化したんだけどw #ローソク足っち`;
@@ -2799,8 +3154,216 @@ function updateIdleAction(dt,t){
 }
 let speechTimer=rand(4,8),stinkTimer=0,zzzTimer=0;
 function petPolarity(){const f=FORMS[S.form];return f.pol!==undefined?f.pol:(S.pol>0.25?1:S.pol<-0.25?-1:0);}
-function updatePet(dt,t){
+/* ========= 退場の前ぶれ・墓と陰線おばけ（Phase 3） =========
+   段階1: 顔色が悪くなる（体全体が青白く）／段階2: ヒゲがだらんと垂れる／
+   段階3: ときどき「損切りしてくれ…」とつぶやく（updatePet のセリフ）。
+   回復したら syncDangerLook(0) で元の色・ヒゲに戻る。 */
+function syncDangerLook(force=false){
   if(!pet)return;
+  const stage=S.retirePending?0:dangerStage();
+  if(!force&&stage===dangerLookStage)return;
+  if(stage===3&&dangerLookStage<3)speechTimer=Math.min(speechTimer,1.5); // 段階3に入ったらすぐつぶやく
+  dangerLookStage=stage;
+  const k=[0,0.3,0.48,0.65][stage];
+  const sickCol=new THREE.Color(0x8fc7ae);
+  pet.group.traverse(m=>{
+    if(!m.isMesh||m.material===outlineMat)return;
+    if(pet.face&&m===pet.face){
+      m.material.color.set([0xffffff,0xcfe8d8,0xa9d6bc,0x86bd9f][stage]);return;}
+    if(stage===0){
+      if(m.userData.dangerOrig){
+        const clones=Array.isArray(m.material)?m.material:[m.material];
+        m.material=m.userData.dangerOrig;delete m.userData.dangerOrig;
+        for(const c of clones)if(c&&c.dispose)c.dispose();
+      }
+      return;
+    }
+    if(!m.userData.dangerOrig)m.userData.dangerOrig=m.material;
+    const orig=m.userData.dangerOrig,old=m.material;
+    const cloneOne=o=>{const c=o.clone();
+      if(c.color&&o.color)c.color.copy(o.color).lerp(sickCol,k);return c;};
+    m.material=Array.isArray(orig)?orig.map(cloneOne):cloneOne(orig);
+    if(old!==orig)for(const c of(Array.isArray(old)?old:[old]))if(c&&c.dispose)c.dispose();
+  });
+  const w=pet.overWick;
+  if(w&&w.userData.basePos&&(stage>=2||w.userData.drooped)){
+    const th=stage>=2?0.88:0; // ヒゲがだらんと横に垂れる
+    if(stage>=2)w.scale.y=1.9; // 垂れたヒゲを長く見せる
+    else if(w.scale.y===1.9)w.scale.y=1;
+    if(w.userData.outline)w.userData.outline.scale.set(1.18,1.18*(stage>=2?1.9:1),1.18);
+    const half=(((w.geometry.parameters||{}).height)||0.3)/2*Math.abs(w.scale.y||1);
+    const applyWick=mesh=>{
+      if(!mesh||!mesh.userData.basePos)return;
+      const b=mesh.userData.basePos;
+      mesh.rotation.z=th;
+      mesh.position.set(b.x-Math.sin(th)*half,
+        b.y+(Math.cos(th)-1)*half+(th===0&&w.scale.y>1.5?0.35:0),b.z);
+    };
+    applyWick(w);applyWick(w.userData.outline);
+    w.userData.drooped=stage>=2;
+  }
+  pet.group.rotation.z=stage>=3?0.07:stage===2?0.05:stage===1?0.025:0;
+}
+let retireGroup=null,ghostGroup=null,ghostMats=[],retireAnimT=0,retireSceneActive=false;
+function retireCauseText(cause){
+  return cause==='sick'?'塩漬け（病気）のまま約12時間'
+    :cause==='both'?'おなか0＆塩漬けのまま約12時間':'おなか0のまま約12時間';
+}
+function updateRetireCard(){
+  const rp=S.retirePending;if(!rp)return;
+  const f=FORMS[rp.form];
+  document.getElementById('retireBody').innerHTML=
+    '<span class="nb">'+f.name+'</span>は<span class="nb">'+retireCauseText(rp.cause)+
+    '</span>たって、<span class="nb">退場</span>しちゃった…<br>図鑑とお金（<span class="nb">'+
+    fmtYen(S.money)+'</span>）は<span class="nb">残ってる</span>よ。';
+  const pos=S.tradePos,posEl=document.getElementById('retirePos');
+  posEl.textContent=pos
+    ?'毛根/円のポジションはそのまま保有中（'+(pos.dir>0?'ロング':'ショート')+' '+
+      fmtYen(pos.bet)+'・レバ'+pos.lev+'倍）。決済まで見守れるよ。':'';
+  posEl.style.display=pos?'block':'none';
+  document.getElementById('retireTrade').classList.toggle('show',!!pos);
+}
+function buildRetireScene(){
+  if(retireGroup){scene.remove(retireGroup);disposeGroup(retireGroup);}
+  retireGroup=new THREE.Group();scene.add(retireGroup);ghostMats=[];
+  const rp=S.retirePending,f=FORMS[rp.form];
+  /* 墓：「上場廃止」と書いた墓石＋土まんじゅう＋お供えの陰線 */
+  const grave=new THREE.Group();grave.position.set(-0.92,0,0.55);grave.rotation.y=0.14;
+  retireGroup.add(grave);
+  const mound=sph(grave,0.95,0x7a6248,0,-0.18,0.18);mound.scale.set(1.15,0.42,0.95);
+  const shape=new THREE.Shape();
+  shape.moveTo(-0.62,0);shape.lineTo(-0.62,1.05);
+  shape.quadraticCurveTo(-0.62,1.62,0,1.62);
+  shape.quadraticCurveTo(0.62,1.62,0.62,1.05);shape.lineTo(0.62,0);shape.closePath();
+  const stoneGeo=new THREE.ExtrudeGeometry(shape,{depth:0.3,bevelEnabled:true,bevelThickness:0.04,bevelSize:0.04,bevelSegments:1});
+  const stone=new THREE.Mesh(stoneGeo,toon(0xb0bec5));
+  stone.position.set(0,0.08,-0.15);stone.castShadow=true;grave.add(stone);
+  const stoneO=new THREE.Mesh(stoneGeo,outlineMat);
+  stoneO.position.copy(stone.position);stoneO.scale.set(1.045,1.03,1.1);grave.add(stoneO);
+  const faceTexG=canvasTex(512,640,(g,w,h)=>{
+    g.fillStyle='#cfd8dc';g.fillRect(0,0,w,h);
+    g.strokeStyle='#37474f';g.lineWidth=16;g.strokeRect(18,18,w-36,h-36);
+    g.fillStyle='#263238';g.textAlign='center';
+    g.font='900 118px sans-serif';g.fillText('上場',w/2,190);g.fillText('廃止',w/2,330);
+    g.font='900 52px sans-serif';g.fillStyle='#455a64';
+    g.fillText(f.name,w/2,440);
+    g.font='900 40px sans-serif';
+    g.fillText(rp.cause==='hunger'?'おなか0のまま':rp.cause==='sick'?'塩漬けのまま':'おなか0＆塩漬け',w/2,520);
+    g.fillText('約12時間',w/2,580);
+  });
+  const gFace=new THREE.Mesh(new THREE.PlaneGeometry(1.08,1.36),
+    new THREE.MeshBasicMaterial({map:faceTexG}));
+  gFace.position.set(0,0.86,0.21);grave.add(gFace);
+  box(grave,1.45,0.22,0.62,0x90a4ae,0,0.1,0.05);
+  for(let i=0;i<7;i++){const a=rand(0,Math.PI*2);
+    const fl=sph(grave,0.09,pick([0xff6b9d,0xffd54a,0xb39ddb,0xffffff]),
+      Math.cos(a)*rand(0.55,0.95),0.16,0.35+Math.sin(a)*0.35,0.05);fl.scale.y=0.7;}
+  const offer=box(grave,0.34,0.52,0.34,BLUE,0.78,0.34,0.42);
+  const oWick=cyl(grave,0.035,0.035,0.34,DARK,0.68,0.68,0.42,8,0.15);
+  oWick.rotation.z=0.95;if(oWick.userData.outline)oWick.userData.outline.rotation.z=0.95;
+  for(let i=0;i<3;i++){const coin=cyl(grave,0.13,0.13,0.045,0xffc107,-0.72+i*0.16,0.14,0.52,18,0.05);
+    coin.rotation.x=Math.PI/2.3;}
+  /* 陰線のおばけ：半透明の青い陰線が、ヒゲを垂らしてふわっと昇る */
+  ghostGroup=new THREE.Group();retireGroup.add(ghostGroup);
+  const gm=(geo,color,x,y,z,op=0.78)=>{
+    const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial(
+      {color,transparent:true,opacity:op,depthWrite:false}));
+    m.position.set(x,y,z);m.renderOrder=6;ghostGroup.add(m);
+    ghostMats.push({m,op});return m;};
+  gm(new THREE.BoxGeometry(0.78,1.06,0.6),0x14100d,0,0,-0.02,0.3);      // 黒フチ
+  gm(new THREE.BoxGeometry(0.72,1.0,0.55),0x5b8def,0,0,0,0.8);          // 陰線の体
+  const tail=gm(new THREE.ConeGeometry(0.36,0.62,18),0x5b8def,0,-0.78,0,0.65);
+  tail.rotation.x=Math.PI;
+  gm(new THREE.SphereGeometry(0.17,14,10),0x82b1ff,-0.24,-0.62,0.05,0.6);
+  gm(new THREE.SphereGeometry(0.14,14,10),0x82b1ff,0.26,-0.7,0.05,0.55);
+  const gw1=gm(new THREE.CylinderGeometry(0.04,0.04,0.42,8),DARK,-0.14,0.62,0,0.9);
+  gw1.rotation.z=0.95;                                                   // 垂れたヒゲ
+  const gw2=gm(new THREE.CylinderGeometry(0.035,0.035,0.3,8),DARK,-0.34,0.5,0,0.9);
+  gw2.rotation.z=0.25;
+  const armL=gm(new THREE.CylinderGeometry(0.07,0.09,0.46,10),0x5b8def,-0.46,-0.08,0,0.75);
+  armL.rotation.z=0.7;
+  const armR=gm(new THREE.CylinderGeometry(0.07,0.09,0.46,10),0x5b8def,0.46,-0.08,0,0.75);
+  armR.rotation.z=-0.7;
+  const halo=gm(new THREE.TorusGeometry(0.34,0.05,10,32),0xffd54a,0,0.98,0,0.95);
+  halo.rotation.x=Math.PI/2.4;
+  const gFace2=makeFace(0.64);
+  gFace2.position.set(0,0.02,0.3);gFace2.renderOrder=7;
+  gFace2.material.color.set(0xdff3ff);gFace2.material.opacity=0.95;
+  gFace2.userData.setExpr('sick');ghostGroup.add(gFace2);
+  ghostMats.push({m:gFace2,op:0.95});
+  ghostGroup.position.set(0.95,0.95,0.55);
+  retireAnimT=0;
+}
+function updateRetireScene(dt,t){
+  if(!retireSceneActive||!ghostGroup)return;
+  retireAnimT+=dt;
+  const cycle=5.5,k=(retireAnimT%cycle)/cycle;
+  const rise=k<0.72?(1-Math.cos(k/0.72*Math.PI))/2:1;
+  const fade=Math.min(1,k/0.07)*Math.min(1,Math.max(0,(1-k)/0.16));
+  ghostGroup.position.set(0.95+Math.sin(t*1.7)*0.13,
+    0.95+rise*1.95+Math.sin(t*2.3)*0.09,0.55);
+  ghostGroup.rotation.y=0.18;
+  ghostGroup.rotation.z=Math.sin(t*1.9)*0.07;
+  for(const e of ghostMats)e.m.material.opacity=e.op*fade;
+}
+function startRetireScene(){
+  if(!S.retirePending)return false;
+  if(retireSceneActive){updateRetireCard();return true;}
+  if(miniActive)closeMini();
+  cleanupTransient();
+  for(const id of['shopModal','zukanModal','miniMenuModal','confirmModal','awayModal','feedMenu','hallModal'])
+    document.getElementById(id).classList.remove('show');
+  buildRetireScene();
+  retireSceneActive=true;
+  petRoot.visible=false;
+  document.getElementById('actions').style.visibility='hidden';
+  document.querySelector('.iconBtns').style.visibility='hidden';
+  bubbleEl.classList.remove('show');bubbleTimer=0;
+  camAz=0.18;camPol=1.06;resetCam();camTarget.set(0,1.35,0);
+  document.getElementById('retireOverlay').classList.add('show');
+  updateRetireCard();updateHUD();save();
+  SE.sick();tone(660,0,0.5,'triangle',0.12,440);tone(440,0.35,0.75,'triangle',0.12,220);
+  showManga('上場廃止！','#82b1ff');
+  return true;
+}
+function endRetireScene(){
+  retireSceneActive=false;
+  document.getElementById('retireOverlay').classList.remove('show');
+  document.getElementById('actions').style.visibility='';
+  document.querySelector('.iconBtns').style.visibility='';
+  if(retireGroup){scene.remove(retireGroup);disposeGroup(retireGroup);
+    retireGroup=null;ghostGroup=null;ghostMats=[];}
+  petRoot.visible=true;
+}
+document.getElementById('retireNewEgg').addEventListener('click',()=>{
+  audio();SE.tap();endRetireScene();restartEgg(true);});
+document.getElementById('retireZukan').addEventListener('click',()=>{
+  audio();SE.tap();openZukan();});
+document.getElementById('retireTrade').addEventListener('click',()=>{
+  audio();SE.tap();
+  if(!S.tradePos){updateRetireCard();return;}
+  if(window.__gameTradeRef)window.__gameTradeRef._skipSetup=true;
+  startMini('trade');});
+function updatePet(dt,t){
+  if(!pet||S.retirePending)return;
+  if(ceremonyActive){ // 表彰式：中央で両手を上げて跳ねる
+    petPos.set(0,0,0.6);petTarget.copy(petPos);
+    petYawGoal=camAz;petYaw=camAz;
+    petRoot.rotation.y=camAz;petRoot.rotation.z=0;
+    petRoot.position.set(0,Math.abs(Math.sin(t*5.2))*0.22,0.6);
+    pet.group.scale.set(1,1+Math.sin(t*10.4)*0.05,1);pet.group.rotation.x=0;
+    if(pet.limbs){
+      pet.limbs.armL.rotation.z=2.5;pet.limbs.armR.rotation.z=-2.5;
+      pet.limbs.armL.rotation.x=0;pet.limbs.armR.rotation.x=0;
+      pet.limbs.legL.rotation.x=Math.sin(t*5.2)*0.5;
+      pet.limbs.legR.rotation.x=-Math.sin(t*5.2)*0.5;
+    }
+    if(pet.mouth)pet.mouth.visible=false;
+    setExpr('happy',0.5);
+    return;
+  }
+  syncDangerLook();
+  const dStage=dangerStage();
   const sick=S.sick,hungry=S.hunger<26,overeat=Date.now()<S.overeatUntil;
   aiTimer-=dt;
   if(S.form==='egg'){
@@ -2816,7 +3379,7 @@ function updatePet(dt,t){
   petRoot.rotation.z=0;
   if(aiTimer<=0&&!investor&&!evoAnim&&!idleAction){
     aiTimer=rand(2.2,4.5);
-    if(!sick&&!overeat&&Math.random()<0.5&&startIdleAction()){aiState='idleAct';aiTimer=idleAction.dur+rand(1,2.5);}
+    if(!sick&&!overeat&&dStage<2&&Math.random()<0.5&&startIdleAction()){aiState='idleAct';aiTimer=idleAction.dur+rand(1,2.5);}
     else if(sick||overeat||hungry)aiState=Math.random()<0.6?'idle':'walk';
     else{const r=Math.random();aiState=r<0.42?'walk':r<0.62?(petPolarity()>0?'hop':'idle'):r<0.8?'look':'idle';}
     if(aiState==='walk'||aiState==='hop'){
@@ -2828,7 +3391,8 @@ function updatePet(dt,t){
   let moving=false;
   if((aiState==='walk'||aiState==='hop')&&dist>0.12&&!investor&&!evoAnim&&!idleAction){
     moving=true;
-    const speed=aiState==='hop'?2.0:(petPolarity()<0?0.75:1.15)*(hungry||sick?0.55:1);
+    const speed=(aiState==='hop'?2.0:(petPolarity()<0?0.75:1.15)*(hungry||sick?0.55:1))
+      *(dStage>=3?0.45:dStage===2?0.65:dStage===1?0.85:1); // 前ぶれで動きも鈍る
     const dir=toT.normalize();petPos.addScaledVector(dir,Math.min(dist,speed*dt));
     petYawGoal=Math.atan2(dir.x,dir.z);
     hopPhase+=dt*(aiState==='hop'?11:8.5);
@@ -2876,13 +3440,14 @@ function updatePet(dt,t){
     if(pet.limbs){pet.limbs.legL.rotation.x=Math.sin(t*17)*1.25;pet.limbs.legR.rotation.x=-Math.sin(t*17)*1.25;
       pet.limbs.armL.rotation.z=2.3+Math.sin(t*17)*0.4;pet.limbs.armR.rotation.z=-2.3-Math.sin(t*17)*0.4;}
     if(Math.random()<dt*7)spawnParticles(petPos.clone().add(new THREE.Vector3(rand(-0.4,0.4),pet.height*0.72,0.3)),'tear',2,0.3);
-    if(regretT<=0)pet.group.rotation.z=0;
+    if(regretT<=0)pet.group.rotation.z=dStage>=3?0.07:dStage===2?0.05:dStage===1?0.025:0;
   }
   if(idleAction)updateIdleAction(dt,t);
   /* 表情 */
   exprTimer-=dt;blinkTimer-=dt;
   if(exprTimer<=0){
-    if(sick||overeat)setExpr('sick');
+    if(dStage>=2)setExpr(sick?'sick':'hungry'); // 前ぶれ中はトレードの顔より優先
+    else if(sick||overeat)setExpr('sick');
     else if(S.tradePos&&posRatio<=-0.8)setExpr('whiteeye');
     else if(S.tradePos&&posRatio<=-0.35)setExpr('sad'); // 含み損で冷や汗
     else if(S.tradePos&&posRatio>=0.25)setExpr('love'); // 含み益でニヤニヤ
@@ -2893,8 +3458,10 @@ function updatePet(dt,t){
   /* セリフ */
   speechTimer-=dt;
   if(speechTimer<=0&&bubbleTimer<=0){
-    speechTimer=rand(7,13);
-    if(sick)say(S.money<ECON.CURE_PRICE?'くすりを買うお金がない…':pick(LINES.sick));
+    speechTimer=dStage>=3?rand(8,13):rand(7,13);
+    if(dStage>=3)say('損切りしてくれ…',3.4); // 前ぶれ段階3
+    else if(dStage===2)say(S.sick?'ヒゲが垂れてきた…損切りして…':'ヒゲが垂れてきた…養分ちょうだい…',3.4);
+    else if(sick)say(S.money<ECON.CURE_PRICE?'くすりを買うお金がない…':pick(LINES.sick));
     else if(hungry&&cantAffordFood())say(pick(LINES.broke),3.2);
     else if(hungry)say(pick(LINES.hungry),3.2);
     else{
@@ -2913,9 +3480,11 @@ function updatePet(dt,t){
 const $=id=>document.getElementById(id);
 let prevNeedEarn=false;
 function updateHUD(){
+  refreshDanger();
   const f=FORMS[S.form];
-  $('petName').textContent=f.name;
-  $('stageLabel').textContent=STAGE_NAMES[f.stage];
+  $('petName').textContent=S.retirePending?FORMS[S.retirePending.form].name:f.name;
+  $('stageLabel').textContent=S.retirePending?'上場廃止':STAGE_NAMES[f.stage];
+  $('status').classList.toggle('danger',dangerStage()>=1);
   $('hungerBar').style.width=clamp(S.hunger,0,100)+'%';
   $('moodBar').style.width=clamp(S.mood,0,100)+'%';
   const equity=tradeEquity();
@@ -2927,17 +3496,31 @@ function updateHUD(){
   $('feedBtn').innerHTML=`🍚 養分<small>手持ち ${totalFood()}人</small>`;
   $('flushBtn').innerHTML=`🚽 流す<small>うんち ${S.poops.length}こ</small>`;
   $('cureBtn').innerHTML=`✂ 損切り<small>くすり ${fmtYen(ECON.CURE_PRICE)}</small>`;
-  $('cureBtn').disabled=!S.sick;
+  $('cureBtn').disabled=!S.sick||!!S.retirePending;
+  for(const id of['feedBtn','flushBtn','miniBtn','shopBtn'])
+    $(id).disabled=!!S.retirePending;
   $('soundBtn').textContent=S.sound?'🔊 音':'🔇 音';
   // お金がなくて詰みそうなときはミニボタンを光らせて稼ぐ場所を案内する
-  const needEarn=S.form!=='egg'&&((S.hunger<26&&cantAffordFood())||(S.sick&&S.money<ECON.CURE_PRICE));
+  const needEarn=!S.retirePending&&S.form!=='egg'&&((S.hunger<26&&cantAffordFood())||(S.sick&&S.money<ECON.CURE_PRICE));
   $('miniBtn').classList.toggle('earnGlow',needEarn);
   if(needEarn&&!prevNeedEarn&&bubbleTimer<=0)
     say(S.sick?'くすりを買うお金がない…':'養分を買うお金がない…',3.4);
   prevNeedEarn=needEarn;
   $('miniBtn').innerHTML=needEarn?'🎮 ミニ<small>稼いで！</small>':'🎮 ミニ<small>稼ぐ</small>';
+  $('zukanBtn').innerHTML=S.hallPending?'📖 図鑑<small>🏆殿堂待ち</small>':'📖 図鑑<small>記録</small>';
   let cond='';
-  if(S.form==='egg')cond='タップして温めよう。もうすぐ孵るかも';
+  if(S.retirePending)cond='🪦 <span class="nb">退場しちゃった…</span><span class="nb">図鑑とお金は</span><span class="nb">残ってるよ</span>';
+  else if(dangerStage()>=1){
+    const remain=dangerRemainMs();
+    const remainText=remain>=3600*1000
+      ?'あと約'+(Math.round(remain/360000)/10)+'時間'
+      :'あと約'+Math.max(1,Math.ceil(remain/60000))+'分';
+    const cause=dangerCauseNow();
+    cond='⚠ <span class="nb">'+(cause==='both'?'おなか0＆塩漬け！':cause==='sick'?'塩漬けのまま！':'おなか0のまま！')
+      +'</span><span class="nb">'+remainText+'で退場…</span>'
+      +'<span class="nb">'+(cause==='both'?'養分とくすりが必要':cause==='sick'?'「損切り」で治そう':'養分をあげて')+'</span>';
+  }
+  else if(S.form==='egg')cond='タップして温めよう。もうすぐ孵るかも';
   else if(S.sick&&S.money<ECON.CURE_PRICE)cond='🤒 くすり代が足りない…ミニゲームで稼ごう';
   else if(S.sick)cond='🤒 塩漬け状態！「損切り」で治そう（'+fmtYen(ECON.CURE_PRICE)+'）';
   else if(S.hunger<26&&cantAffordFood())cond='🍚 養分を買うお金がない…ミニで稼ごう';
@@ -2948,8 +3531,12 @@ function updateHUD(){
   else if(f.stage<7){const remain=Math.max(0,evolveDueAt()-Date.now());
     cond=remain>3600*1000?`進化まで あと約${(remain/3600000).toFixed(1)}時間`
       :remain>90000?`進化まで あと約${Math.ceil(remain/60000)}分`:`進化まで あと約${Math.ceil(remain/1000)}秒`;}
+  else if(S.hallPending&&S.hallPending.stage==='hall')
+    cond='👑 <span class="nb">殿堂に飾ったよ！</span><span class="nb">図鑑→🏆殿堂から</span><span class="nb">新しい卵を始めよう</span>';
+  else if(S.hallPending)
+    cond='👑 <span class="nb">伝説！殿堂入り待ち。</span><span class="nb">図鑑→🏆殿堂から飾れるよ</span>';
   else cond='👑 伝説！図鑑を集めよう';
-  $('cond').textContent=cond;
+  $('cond').innerHTML=cond;
   $('clock').textContent=isNightVisual()?'🌙 よる':'☀ ひる'; // 見た目だけ（端末の時計）
 }
 function refreshFeedMenu(){
@@ -2959,7 +3546,7 @@ function refreshFeedMenu(){
     const b=document.createElement('button');b.className='foodBtn';b.dataset.food=def.type;
     b.disabled=n<=0;
     b.innerHTML='<span class="ico">'+def.icon+'</span><span>'+def.name+
-      '<small>'+def.desc+'（ショップ '+fmtYen(def.price)+'）</small></span>'+
+      '<small>'+def.desc+'<wbr>（ショップ '+fmtYen(def.price)+'）</small></span>'+
       '<span class="stock'+(n<=0?' zero':'')+'">手持ち '+n+'人</span>';
     b.addEventListener('click',()=>{
       $('feedMenu').classList.remove('show');
@@ -2993,6 +3580,8 @@ function cleanupTransient(){
   cancelIdleAction();
   for(const a of spitAnims){scene.remove(a.g);disposeGroup(a.g);}spitAnims.length=0;
   if(hatchTimer){clearTimeout(hatchTimer);hatchTimer=null;}
+  if(hatchBannerTimer){clearTimeout(hatchBannerTimer);hatchBannerTimer=null;}
+  {const hb=document.getElementById('hatchBanner');if(hb)hb.classList.remove('show');}
   if(evoBannerTimer){clearTimeout(evoBannerTimer);evoBannerTimer=null;}
   if(hatchAnim){for(const sh of hatchAnim.shells){scene.remove(sh.m);sh.m.geometry.dispose();sh.m.material.dispose();}hatchAnim=null;}
   if(evoAnim){scene.remove(evoAnim.pillar);evoAnim.pillar.geometry.dispose();evoAnim.pillar.material.dispose();evoAnim=null;}
@@ -3003,10 +3592,14 @@ function cleanupTransient(){
   particles.length=0;
   evoBanner.classList.remove('show');$('feedMenu').classList.remove('show');
   $('shopModal').classList.remove('show');
+  endCeremony();closeHall(false);
+  for(const id of['zukanModal','miniMenuModal','confirmModal','awayModal'])
+    document.getElementById(id).classList.remove('show');
   bubbleEl.classList.remove('show');bubbleTimer=0;investorSayHide();pendingEvolve=false;awaySummary=null;
   resetCam();
 }
 function restartEgg(keepZukan){
+  if(retireSceneActive)endRetireScene();
   cleanupTransient();
   const sound=S.sound,discovered=keepZukan?S.discovered.slice():['egg'];
   const miniStats=keepZukan?S.miniStats:{},grants=S.miniExpGrants;
@@ -3017,15 +3610,22 @@ function restartEgg(keepZukan){
   const inventory=keepZukan?JSON.parse(JSON.stringify(S.inventory)):blankInventory();
   const salaryDate=keepZukan?S.salaryDate:todayStr();
   const keepPos=keepZukan?S.tradePos:null,keepTradeSettings=S.tradeSettings;
+  // 退場記録も図鑑・お金と一緒に残す（全部消すときだけ消える）。
+  // ポジションは退場しても決済までそのまま保有（keepPos）。
+  const retireCount=keepZukan?(S.retireCount||0):0;
+  const retireLog=keepZukan?JSON.parse(JSON.stringify(S.retireLog||[])):[];
+  // 殿堂の記録も図鑑・お金と一緒に残す（全部消すときだけ消える）
+  const hallKeep=keepZukan?JSON.parse(JSON.stringify(S.hall||{})):{};
   S=defaultState();S.tradePos=keepPos;S.tradeSettings=keepTradeSettings;S.sound=sound;S.discovered=discovered;S.miniStats=miniStats;S.miniExpGrants=grants;S.stats=statsKeep;
   S.totalEaten=totalEaten;S.todayEaten=todayEaten;
   S.money=money;S.inventory=inventory;S.salaryDate=salaryDate;
+  S.retireCount=retireCount;S.retireLog=retireLog;S.hall=hallKeep;S.hallPending=null;S.petBestTradeProfit=0;
   if(!keepZukan)S.tradePos=null;
   rebuildShopVisuals();
   petPos.set(0,0,0.6);petTarget.copy(petPos);petYaw=0;petYawGoal=0;aiState='idle';
   syncPoops();setPetForm('egg');
   $('confirmModal').classList.remove('show');save();updateHUD();
-  toast(keepZukan?'新しい卵だよ（図鑑は残ってる）':'新しい卵だよ');
+  toast(keepZukan?'新しい卵だよ（殿堂は残る）':'新しい卵だよ');
   say('卵をタップして温めよう',3);
 }
 $('confirmNewEgg').addEventListener('click',()=>{audio();restartEgg(true);});
@@ -3129,6 +3729,7 @@ function renderTodayFood(){
 }
 function openZukan(){
   toastHide();renderTodayFood();
+  $('zukanHall').textContent=S.hallPending?'🏆 殿堂（待ち）':'🏆 殿堂';
   $('zukanModal').classList.add('show');
   const list=$('zukanList');list.innerHTML='';
   for(let stage=0;stage<STAGE_NAMES.length;stage++){
@@ -3172,6 +3773,404 @@ function openZukan(){
 $('zukanBtn').addEventListener('click',()=>{audio();SE.tap();openZukan();});
 $('zukanClose').addEventListener('click',()=>$('zukanModal').classList.remove('show'));
 $('zukanShare').addEventListener('click',()=>shareX(zukanSel));
+
+/* ========= 殿堂入り：表彰式と殿堂の部屋（Phase 4） =========
+   伝説到達の瞬間に recordLegendHall が殿堂の枠へ記録し hallPending を立てる。
+   表示の順番：進化演出（バナー）→ 表彰式 → 殿堂の部屋 → 新しい卵。
+   オフライン中に伝説化していたら、お留守番レポート／留守モーダルの後に表彰式。
+   「もう少し一緒にいる」で先送りでき、図鑑→殿堂からいつでも再開できる。
+   ポジションは退場時と同じく強制決済せず、新しい卵のあとも保有を続ける。 */
+const HALL_GAG={
+ legendGyaku:'三つの谷を越えた王、ついに殿堂入り。ネックラインも泣いてる。',
+ legendSansan:'放置の果てに現れた魔王、ついに殿堂入り。天井も震えてる。',
+ legendPennant:'三角の中で力をためた王、ついに殿堂入り。どっちに抜けるかは内緒。',
+ legendSaucer:'どん底から這い上がった女王、ついに殿堂入り。お皿が金色に光ってる。',
+ legendSanku:'窓を三つ開けて天へ踏み上げた幻、ついに殿堂入り。反動には気をつけて。'};
+function hallCount(){return LEGEND_TABLE.forms.filter(e=>S.hall&&S.hall[e.id]).length;}
+function hallStatsHtml(rec,formId){
+  const f=FORMS[formId],entry=legendEntry(formId);
+  const secretHidden=!rec&&entry&&entry.secret&&!S.discovered.includes(formId);
+  return '<div class="hallStat wide"><div class="hsLab">最終の形</div><div class="hsVal">'
+    +(secretHidden?'？？？<span class="nb">（秘密の伝説）</span>'
+      :f.name+'<span class="nb">（伝説・'+SIGN_LABEL[f.sign]+'）</span>')+'</div></div>'
+    +'<div class="hallStat"><div class="hsLab">育てた日数</div><div class="hsVal">'
+    +(rec?rec.days+'日':'—')+'</div></div>'
+    +'<div class="hallStat"><div class="hsLab">トレードの最高利益</div><div class="hsVal">'
+    +(rec?fmtYen(rec.bestProfit):'—')+'</div></div>';
+}
+function hallPosText(){
+  const pos=S.tradePos;if(!pos)return '';
+  return '毛根/円のポジションはそのまま保有中（'+(pos.dir>0?'ロング':'ショート')+' '
+    +fmtYen(pos.bet)+'・レバ'+pos.lev+'倍）。強制決済はしないよ。';
+}
+
+/* --- 表彰式（メインの島に金のアーチ＋トロフィー＋紙吹雪） --- */
+let ceremonyActive=false,ceremonyGroup=null,ceremonyTrophy=null,ceremonyFlags=[],ceremonyConfettiT=0;
+function buildCeremonyScene(){
+  if(ceremonyGroup){scene.remove(ceremonyGroup);disposeGroup(ceremonyGroup);}
+  ceremonyGroup=new THREE.Group();scene.add(ceremonyGroup);ceremonyFlags=[];
+  const carpet=box(ceremonyGroup,3.6,0.09,2.5,0xc62828,0,0.05,0.75,0.02);
+  box(ceremonyGroup,3.9,0.05,2.8,0xffd54a,0,0.02,0.75,0.01);
+  const arch=new THREE.Mesh(new THREE.TorusGeometry(2.15,0.15,14,56),toon(0xffc107));
+  arch.position.set(0,2.15,-0.25);arch.castShadow=true;ceremonyGroup.add(arch);
+  const archO=new THREE.Mesh(arch.geometry,outlineMat);
+  archO.position.copy(arch.position);archO.scale.setScalar(1.035);ceremonyGroup.add(archO);
+  for(const sx of[-1,1]){
+    cyl(ceremonyGroup,0.17,0.22,3.3,0xfff3d6,sx*2.15,1.65,-0.25,18);
+    sph(ceremonyGroup,0.3,0xffd54a,sx*2.15,3.5,-0.25);
+    box(ceremonyGroup,0.62,0.3,0.62,0x8a6a4a,sx*2.15,0.15,-0.25);
+    for(let i=0;i<3;i++){
+      const flag=box(ceremonyGroup,0.52,0.34,0.05,[0xe53935,0x2563eb,0xffd54a][i],
+        sx*1.82,3.05-i*0.55,-0.1,0.05);
+      ceremonyFlags.push({m:flag,ph:i*1.3+sx});
+    }
+    const coneM=new THREE.Mesh(new THREE.ConeGeometry(1.15,3.6,24,1,true),
+      new THREE.MeshBasicMaterial({color:0xfff2b0,transparent:true,opacity:0.13,
+        side:THREE.DoubleSide,depthWrite:false}));
+    coneM.position.set(sx*1.5,3.4,0.7);coneM.rotation.z=sx*0.32;coneM.renderOrder=5;
+    ceremonyGroup.add(coneM);
+  }
+  /* トロフィー：金のカップ＋取っ手＋台座（ゆるいギャグ漫画の王道） */
+  ceremonyTrophy=new THREE.Group();ceremonyTrophy.position.set(1.62,0,1.25);
+  ceremonyGroup.add(ceremonyTrophy);
+  cyl(ceremonyTrophy,0.4,0.2,0.62,0xffc107,0,1.18,0,24);
+  cyl(ceremonyTrophy,0.42,0.42,0.1,0xffd54a,0,1.52,0,24);
+  cyl(ceremonyTrophy,0.09,0.13,0.42,0xffb300,0,0.68,0,14);
+  box(ceremonyTrophy,0.62,0.3,0.62,0x6d4c2f,0,0.32,0);
+  box(ceremonyTrophy,0.5,0.16,0.06,0xfff8e1,0,0.32,0.33,0.03);
+  for(const sx of[-1,1]){
+    const handle=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.055,10,24,Math.PI),toon(0xffc107));
+    handle.position.set(sx*0.42,1.22,0);handle.rotation.z=sx>0?-Math.PI/2:Math.PI/2;
+    handle.castShadow=true;ceremonyTrophy.add(handle);
+    const ho=new THREE.Mesh(handle.geometry,outlineMat);
+    ho.position.copy(handle.position);ho.rotation.copy(handle.rotation);
+    ho.scale.setScalar(1.09);ceremonyTrophy.add(ho);
+  }
+  sph(ceremonyTrophy,0.13,0xe53935,0,1.18,0.34);
+  for(let i=0;i<8;i++){
+    const coin=cyl(ceremonyGroup,0.14,0.14,0.05,0xffc107,
+      rand(-1.7,1.7),0.13,rand(0.1,1.7),18,0.05);
+    coin.rotation.x=Math.PI/2.2;
+  }
+}
+function fillCeremony(){
+  const pend=S.hallPending;if(!pend)return;
+  $('ceremonySub').innerHTML='<span class="nb">'+FORMS[pend.form].name+'</span>が'
+    +'<span class="nb">伝説の形</span>に到達したよ！<br>'
+    +(HALL_GAG[pend.form]||'ついに殿堂入り！')
+    +(pend.count>1?'<br><span class="nb">この伝説は</span><span class="nb">'
+      +pend.count+'回目の殿堂入り</span>だよ。':'');
+  const nameEl=$('ceremonyName');
+  if(document.activeElement!==nameEl)nameEl.value=pend.name||FORMS[pend.form].name;
+  $('ceremonyStats').innerHTML=hallStatsHtml(pend,pend.form);
+  $('ceremonyPos').textContent=hallPosText();
+  $('ceremonyPos').style.display=S.tradePos?'block':'none';
+}
+function startCeremony(){
+  if(!S.hallPending||S.retirePending||miniActive||ceremonyActive)return false;
+  cancelEatTimers();cancelIdleAction();
+  if(investor){scene.remove(investor.group);disposeGroup(investor.group);investor=null;investorSayHide();}
+  for(const id of['shopModal','zukanModal','miniMenuModal','confirmModal','awayModal','feedMenu','hallModal'])
+    document.getElementById(id).classList.remove('show');
+  evoBanner.classList.remove('show');
+  bubbleEl.classList.remove('show');bubbleTimer=0;toastHide();
+  buildCeremonyScene();
+  ceremonyActive=true;ceremonyConfettiT=0;
+  petPos.set(0,0,0.6);petTarget.copy(petPos);
+  document.getElementById('actions').style.visibility='hidden';
+  bubbleEl.classList.remove('show');
+  resetCam();camAz=0.18;camPol=1.06;
+  // カードの上に全身が見えるよう、縦画面では注視点を下げて少し引く
+  camTarget.set(0,innerWidth<innerHeight?(innerHeight<620?-1.7:-0.95):0.35,0.45);
+  camDistGoal=Math.max(camDistGoal,innerWidth<innerHeight?(innerHeight<620?18:16.5):13);camDist=camDistGoal;
+  fillCeremony();
+  document.getElementById('ceremonyOverlay').classList.add('show');
+  setExpr('happy',3);
+  SE.fanfare();showManga('殿堂入り！','#ffd54a');
+  spawnParticles(new THREE.Vector3(0,2.6,0.8),'star',30,1.6);
+  spawnParticles(new THREE.Vector3(0,2.2,0.8),'heart',16,1.4);
+  spawnParticles(new THREE.Vector3(0,2.4,0.8),'yen',16,1.4);
+  save();updateHUD();
+  return true;
+}
+function endCeremony(){
+  if(!ceremonyActive&&!ceremonyGroup)return;
+  ceremonyActive=false;
+  document.getElementById('ceremonyOverlay').classList.remove('show');
+  document.getElementById('actions').style.visibility='';
+  if(ceremonyGroup){scene.remove(ceremonyGroup);disposeGroup(ceremonyGroup);
+    ceremonyGroup=null;ceremonyTrophy=null;ceremonyFlags=[];}
+  resetCam();
+}
+function updateCeremony(dt,t){
+  if(!ceremonyActive)return;
+  if(ceremonyTrophy){ceremonyTrophy.rotation.y=Math.sin(t*1.6)*0.35;
+    ceremonyTrophy.position.y=Math.abs(Math.sin(t*3.2))*0.1;}
+  for(const f of ceremonyFlags)f.m.rotation.y=Math.sin(t*5+f.ph)*0.45;
+  ceremonyConfettiT-=dt;
+  if(ceremonyConfettiT<=0){ceremonyConfettiT=0.55;
+    spawnParticles(new THREE.Vector3(rand(-1.6,1.6),3.1,rand(0.2,1.2)),
+      pick(['star','heart','yen']),7,0.7);}
+}
+function saveCeremonyName(){
+  const pend=S.hallPending;if(!pend)return;
+  const v=$('ceremonyName').value.trim().slice(0,12);
+  pend.name=v||FORMS[pend.form].name;
+  const rec=S.hall&&S.hall[pend.form];
+  if(rec&&rec.bornAt===pend.bornAt)rec.name=pend.name;
+}
+$('ceremonyDecorate').addEventListener('click',()=>{
+  audio();SE.tap();saveCeremonyName();
+  if(S.hallPending){S.hallPending.stage='hall';S.hallPending.deferred=false;}
+  endCeremony();save();updateHUD();
+  openHall({pending:true,focus:S.hallPending?S.hallPending.form:null});
+});
+$('ceremonyLater').addEventListener('click',()=>{
+  audio();SE.tap();saveCeremonyName();
+  if(S.hallPending)S.hallPending.deferred=true;
+  endCeremony();save();updateHUD();
+  toast('図鑑→🏆殿堂からいつでも飾れるよ');
+  say('殿堂、楽しみにしてる！',3);
+});
+
+/* --- 殿堂の部屋（伝説5枠：到達は3D、未到達はシルエット） --- */
+let hallRenderer=null,hallScene=null,hallCam=null,hallGroup=null,hallModels={},
+  hallSel=null,hallMode='view',hallAz=0,hallFocus=null,hallRing=null;
+const HALL_SLOTS=[ // 上段3枠・下段2枠のトロフィー棚
+  {x:-2.7,y:2.62,z:-0.55},{x:0,y:2.62,z:-0.55},{x:2.7,y:2.62,z:-0.55},
+  {x:-1.38,y:0.42,z:0.4},{x:1.38,y:0.42,z:0.4}];
+function initHall(){
+  if(hallRenderer)return;
+  const wrap=$('hallCanvasWrap');
+  hallRenderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  hallRenderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  hallRenderer.setSize(wrap.clientWidth,wrap.clientHeight);
+  hallRenderer.shadowMap.enabled=true;hallRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  wrap.appendChild(hallRenderer.domElement);
+  hallScene=new THREE.Scene();
+  hallCam=new THREE.PerspectiveCamera(42,wrap.clientWidth/Math.max(1,wrap.clientHeight),0.1,60);
+  hallCam.position.set(0,2.4,11);
+  hallScene.add(new THREE.HemisphereLight(0xfff3d6,0x4a3512,1.15));
+  const dl=new THREE.DirectionalLight(0xfff2cf,2.3);
+  dl.position.set(4,8,7);dl.castShadow=true;hallScene.add(dl);
+  let drag=null,moved=0;
+  wrap.addEventListener('pointerdown',e=>{drag={x:e.clientX,az:hallAz};moved=0;
+    try{wrap.setPointerCapture(e.pointerId);}catch(err){}});
+  wrap.addEventListener('pointermove',e=>{if(!drag)return;
+    moved=Math.max(moved,Math.abs(e.clientX-drag.x));
+    hallAz=clamp(drag.az+(e.clientX-drag.x)*0.006,-0.38,0.38);});
+  wrap.addEventListener('pointerup',e=>{
+    if(drag&&moved<7){ // タップで枠を選んで寄る
+      const r=wrap.getBoundingClientRect();
+      const ndc=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,
+        -((e.clientY-r.top)/r.height)*2+1);
+      const ray=new THREE.Raycaster();ray.setFromCamera(ndc,hallCam);
+      const hits=ray.intersectObjects(Object.values(hallModels).map(m=>m.group),true);
+      for(const h of hits){let o=h.object;
+        while(o&&!o.userData.hallForm)o=o.parent;
+        if(o){SE.tap();selectHall(o.userData.hallForm,true);break;}}
+    }
+    drag=null;});
+}
+function silhouetteModel(model){
+  const sil=new THREE.MeshBasicMaterial({color:0x2b3440});
+  model.group.traverse(m=>{
+    if(!m.isMesh)return;
+    if(model.face&&m===model.face){m.visible=false;return;}
+    if(m.material!==outlineMat)m.material=sil;
+    m.castShadow=false;
+  });
+}
+function buildHallRoom(){
+  initHall();
+  if(hallGroup){hallScene.remove(hallGroup);disposeGroup(hallGroup);}
+  hallGroup=new THREE.Group();hallScene.add(hallGroup);hallModels={};
+  /* 部屋：金縁の壁・赤いじゅうたん・棚・柱・垂れ幕 */
+  box(hallGroup,9.2,5.6,0.3,0x4a3512,0,2.45,-1.65,0.01);
+  box(hallGroup,8.7,5.1,0.12,0x6d4c1f,0,2.45,-1.46,0.01);
+  box(hallGroup,9.2,0.28,4.6,0x8a6a4a,0,-0.14,0.3,0.01);
+  box(hallGroup,5.6,0.07,2.6,0xc62828,0,0.03,0.75,0.01);
+  box(hallGroup,8.6,0.22,1.15,0x8a6a4a,0,2.5,-0.55);       // 上段の棚
+  box(hallGroup,8.6,0.1,0.14,0xffd54a,0,2.36,0.02,0.02);
+  for(const sx of[-1,1]){
+    cyl(hallGroup,0.24,0.3,5.2,0xfff3d6,sx*4.25,2.45,-1.1,18);
+    sph(hallGroup,0.36,0xffd54a,sx*4.25,5.25,-1.1);
+    box(hallGroup,0.85,1.7,0.08,0xc62828,sx*3.55,4.15,-1.32,0.03);
+    const plate=cyl(hallGroup,0.3,0.3,0.09,0xffd54a,sx*3.55,4.45,-1.24,24,0.03);
+    plate.rotation.x=Math.PI/2;
+    if(plate.userData.outline)plate.userData.outline.rotation.x=Math.PI/2;
+  }
+  const bannerTex=canvasTex(1024,192,(g,w,h)=>{
+    g.fillStyle='#7a1f1f';g.fillRect(0,0,w,h);
+    g.strokeStyle='#ffd54a';g.lineWidth=14;g.strokeRect(14,14,w-28,h-28);
+    g.fillStyle='#ffe082';g.textAlign='center';
+    g.font='900 104px sans-serif';g.fillText('ローソク足殿堂',w/2,132);});
+  const banner=new THREE.Mesh(new THREE.PlaneGeometry(4.6,0.86),
+    new THREE.MeshBasicMaterial({map:bannerTex}));
+  banner.position.set(0,4.72,-1.36);hallGroup.add(banner);
+  LEGEND_TABLE.forms.forEach((entry,i)=>{
+    const slot=HALL_SLOTS[i],rec=S.hall&&S.hall[entry.id];
+    /* 台座＋金プレート＋スポットライト */
+    cyl(hallGroup,0.78,0.92,0.34,rec?0xffc107:0x607d8b,slot.x,slot.y-0.17,slot.z,28);
+    box(hallGroup,0.92,0.3,0.07,rec?0xfff8e1:0x455a6b,slot.x,slot.y-0.2,slot.z+0.82,0.03);
+    const coneM=new THREE.Mesh(new THREE.ConeGeometry(1.0,2.6,22,1,true),
+      new THREE.MeshBasicMaterial({color:0xfff2b0,transparent:true,
+        opacity:rec?0.16:0.06,side:THREE.DoubleSide,depthWrite:false}));
+    coneM.position.set(slot.x,slot.y+1.85,slot.z+0.25);coneM.renderOrder=5;
+    hallGroup.add(coneM);
+    const model=buildForm(entry.id);
+    model.group.scale.setScalar(0.52);
+    model.group.position.set(slot.x,slot.y,slot.z);
+    model.group.userData.hallForm=entry.id;
+    model.group.traverse(m=>{m.userData.hallForm=entry.id;});
+    if(rec){if(model.face)model.face.userData.setExpr(FORMS[entry.id].pol<0?'sad':'happy');}
+    else silhouetteModel(model);
+    hallGroup.add(model.group);
+    hallModels[entry.id]={group:model.group,face:model.face,slot,baseY:slot.y,ph:i*1.7};
+  });
+  hallRing=new THREE.Mesh(new THREE.TorusGeometry(0.84,0.055,12,44),
+    new THREE.MeshBasicMaterial({color:0xffd54a}));
+  hallRing.rotation.x=Math.PI/2;hallRing.renderOrder=6;hallGroup.add(hallRing);
+  hallAz=0;
+}
+function selectHall(id,focus){
+  if(!legendEntry(id))return;
+  hallSel=id;if(focus)hallFocus=id;
+  refreshHallPlaque();
+}
+function refreshHallPlaque(){
+  const modal=$('hallModal');if(!modal||!modal.classList.contains('show'))return;
+  if(!hallSel||!legendEntry(hallSel))hallSel=LEGEND_TABLE.forms[0].id;
+  const entry=legendEntry(hallSel),rec=S.hall&&S.hall[hallSel],f=FORMS[hallSel];
+  $('hallCount').textContent='殿堂入り '+hallCount()+' / '+LEGEND_TABLE.forms.length+'種';
+  $('hallPlaqueName').textContent=rec?rec.name:(entry.secret&&!S.discovered.includes(hallSel)?'？？？':'まだいない伝説');
+  const dateText=rec?new Date(rec.at).toLocaleDateString('ja-JP')+' 殿堂入り':'';
+  $('hallPlaqueSub').textContent=rec
+    ?dateText+(rec.count>1?'・'+rec.count+'回目・歴代最高利益 '+fmtYen(rec.totalBestProfit):'')
+    :(entry.secret&&!S.discovered.includes(hallSel)
+      ?'秘密の伝説。ヒントは図鑑の伝説ガイドを見てね'
+      :'条件は図鑑の伝説ガイドを見てね');
+  $('hallPlaqueStats').innerHTML=hallStatsHtml(rec,hallSel);
+  const note=$('hallNote');
+  if(hallMode==='pending'&&S.hallPending){
+    note.textContent=(S.tradePos?hallPosText()+' ':'')
+      +'図鑑・所持金・殿堂の記録は残して、新しい卵から始めるよ。';
+    note.style.display='block';
+  }else if(!rec){
+    note.textContent='シルエットで待ってるよ。伝説になったらここに飾られるよ。';
+    note.style.display='block';
+  }else note.style.display='none';
+  const chips=$('hallChips');chips.innerHTML='';
+  for(const e of LEGEND_TABLE.forms){
+    const r=S.hall&&S.hall[e.id];
+    const b=document.createElement('button');
+    b.className='hallChip'+(r?'':' locked')+(e.id===hallSel?' sel':'');
+    const nm=r?r.name:(e.secret&&!S.discovered.includes(e.id)?'？？？':FORMS[e.id].name.replace('伝説の',''));
+    b.innerHTML='';
+    b.appendChild(document.createTextNode(nm));
+    const sm=document.createElement('small');
+    sm.textContent=r?('育てた日数 '+r.days+'日'):'未到達';
+    b.appendChild(sm);
+    b.addEventListener('click',()=>{audio();SE.tap();selectHall(e.id,true);});
+    chips.appendChild(b);
+  }
+  $('hallNewEgg').classList.toggle('show',hallMode==='pending'&&!!S.hallPending);
+  $('hallTrade').classList.toggle('show',!!S.tradePos);
+  $('hallClose').textContent=(hallMode==='pending'&&S.hallPending)?'あとで始める':'閉じる';
+  const m=hallModels[hallSel];
+  if(hallRing&&m)hallRing.position.set(m.slot.x,m.slot.y+0.03,m.slot.z);
+}
+function openHall(opts){
+  opts=opts||{};
+  hallMode=(opts.pending&&S.hallPending)?'pending':'view';
+  const firstRec=LEGEND_TABLE.forms.find(e=>S.hall&&S.hall[e.id]);
+  hallSel=opts.focus||(hallMode==='pending'?S.hallPending.form:null)
+    ||(firstRec?firstRec.id:null)
+    ||(FORMS[S.form].stage>=7?S.form:LEGEND_TABLE.forms[0].id);
+  hallFocus=opts.focus||null;
+  buildHallRoom();
+  $('hallModal').classList.add('show');
+  refreshHallPlaque();
+  wireScrollHint($('hallScroll'),$('hallScrollHint'));
+  requestAnimationFrame(()=>updateScrollHint($('hallScroll'),$('hallScrollHint')));
+  if(hallMode==='pending')spawnParticles(new THREE.Vector3(0,3.6,0.8),'star',24,1.8,hallScene);
+  return true;
+}
+function closeHall(defer){
+  if(defer&&hallMode==='pending'&&S.hallPending){S.hallPending.deferred=true;save();updateHUD();}
+  $('hallModal').classList.remove('show');
+  hallMode='view';hallFocus=null;
+}
+function renderHall(dt,t){
+  if(!$('hallModal').classList.contains('show')||!hallRenderer)return;
+  const wrap=$('hallCanvasWrap');
+  if(wrap.clientWidth>0&&hallRenderer.domElement.width!==Math.round(wrap.clientWidth*Math.min(devicePixelRatio||1,2))){
+    hallRenderer.setSize(wrap.clientWidth,wrap.clientHeight);
+    hallCam.aspect=wrap.clientWidth/Math.max(1,wrap.clientHeight);
+    hallCam.updateProjectionMatrix();
+  }
+  for(const id in hallModels){
+    const m=hallModels[id];
+    m.group.position.y=m.baseY+Math.abs(Math.sin(t*2.2+m.ph))*0.07;
+    m.group.rotation.y=hallAz+Math.sin(t*1.1+m.ph)*0.08;
+  }
+  if(hallRing){const sc=1+Math.sin(t*4)*0.05;hallRing.scale.set(sc,sc,1);}
+  let camPos,look;
+  if(hallFocus&&hallModels[hallFocus]){
+    const sl=hallModels[hallFocus].slot;
+    camPos=new THREE.Vector3(sl.x*0.85,sl.y+1.05,sl.z+4.6);
+    look=new THREE.Vector3(sl.x,sl.y+0.92,sl.z);
+  }else{
+    const dist=clamp(4.85/(Math.tan(hallCam.fov*Math.PI/360)*Math.max(0.6,hallCam.aspect)),8.2,12.5);
+    camPos=new THREE.Vector3(Math.sin(hallAz)*2.2,2.55,dist);
+    look=new THREE.Vector3(0,2.3,-0.3);
+  }
+  hallCam.position.lerp(camPos,Math.min(1,dt*5+0.04));
+  hallCam.lookAt(look);
+  hallRenderer.render(hallScene,hallCam);
+}
+/* 表彰式／殿堂を出すべきタイミングか（モーダルやミニの最中は出さない） */
+function maybeShowHallFlow(){
+  const pend=S.hallPending;
+  if(!pend||pend.deferred||S.retirePending||miniActive||ceremonyActive)return false;
+  if(evoBanner.classList.contains('show'))return false;
+  for(const id of['zukanModal','shopModal','miniMenuModal','confirmModal','awayModal','tradeReportModal','hallModal'])
+    if(document.getElementById(id).classList.contains('show'))return false;
+  if(document.getElementById('feedMenu').classList.contains('show'))return false;
+  if(pend.stage==='hall')return openHall({pending:true,focus:pend.form});
+  return startCeremony();
+}
+$('zukanHall').addEventListener('click',()=>{
+  audio();SE.tap();
+  if(S.hallPending){
+    S.hallPending.deferred=false;save();
+    if(S.hallPending.stage==='ceremony'){
+      $('zukanModal').classList.remove('show');startCeremony();
+    }else openHall({pending:true,focus:S.hallPending.form});
+  }else openHall({});
+});
+$('hallClose').addEventListener('click',()=>{
+  audio();SE.tap();
+  const wasPending=hallMode==='pending'&&!!S.hallPending;
+  closeHall(true);
+  if(wasPending)toast('図鑑→🏆殿堂からいつでも始められるよ');
+});
+$('hallOverview').addEventListener('click',()=>{audio();SE.tap();hallFocus=null;});
+$('hallNewEgg').addEventListener('click',()=>{
+  audio();SE.tap();
+  if(!S.hallPending)return;
+  S.hallPending=null;
+  closeHall(false);
+  restartEgg(true);
+});
+$('hallTrade').addEventListener('click',()=>{
+  audio();SE.tap();
+  if(!S.tradePos){refreshHallPlaque();return;}
+  if(S.form==='egg'){toast('孵化してからトレードできるよ');return;}
+  if(window.__gameTradeRef)window.__gameTradeRef._skipSetup=true;
+  startMini('trade');
+});
+
 
 
 /* ========= お金・ショップのロジックと3D表示 ========= */
@@ -3224,13 +4223,16 @@ function checkSalary(){
   if(days<=0)return 0;
   const pay=ECON.DAILY_SALARY*Math.min(days,ECON.SALARY_MAX_DAYS);
   S.money+=pay;S.salaryDate=today;save();updateHUD();
-  setTimeout(()=>{toast('💰 給料日！ '+fmtYen(pay)+' 入った');say('給料入った！養分買える！',3);},1100);
+  if(S.retirePending)updateRetireCard();
+  setTimeout(()=>{toast('💰 給料日！ '+fmtYen(pay)+' 入った');
+    if(!S.retirePending)say('給料入った！養分買える！',3);},1100);
   return pay;
 }
 let lastBuyLine='';
 function buyItem(id){
   const it=SHOP_BY_ID[id];
   if(!it)return{ok:false,reason:'no-item'};
+  if(S.retirePending)return{ok:false,reason:'retired',item:it,money:S.money};
   if(it.cat!=='food'&&S.inventory.owned[id])return{ok:false,reason:'owned',item:it,money:S.money};
   if(S.money<it.price){
     updateHUD();
@@ -3288,6 +4290,7 @@ function renderShop(msg){
   }
 }
 function openShop(cat){toastHide();
+  if(S.retirePending){toast('退場しちゃった…新しい卵から始めよう');return;}
   if(cat&&SHOP_CATS.some(c=>c.id===cat))shopCat=cat;
   renderShop('養分も贅沢品もここで買えるよ（ゲーム内のお金だけ）');
   $('shopModal').classList.add('show');
@@ -3397,6 +4400,7 @@ function applyFashion(){
       add(pet.group,g);
     }
   }
+  syncDangerLook(true); // 着せ替え直後も前ぶれの顔色を保つ
 }
 
 /* ---- 家具・不動産・ネタ・乗り物の3D ---- */
@@ -3881,6 +4885,7 @@ cv.addEventListener('pointerup',pointerEnd);
 cv.addEventListener('pointercancel',pointerEnd);
 cv.addEventListener('wheel',e=>{e.preventDefault();camDistGoal=clamp(camDistGoal*(e.deltaY>0?1.09:0.92),7,19);},{passive:false});
 function handleTap(cx,cy){
+  if(S.retirePending)return;
   const rect=cv.getBoundingClientRect();
   const ndc=new THREE.Vector2(((cx-rect.left)/rect.width)*2-1,-((cy-rect.top)/rect.height)*2+1);
   ray.setFromCamera(ndc,camera);
@@ -3910,7 +4915,8 @@ let lastTick=Date.now(),boardTimer=0,hudTimer=0,fpsAcc=0,fpsN=0,fpsTimer=0,quali
 function tickGame(now){
   const dtMin=(now-lastTick)/60000;lastTick=now;
   if(now-lastSalaryCheck>30000){lastSalaryCheck=now;checkSalary();}
-  if(S.form==='egg')return;
+  if(S.retirePending)return; // 退場後は育成を進めない（給料・トレードは別）
+  if(S.form==='egg'){refreshDanger(now);return;}
   const gMin=dtMin*TIME.SPEED; // ゲーム内分（SPEED倍速が全時間に効く）。昼夜で変えない
   S.hunger=clamp(S.hunger-CARE.HUNGER_PER_MIN*gMin,0,100);
   let moodDelta=-CARE.MOOD_PER_MIN*gMin;
@@ -3932,7 +4938,11 @@ function tickGame(now){
   }
   if(Date.now()>=S.overeatUntil&&pet&&pet.overWick&&pet.overWick.scale.y>1.5){
     pet.overWick.scale.y=1;pet.overWick.position.y-=0.35;
+    if(pet.overWick.userData.outline)pet.overWick.userData.outline.scale.y=1.18;
+    syncDangerLook(true); // ヒゲの垂れ具合を付け直す
   }
+  /* 退場判定は進化より先（おなか0/病気の開始時刻は refreshDanger が刻む） */
+  if(checkRetire(now)){save();startRetireScene();return;}
   if(FORMS[S.form].stage>=1&&FORMS[S.form].stage<7&&now>=evolveDueAt()&&!evoAnim&&!investor){
     if(miniActive)pendingEvolve=true;else evolve();
   }
@@ -3943,17 +4953,21 @@ function animate(){
   const rawDt=clock3.getDelta(),dt=Math.min(rawDt,0.05),t=clock3.elapsedTime;
   if(miniActive){updateMini(Math.min(rawDt,0.25));return;}
   tickGame(Date.now());
-  updateSky();updateVehicles(dt,t);updatePet(dt,t);updateInvestor(Math.min(rawDt,0.25));updateSpit(Math.min(rawDt,0.25));updateFlush(Math.min(rawDt,0.25));updateHatch(Math.min(rawDt,0.25));updateEvo(Math.min(rawDt,0.25));updateParticles(dt);
+  updateSky();updateVehicles(dt,t);updatePet(dt,t);updateRetireScene(Math.min(rawDt,0.5),t);updateCeremony(Math.min(rawDt,0.5),t);updateInvestor(Math.min(rawDt,0.25));updateSpit(Math.min(rawDt,0.25));updateFlush(Math.min(rawDt,0.25));updateHatch(Math.min(rawDt,0.25));updateEvo(Math.min(rawDt,0.25));updateParticles(dt);
   for(const c of clouds){c.position.x+=dt*0.35;if(c.position.x>26)c.position.x=-26;}
   boardTimer-=dt;
   if(boardTimer<=0){boardTimer=2.2;boardPrice=clamp(boardPrice+rand(-320,340),28000,52000);boardHist.push(boardPrice);boardHist.shift();drawBoard(nightFactor>0.6);}
   if(bubbleTimer>0){bubbleTimer-=dt;if(bubbleTimer<=0)bubbleEl.classList.remove('show');}
-  if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.classList.remove('show');}
+  if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastHide();}
   /* 吹き出し位置：HUD・下ボタン・お互い・キャラの顔と重ならないように配置する */
   {
     const W=innerWidth,H=innerHeight;
     const hudEl=document.getElementById('hud'),actEl=document.getElementById('actions');
     const hudBottom=hudEl?hudEl.getBoundingClientRect().bottom:110;
+    const posBarEl=document.getElementById('posBar');
+    const posBottom=(posBarEl&&posBarEl.classList.contains('show'))
+      ?posBarEl.getBoundingClientRect().bottom:0;
+    const topLimit=Math.max(hudBottom,posBottom)+8; // 保有バーの下から吹き出しを出す
     const actTop=actEl?actEl.getBoundingClientRect().top:H-80;
     const project=(v3)=>{const p=v3.clone().project(camera);
       return{x:(p.x*0.5+0.5)*W,y:(-p.y*0.5+0.5)*H};};
@@ -3961,13 +4975,13 @@ function animate(){
       const bw=el.offsetWidth||150,bh=el.offsetHeight||44;
       let x=clamp(anchor.x,bw/2+6,Math.max(bw/2+6,W-bw/2-6));
       // transform:translate(-50%,-100%) なので top は吹き出しの下端
-      let y=clamp(anchor.y,hudBottom+bh+8,Math.max(hudBottom+bh+8,actTop-8));
+      let y=clamp(anchor.y,topLimit+bh,Math.max(topLimit+bh,actTop-8));
       // 顔の上に乗る場合は横へ逃がす
       if(facePt&&Math.abs(x-facePt.x)<bw/2+34&&y>facePt.y-58&&y-bh<facePt.y+44){
         const side=sideHint||(x<=facePt.x?-1:1);
         x=clamp(facePt.x+side*(bw/2+52),bw/2+6,Math.max(bw/2+6,W-bw/2-6));
         if(Math.abs(x-facePt.x)<bw/2+34) // 横に逃げ切れない小画面では顔の上へ
-          y=clamp(facePt.y-64,hudBottom+bh+8,Math.max(hudBottom+bh+8,actTop-8));
+          y=clamp(facePt.y-64,topLimit+bh,Math.max(topLimit+bh,actTop-8));
       }
       el.style.left=x+'px';el.style.top=y+'px';
       return{x,y,bw,bh,x1:x-bw/2,x2:x+bw/2,y1:y-bh,y2:y};
@@ -3993,7 +5007,7 @@ function animate(){
         ];
         for(const tr of tries){
           const x=clamp(tr.x,bw/2+6,Math.max(bw/2+6,W-bw/2-6));
-          const y=clamp(tr.y,hudBottom+bh+8,Math.max(hudBottom+bh+8,actTop-8));
+          const y=clamp(tr.y,topLimit+bh,Math.max(topLimit+bh,actTop-8));
           const cand={x,y,bw,bh,x1:x-bw/2,x2:x+bw/2,y1:y-bh,y2:y};
           const faceHit=(f)=>Math.abs(x-f.x)<bw/2+30&&y>f.y-54&&y-bh<f.y+40;
           if(!overlaps(cand,petRect)&&!faceHit(petFace)&&!faceHit(invFace)){
@@ -4022,6 +5036,7 @@ function animate(){
     zukanCam.position.set(0,center.y+dist*0.22,dist);zukanCam.lookAt(0,center.y,0);
     zukanRenderer.render(zukanScene,zukanCam);
   }
+  renderHall(dt,t);
   /* 自動画質調整 */
   fpsAcc+=dt;fpsN++;fpsTimer+=dt;
   if(fpsTimer>3){
@@ -4042,6 +5057,7 @@ for(const evName of['pointerdown','touchend','pointerup','click']){
 /* 起動 */
 setPetForm(S.form);syncPoops();rebuildShopVisuals();checkSalary();updateHUD();updateSky();
 resetCam();camDist=camDistGoal;
+if(S.retirePending)startRetireScene(); // 閉じている間に退場していたら墓＋おばけから
 animate();
 window.__petBooted=true;clearTimeout(window.__petBootTimer);
 /* 毛根/円：保有中はどの画面でも利確/損切り/ロスカットを監視する */
@@ -4054,14 +5070,16 @@ document.getElementById('posBar').addEventListener('click',()=>{
 });
 document.getElementById('tradeReportClose').addEventListener('click',()=>{
   audio();document.getElementById('tradeReportModal').classList.remove('show');
-  if(tradeReportPendingAway){tradeReportPendingAway=false;showAway();}
+  if(tradeReportPendingAway){tradeReportPendingAway=false;if(!S.retirePending)showAway();}
+  else setTimeout(()=>maybeShowHallFlow(),350);
 });
 const bootTradeReport=tradeReturnCheck(BOOT_PREV_SEEN);
 if(bootTradeReport&&awaySummary)tradeReportPendingAway=true;
 updatePosBar();
-if(!bootTradeReport&&awaySummary)setTimeout(showAway,900);
-else if(pendingEvolve)setTimeout(()=>evolve(),1400);
-else if(S.form==='egg')setTimeout(()=>say('卵をタップして温めよう',3),700);
+if(!bootTradeReport&&awaySummary&&!S.retirePending)setTimeout(showAway,900);
+else if(pendingEvolve&&!S.retirePending)setTimeout(()=>evolve(),1400);
+else if(S.hallPending&&!S.hallPending.deferred&&!S.retirePending)setTimeout(()=>maybeShowHallFlow(),900);
+else if(S.form==='egg'&&!S.retirePending)setTimeout(()=>say('卵をタップして温めよう',3),700);
 
 /* ========= ミニゲーム共通基盤 =========
    MINI_GAMES テーブルに1行登録するだけでゲームを追加できる。
@@ -4235,16 +5253,32 @@ function updateMiniHud(){
       ?'📱 ジカンミー　仕事えらび'
       :miniCur.icon+' '+hudName+'　⏱'+Math.max(0,Math.ceil(miniState.timeLeft))+'　⭐'+miniState.score);
 }
+/* 文節の切れ目だけに改行候補(<wbr>)を入れる。keep-allと併用し単語途中改行を防ぐ */
+function phraseHtml(text){
+  let s=String(text==null?'':text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const keep=['毛根/円','雨の日','あと約','できる'];
+  keep.forEach((w,i)=>{s=s.split(w).join('\uE000'+i+'\uE001');});
+  const words=['ローソク足','表示給与','進化EXP上限','レジ打ち','レジ応援','満点目安','ジカンミー','トレード','即日払い','預かり金','配達先','障害物','コンビニ','チェック','クリア','お釣り','正しく','正しい','見送り','赤い箱','青い箱','リズム','給与','条件','応募','合計','選ぶ','よける','遅れる','ゲット','バイト','売買','放置','負ける','求人','失敗','応援','陽線','陰線','倉庫','増減'];
+  for(const w of words){
+    s=s.replace(new RegExp(w+'(?=[ぁ-んァ-ヶ一-龥（「])(?!(?:から|まで|けど|は|が|を|に|で|へ|と|の|も))','g'),w+'<wbr>');
+  }
+  s=s.replace(/([、。・：！？）」])/g,'$1<wbr>');
+  s=s.replace(/(から|まで|けど|して|せば|べば|は|が|を|に|で|へ|と|の|も)(?=[ぁ-んァ-ヶ一-龥])/g,'$1<wbr>');
+  s=s.replace(/(<wbr>)+/g,'<wbr>').replace(/<wbr>$/,'');
+  keep.forEach((w,i)=>{s=s.split('\uE000'+i+'\uE001').join('<span class="nb">'+w+'</span>');});
+  return s;
+}
 function openMiniMenu(){
   toastHide();
+  if(S.retirePending){toast('退場しちゃった…新しい卵から始めよう');return;}
   if(S.form==='egg'){toast('卵の間は遊べないよ');return;}
   const remain=miniExpRemaining();
-  $('miniMenuNote').textContent='リズムは満点目安で約'+fmtYen(ECON.MINI_YEN_AT_PAR)+'、ジカンミーは表示給与を確実に、トレードは大きく増減。進化EXP上限まであと約'+Math.round(remain/60000)+'分ぶん。';
+  $('miniMenuNote').innerHTML=phraseHtml('リズムは満点目安で約'+fmtYen(ECON.MINI_YEN_AT_PAR)+'、ジカンミーは表示給与を確実に、トレードは大きく増減。進化EXP上限まであと約'+Math.round(remain/60000)+'分ぶん。');
   const list=$('miniMenuList');list.innerHTML='';
   for(const g of MINI_GAMES){
     const b=document.createElement('button');b.className='miniItem';
     const st=S.miniStats[g.id];
-    b.innerHTML=g.icon+' '+g.name+(st?'<span class="miBest">ベスト '+(g.id==='trade'?fmtSignedYen(st.best):(g.id==='jikan'?fmtYen(st.best):st.best))+'</span>':'')+'<small>'+g.desc+'</small>';
+    b.innerHTML=g.icon+' '+g.name+(st?'<span class="miBest">ベスト '+(g.id==='trade'?fmtSignedYen(st.best):(g.id==='jikan'?fmtYen(st.best):st.best))+'</span>':'')+'<small>'+phraseHtml(g.desc)+'</small>';
     b.addEventListener('click',()=>{audio();SE.tap();$('miniMenuModal').classList.remove('show');startMini(g.id);});
     list.appendChild(b);
   }
@@ -4255,6 +5289,9 @@ function openMiniMenu(){
 }
 function startMini(id){
   const def=MINI_GAMES.find(g=>g.id===id);if(!def)return false;
+  /* 退場中はトレード画面だけ開ける（ポジションは決済まで保有が原則） */
+  if(S.retirePending&&id!=='trade'){toast('退場しちゃった…新しい卵から始めよう');return false;}
+  toastHide();
   cancelEatTimers();
   initMiniRenderer();buildMiniScene();
   cancelIdleAction();
@@ -4299,6 +5336,7 @@ function finishMini(){
   miniCtx.msg('');miniCtx.sub('');miniCtx.clearControls();
 }
 function closeMini(){
+  toastHide(); // トレード等で出したトーストをお世話画面に残さない
   if(miniCur&&miniCur.onClose)miniCur.onClose(miniCtx);
   miniActive=false;miniCur=null;miniState=null;miniCtx=null;
   $('miniGame').classList.remove('show');$('miniGame').classList.remove('paused');
@@ -4307,11 +5345,15 @@ function closeMini(){
   $('miniResult').classList.remove('show');
   if(miniScene){disposeGroup(miniScene);miniScene=null;}
   updateHUD();save();updatePosBar();
-  if(pendingEvolve){pendingEvolve=false;setTimeout(()=>evolve(),700);}
+  if(S.retirePending)updateRetireCard();
+  if(pendingEvolve){pendingEvolve=false;if(!S.retirePending)setTimeout(()=>evolve(),700);}
+  else setTimeout(()=>maybeShowHallFlow(),400);
 }
 function updateMini(dt){
+  if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastHide();}
   if(!miniState||miniState.paused)return;
   tickGame(Date.now());
+  if(!miniActive||!miniState)return; // 退場でミニを閉じた直後
   if(miniState.phase==='setup'){
     miniState.t+=dt;
     if(miniCur.update)miniCur.update(dt,miniState.t,miniCtx);
@@ -4910,7 +5952,7 @@ const gameTrade={
     const already=kind==='tp'?(pos.dir>0?cur>=price:cur<=price):(pos.dir>0?cur<=price:cur>=price);
     if(already){toast('その価格はもう過ぎてるよ');return;}
     pos[kind]=price;save();this.renderTpSl();this.updateInfo();
-    toast((kind==='tp'?'🎯 利確':'✂ 損切り')+' '+fmtPrice(price)+'円に予約（線をドラッグでも動かせる）');
+    toast((kind==='tp'?'🎯 利確':'✂ 損切り')+' '+fmtPrice(price)+'円に予約');
   },
   enter(dir,ctx){
     if(S.tradePos)return;
@@ -5250,28 +6292,55 @@ const gameJikan={
     this.renderJobs();
   },
   makeJobs(){
+    // 3系統すべてを必ず並べ、4件目は同系統と隣り合わない位置に入れる
     const defs=JIKAN_JOBS.slice();
-    if(Math.random()<.55)defs.push(pick(JIKAN_JOBS)); // 3〜4件
     for(let i=defs.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[defs[i],defs[k]]=[defs[k],defs[i]];}
+    if(Math.random()<.55){ // 3〜4件
+      const dup=pick(JIKAN_JOBS);
+      const spots=[0,1,2,3].filter(pos=>(pos===0||defs[pos-1].type!==dup.type)&&(pos===defs.length||defs[pos].type!==dup.type));
+      defs.splice(pick(spots),0,dup);
+    }
+    const usedNames={},usedLevels={};
     return defs.map((d,i)=>{
-      const level=Math.floor(Math.random()*4),lv=d.levels[level];
+      // 同系統が2件あるときは仕事名・難易度（給与）もできるだけ変える
+      const freeLevels=[0,1,2,3].filter(l=>!(usedLevels[d.type]||[]).includes(l));
+      const level=pick(freeLevels.length?freeLevels:[0,1,2,3]),lv=d.levels[level];
+      const freeNames=d.names.filter(n=>!(usedNames[d.type]||[]).includes(n));
+      const name=pick(freeNames.length?freeNames:d.names);
+      (usedNames[d.type]=usedNames[d.type]||[]).push(name);
+      (usedLevels[d.type]=usedLevels[d.type]||[]).push(level);
       return Object.assign({},lv,{type:d.type,icon:d.icon,bg:d.bg,level,
-        name:pick(d.names),goal:d.goal(lv),how:d.how,seconds:30,key:d.type+'-'+i+'-'+level});
+        name,goal:d.goal(lv),how:d.how,seconds:30,key:d.type+'-'+i+'-'+level});
     });
   },
   body(){return $('jikanBody');},
   moneyLine(){$('jikanMoney').textContent='💰 '+fmtYen(S.money);},
+  updateMoreHint(){
+    // 「▼下にも求人」は求人一覧の下端が実際に画面外にあるときだけ出す
+    const body=this.body(),hint=$('jikanMoreHint'),jobs=document.getElementById('jikanJobs');
+    if(!body||!hint)return;
+    if(!jobs||this.job){hint.classList.remove('show');return;}
+    const more=jobs.getBoundingClientRect().bottom>body.getBoundingClientRect().bottom+4;
+    hint.classList.toggle('show',more);
+  },
   renderJobs(){
     this.moneyLine();
-    this.body().innerHTML='<p class="jikanLead">今日の求人 <b>'+this.jobs.length+'件</b>。給与・条件を確認して応募。クリアで即日払い、失敗は0円。'+(this.jobs.length>3?' <b>▼下にも求人</b>':'')+'</p>'+
+    const hint=$('jikanMoreHint');if(hint)hint.classList.remove('show');
+    this.body().innerHTML='<p class="jikanLead">'+phraseHtml('今日の求人 ')+'<b>'+this.jobs.length+'件</b>'+phraseHtml('。給与・条件を確認して応募。クリアで即日払い、失敗は0円。')+'</p>'+
       '<div id="jikanJobs">'+this.jobs.map((j,i)=>
         '<button class="jikanJob" data-job="'+i+'" aria-label="'+j.name+' 給与'+fmtYen(j.pay)+'">'+
         '<span class="jikanArt" style="background:'+j.bg+'">'+j.icon+'</span>'+
-        '<span class="jikanJobBody"><span class="jikanJobName">'+j.name+'<span class="jikanDiff">'+JIKAN_DIFF[j.level]+'</span></span>'+
-        '<span class="jikanMeta" style="display:block">⏱ 約'+j.seconds+'秒<br>🎯 <b>'+j.goal+'</b><br>'+j.how+'</span></span>'+
+        '<span class="jikanJobBody"><span class="jikanJobName">'+phraseHtml(j.name)+'<span class="jikanDiff">'+JIKAN_DIFF[j.level]+'</span></span>'+
+        '<span class="jikanMeta" style="display:block">⏱ 約'+j.seconds+'秒<br>🎯 <b>'+phraseHtml(j.goal)+'</b><br>'+phraseHtml(j.how)+'</span></span>'+
         '<span class="jikanPay"><span class="payLab">給与</span><span class="payVal">'+fmtYen(j.pay)+'</span><span class="jikanApply">応募する</span></span></button>'
       ).join('')+'</div>';
     this.body().scrollTop=0;
+    if(!this.body().dataset.jikanHintWired){
+      this.body().dataset.jikanHintWired='1';
+      this.body().addEventListener('scroll',()=>this.updateMoreHint(),{passive:true});
+      addEventListener('resize',()=>this.updateMoreHint());
+    }
+    requestAnimationFrame(()=>{this.updateMoreHint();setTimeout(()=>this.updateMoreHint(),80);});
     this.body().querySelectorAll('[data-job]').forEach(b=>b.addEventListener('click',()=>{
       if(!miniState||miniState.paused)return;audio();SE.tap();this.startJob(+b.dataset.job);
     }));
@@ -5279,7 +6348,7 @@ const gameJikan={
   },
   startJob(index){
     const j=this.jobs[index];if(!j)return false;
-    this.job=j;this.clear=false;this.recorded=false;this.ending=false;
+    this.job=j;this.clear=false;this.recorded=false;this.ending=false;this.updateMoreHint();
     this.progress=0;this.mistakes=0;this.feedback='スタート！';
     miniState.phase='play';miniState.timeLeft=j.seconds;miniState.t=0;miniState.score=0;
     if(j.type==='sort'){this.current=null;this.sortT=0;this.nextSort();}
@@ -5293,8 +6362,8 @@ const gameJikan={
   workHead(){
     const j=this.job,pct=j.type==='delivery'?this.dist:clamp(this.progress/j.target*100,0,100);
     const prog=j.type==='delivery'?Math.floor(this.dist)+'%':this.progress+' / '+j.target;
-    return '<div class="jikanWorkHead"><div class="jikanWorkTitle"><span>'+j.icon+' '+j.name+'</span><span class="jwPay">給与 '+fmtYen(j.pay)+'</span></div>'+
-      '<div class="jikanGoal">🎯 '+j.goal+'　進み具合 '+prog+'</div>'+
+    return '<div class="jikanWorkHead"><div class="jikanWorkTitle"><span>'+j.icon+' '+phraseHtml(j.name)+'</span><span class="jwPay">給与 '+fmtYen(j.pay)+'</span></div>'+
+      '<div class="jikanGoal">🎯 '+phraseHtml(j.goal)+'　進み具合 '+prog+'</div>'+
       '<div class="jikanProgress"><i style="width:'+pct+'%"></i></div></div>';
   },
   renderWork(){
@@ -5471,7 +6540,7 @@ const gameJikan={
          '<br>ローソク足っちはしょんぼりしている…（ミス '+this.mistakes+'回）',
       bestLabel:'ベスト給与',bestText:fmtYen(Math.max((S.miniStats.jikan||{}).best||0,this.clear?j.pay:0))};
   },
-  onClose(){this.job=null;this.ending=false;},
+  onClose(){this.job=null;this.ending=false;const h=$('jikanMoreHint');if(h)h.classList.remove('show');},
 };
 
 const MINI_GAMES=[gameCatch,gameTrade,gameJikan];
@@ -5480,7 +6549,19 @@ const MINI_GAMES=[gameCatch,gameTrade,gameJikan];
 window.CANDLEPET={
   state:()=>JSON.parse(JSON.stringify(S)),
   advance:(ms)=>{S.stageStart-=ms;S.bornAt-=ms;S.nextPoopAt-=ms;S.lastSeen-=ms;for(const p of S.poops)p.at-=ms;lastTick-=ms;tickGame(Date.now());updateHUD();},
-  offline:(ms)=>{S.lastSeen-=ms;S.stageStart-=ms;S.bornAt-=ms;S.nextPoopAt-=ms;const g=applyOffline(true);setPetForm(S.form);syncPoops();updateHUD();save();return g;},
+  offline:(ms)=>{S.lastSeen-=ms;S.stageStart-=ms;S.bornAt-=ms;S.nextPoopAt-=ms;const g=applyOffline(true);setPetForm(S.form);syncPoops();updateHUD();save();if(S.retirePending)startRetireScene();return g;},
+  retireInfo:()=>({stage:dangerStage(),elapsedMs:dangerElapsedMs(),
+    remainMs:dangerRemainMs()===Infinity?null:dangerRemainMs(),
+    dangerSince:S.dangerSince,cause:S.dangerCause,pending:S.retirePending,
+    count:S.retireCount,log:JSON.parse(JSON.stringify(S.retireLog||[])),
+    scene:retireSceneActive,ghostY:ghostGroup?ghostGroup.position.y:null,
+    wickRot:pet&&pet.overWick?pet.overWick.rotation.z:null,
+    faceTint:pet&&pet.face?pet.face.material.color.getHexString():null}),
+  setDangerAgo:(ms)=>{if(dangerActive()){S.dangerSince=Date.now()-ms;S.dangerCause=dangerCauseNow();}
+    syncDangerLook(true);updateHUD();save();
+    return{stage:dangerStage(),dangerSince:S.dangerSince};},
+  checkRetire:()=>{const r=checkRetire();if(r){save();startRetireScene();}return r;},
+  say:(t)=>say(t,3.4),
   away:()=>awaySummary,showAway:()=>showAway(),
   dueIn:()=>evolveDueAt()-Date.now(),
   restartEgg:(keep)=>restartEgg(keep!==false),
@@ -5490,13 +6571,24 @@ window.CANDLEPET={
   flush:()=>flushPoops(),
   cure:()=>cureSick(),
   evolve:(route)=>evolve(route||null),
-  setForm:(id)=>{if(FORMS[id]){S.form=id;S.stageStart=Date.now();setPetForm(id);save();updateHUD();}return S.form;},
+  setForm:(id)=>{if(FORMS[id]){S.form=id;S.stageStart=Date.now();setPetForm(id);ensureLegendHallPending();save();updateHUD();}return S.form;},
   setStats:(h,m)=>{S.hunger=h;S.mood=m;updateHUD();},
   makeSick:()=>{S.sick=true;S.counts.sick++;updateHUD();},
   shareUrl:(id)=>{const name=FORMS[id||S.form].name;return 'https://x.com/intent/post?text='+encodeURIComponent(`うちのローソク足、${name}に進化したんだけどw #ローソク足っち`)+'&url='+encodeURIComponent(location.href);},
   routeScores:()=>routeScores(S),decideRoute:()=>decideRoute(S),
   openZukan:()=>openZukan(),
+  hallInfo:()=>({hall:JSON.parse(JSON.stringify(S.hall||{})),
+    pending:S.hallPending?JSON.parse(JSON.stringify(S.hallPending)):null,
+    petBestTradeProfit:S.petBestTradeProfit||0,count:hallCount(),
+    ceremony:ceremonyActive,hallOpen:$('hallModal').classList.contains('show'),
+    hallSel,hallMode}),
+  openHall:(opts)=>openHall(opts||{}),
+  closeHall:()=>closeHall(false),
+  hallFlow:()=>maybeShowHallFlow(),
+  startCeremony:()=>startCeremony(),
+  selectHall:(id,focus)=>selectHall(id,!!focus),
   openMiniMenu:()=>openMiniMenu(),
+  phraseHtml:(t)=>phraseHtml(t),
   startMini:(id)=>startMini(id),
   miniState:()=>miniState?{score:miniState.score,timeLeft:miniState.timeLeft,phase:miniState.phase,finished:miniState.finished}:null,
   finishMini:()=>finishMini(),closeMini:()=>closeMini(),

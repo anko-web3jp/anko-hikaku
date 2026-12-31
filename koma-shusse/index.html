@@ -33,16 +33,62 @@
   }
   .soundBtn.off { color:#9a8b74; background:rgba(30,24,18,.75); }
   .soundBtn:active { transform:translateY(2px); box-shadow:0 1px 0 #000; }
-  #resetBtn {
+  #bottomBtns {
     position:fixed; left:50%; transform:translateX(-50%);
     bottom:calc(18px + env(safe-area-inset-bottom)); z-index:10;
-    min-width:200px; padding:14px 28px;
-    font-size:19px; font-weight:900; letter-spacing:.1em;
-    color:#1c1206; background:#ffb43a;
+    display:flex; gap:12px;
+  }
+  #bottomBtns button {
+    min-height:56px; padding:14px 22px;
+    font-size:18px; font-weight:900; letter-spacing:.08em;
     border:3px solid #000; border-radius:12px;
     box-shadow:0 4px 0 #000; cursor:pointer; touch-action:manipulation;
   }
-  #resetBtn:active { transform:translateX(-50%) translateY(3px); box-shadow:0 1px 0 #000; }
+  #resetBtn { min-width:168px; color:#1c1206; background:#ffb43a; }
+  #bitChangeBtn { min-width:128px; color:#f3e9d7; background:rgba(36,27,18,.92); }
+  #bottomBtns button:active { transform:translateY(3px); box-shadow:0 1px 0 #000; }
+  /* 軸先ビット選択画面 */
+  #bitSelect {
+    position:fixed; inset:0; z-index:15;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:16px; padding:24px 18px;
+    background:rgba(24,16,9,.72);
+  }
+  #bitSelect h2 {
+    font-size:27px; font-weight:900; letter-spacing:.08em;
+    text-shadow:2px 2px 0 #000;
+  }
+  #bitSelect .sub { font-size:14px; font-weight:700; color:#ffd98a; text-shadow:2px 2px 0 #000; margin-top:-8px; }
+  .bitBtn {
+    width:min(330px, 88vw); min-height:84px;
+    display:flex; align-items:center; gap:16px;
+    padding:14px 18px; text-align:left;
+    color:#1c1206; background:#f3e0bd;
+    border:3px solid #000; border-radius:14px;
+    box-shadow:0 5px 0 #000; cursor:pointer; touch-action:manipulation;
+    font-family:inherit;
+  }
+  .bitBtn:active { transform:translateY(3px); box-shadow:0 2px 0 #000; }
+  .bitBtn .icon { flex:0 0 44px; width:44px; height:56px; position:relative; }
+  .bitBtn .icon::before {
+    content:""; position:absolute; left:50%; top:0; transform:translateX(-50%);
+    width:34px; height:16px; background:#c98d4e;
+    border:3px solid #000; border-radius:4px 4px 0 0;
+  }
+  .bitBtn .icon::after {
+    content:""; position:absolute; left:50%; top:17px; transform:translateX(-50%);
+    background:#9aa3ad; border:3px solid #000;
+  }
+  .bitBtn[data-bit="point"] .icon::after {
+    width:0; height:0; background:transparent; border:none;
+    border-left:11px solid transparent; border-right:11px solid transparent;
+    border-top:36px solid #9aa3ad;
+    filter:drop-shadow(0 0 0 #000);
+  }
+  .bitBtn[data-bit="flat"] .icon::after { width:26px; height:26px; border-radius:2px; }
+  .bitBtn[data-bit="round"] .icon::after { width:28px; height:28px; border-radius:50%; }
+  .bitBtn .name { font-size:23px; font-weight:900; letter-spacing:.06em; }
+  .bitBtn .desc { font-size:14px; font-weight:700; color:#5a4020; margin-top:3px; line-height:1.45; }
   /* 刃＋マーカー（指に隠れないよう外側へずらして表示） */
   #bladeMarker {
     position:fixed; left:0; top:0; z-index:9;
@@ -78,6 +124,12 @@
     #hud h1 { font-size:21px; }
     #hud p { font-size:12px; }
     .soundBtn { font-size:11px; padding:6px 7px; }
+    #bottomBtns { gap:8px; }
+    #bottomBtns button { font-size:15px; padding:12px 14px; min-height:50px; }
+    #resetBtn { min-width:128px; }
+    #bitChangeBtn { min-width:104px; }
+    #bitSelect h2 { font-size:23px; }
+    .bitBtn { min-height:76px; }
   }
 </style>
 <script type="importmap">
@@ -92,12 +144,31 @@
 <div id="app"></div>
 <div id="hud">
   <h1>ろくろで木を削る</h1>
-  <p>回る木を指でなぞると、その形に削れる</p>
+  <p>木の左右のふちをなぞって削ろう</p>
+</div>
+<div id="bitSelect">
+  <h2>軸先ビットを選ぼう</h2>
+  <p class="sub">コマの先っぽを決めてから削るよ</p>
+  <button class="bitBtn" type="button" data-bit="point">
+    <span class="icon"></span>
+    <span><span class="name">とがり</span><span class="desc" style="display:block">長く回るが、当たると弱い</span></span>
+  </button>
+  <button class="bitBtn" type="button" data-bit="flat">
+    <span class="icon"></span>
+    <span><span class="name">平ら</span><span class="desc" style="display:block">よく動く攻撃型。回転はすぐ落ちる</span></span>
+  </button>
+  <button class="bitBtn" type="button" data-bit="round">
+    <span class="icon"></span>
+    <span><span class="name">丸</span><span class="desc" style="display:block">バランスがよく安定</span></span>
+  </button>
 </div>
 <div class="soundBtns" id="bgmBtn"><button class="soundBtn" id="bgmToggle" type="button">BGM オン</button></div>
 <div class="soundBtns" id="seBtn"><button class="soundBtn" id="seToggle" type="button">SE オン</button></div>
 <div id="bladeMarker"><div class="handle"></div><div class="blade"></div><div class="ring"></div></div>
-<button id="resetBtn" type="button">削り直し</button>
+<div id="bottomBtns">
+  <button id="bitChangeBtn" type="button">軸先変更</button>
+  <button id="resetBtn" type="button">削り直し</button>
+</div>
 <div id="loadError">
   <div class="box">
     <h2>読み込みに失敗しました</h2>
@@ -117,17 +188,21 @@ import * as THREE from 'three';
 
 /* ============ 基本パラメータ ============ */
 const SLICES = 80;
-const LENGTH = 2.4;          // 木材の長さ（軸方向）
+const LENGTH = 2.4;          // 木材の高さ（垂直なY軸方向）
 const R_INIT = 1.5;          // 初期半径（直径3.0、コマ向けに太く短く）
 const R_MIN  = 0.25;         // 芯の最小半径
 const SEGMENTS = 96;
 const SPIN_SPEED = 9.0;      // rad/秒
-const BRUSH_SIGMA = 0.09;    // ブラシの広がり（実長さ。左右約0.22でほぼ消える）
+const BRUSH_SIGMA = 0.09;    // ブラシの広がり（実長さ。上下約0.22でほぼ消える）
 const BRUSH_CUTOFF = 0.27;   // ブラシが届く範囲（実長さ）
 const MAX_SLOPE = 0.076;     // 隣接スライス間の半径差の上限
 
 const radii = new Float32Array(SLICES).fill(R_INIT);
-const sliceX = i => -LENGTH / 2 + LENGTH * i / (SLICES - 1);
+/* インデックスと高さの対応（重要）:
+   r[0] = 木材の一番下（軸先ビット側）、r[79] = 一番上。
+   木材の中心を y=0 とすると、r[i] の高さは y = -LENGTH/2 + LENGTH*i/79。 */
+const sliceY = i => -LENGTH / 2 + LENGTH * i / (SLICES - 1);
+let selectedBit = 'point';   // 'point' | 'flat' | 'round'
 
 /* ============ レンダラ / シーン / カメラ ============ */
 const app = document.getElementById('app');
@@ -139,21 +214,24 @@ const el = renderer.domElement;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x241a12);
 
-const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
 
 function layout() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  // 横: チャック含め半幅1.60が収まる距離（390px幅で木材幅約300px・直径約371px）
-  const fitW = 1.60 / (tanHalf * camera.aspect);
-  // 縦: 木材上端〜ろくろ下部が説明文・ボタンと重ならない距離
-  const fitH = 2.55 / tanHalf;
+  // 横: 回転台の半幅1.72が収まる距離（390px幅で木材の直径約320px）
+  // 高さの低い画面（320×568等）では少し引いて下部ボタンと重ねない
+  const shortScreen = h < 650;
+  const fitW = (shortScreen ? 2.08 : 1.82) / (tanHalf * camera.aspect);
+  // 縦: 木材上端〜回転台下部が説明文・ボタンと重ならない距離
+  const fitH = (camera.aspect < 0.8 ? (shortScreen ? 2.65 : 2.10) : 3.45) / tanHalf;
   const dist = Math.max(fitW, fitH);
-  camera.position.set(0, dist * 0.26, dist * 0.965);
-  // 縦画面では少し下寄せ、横画面ではろくろ全体を入れる
-  const lookY = camera.aspect < 0.7 ? 0.25 : -0.30;
+  // 正面から水平より約10度上から見下ろす。カメラX=0
+  const lookY = -0.62;
+  const elev = THREE.MathUtils.degToRad(10);
+  camera.position.set(0, lookY + dist * Math.sin(elev), dist * Math.cos(elev));
   camera.lookAt(0, lookY, 0);
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
@@ -250,16 +328,15 @@ function makeWoodTexture() {
 
 /* ============ 木材メッシュ ============
    向きとインデックスの対応（重要）:
-   LatheGeometry はローカルY軸まわりの回転体で、radii[0] はローカル y=-LENGTH/2、
-   radii[79] はローカル y=+LENGTH/2。
-   メッシュに rotation.z = -PI/2 を付けるとローカル+Y がワールド+X になるため、
-   radii[0] ＝ 画面左端、radii[79] ＝ 画面右端。
-   入力側の centerIdx は画面左から小さい番号で正しい（反転させないこと）。 */
+   LatheGeometry はデフォルトでY軸まわりの回転体なので、木材は縦に立ち、
+   メッシュの回転は0でよい。
+   r[0] = 木材の一番下（軸先ビット側、y=-LENGTH/2）、r[79] = 一番上（y=+LENGTH/2）。
+   r[i] の高さは y = -LENGTH/2 + LENGTH*i/79。 */
 function buildWoodGeometry() {
   const pts = [];
   pts.push(new THREE.Vector2(0.001, -LENGTH / 2));
   for (let i = 0; i < SLICES; i++) {
-    pts.push(new THREE.Vector2(Math.max(radii[i], 0.001), sliceX(i)));
+    pts.push(new THREE.Vector2(Math.max(radii[i], 0.001), sliceY(i)));
   }
   pts.push(new THREE.Vector2(0.001, LENGTH / 2));
   return new THREE.LatheGeometry(pts, SEGMENTS);
@@ -287,7 +364,7 @@ let woodGeo = buildWoodGeometry();
 const woodMesh = new THREE.Mesh(woodGeo, woodMat);
 const outlineMesh = new THREE.Mesh(woodGeo, outlineMat);
 for (const m of [woodMesh, outlineMesh]) {
-  m.rotation.z = -Math.PI / 2;   // radii[0]=画面左端、radii[79]=画面右端
+  m.rotation.set(0, 0, 0);   // 縦向き: r[0]=一番下、r[79]=一番上
   spinGroup.add(m);
 }
 
@@ -299,6 +376,54 @@ function rebuildGeometry() {
   outlineMesh.geometry = woodGeo;
   old.dispose();
   geoDirty = false;
+}
+
+/* ============ 軸先ビット（木材の一番下に取り付け、木材と一緒に回転） ============
+   長さは約0.4。ビット自体は削れない。性能の数値計算はまだしない。 */
+const bitMat = new THREE.MeshToonMaterial({ color: 0x9aa3ad, gradientMap });
+const bitDarkMat = new THREE.MeshToonMaterial({ color: 0x5b6066, gradientMap });
+function bitPart(geo, mat, y, scaleY = 1) {
+  const g = new THREE.Group();
+  const mesh = new THREE.Mesh(geo, mat);
+  const outline = new THREE.Mesh(geo, outlineMat);
+  g.add(mesh, outline);
+  g.position.y = y;
+  g.scale.y = scaleY;
+  return g;
+}
+const bitGroups = {};
+{
+  // とがり: 長い円錐
+  const point = new THREE.Group();
+  point.add(bitPart(new THREE.CylinderGeometry(0.30, 0.30, 0.14, 40), bitDarkMat, -LENGTH / 2 - 0.04));
+  const cone = bitPart(new THREE.ConeGeometry(0.28, 0.50, 40), bitMat, -LENGTH / 2 - 0.35);
+  cone.rotation.x = Math.PI;   // 先端を下へ
+  point.add(cone);
+  bitGroups.point = point;
+
+  // 平ら: 太い円柱で底が平ら
+  const flat = new THREE.Group();
+  flat.add(bitPart(new THREE.CylinderGeometry(0.32, 0.32, 0.14, 40), bitDarkMat, -LENGTH / 2 - 0.04));
+  flat.add(bitPart(new THREE.CylinderGeometry(0.38, 0.38, 0.38, 40), bitMat, -LENGTH / 2 - 0.30));
+  bitGroups.flat = flat;
+
+  // 丸: 球
+  const round = new THREE.Group();
+  round.add(bitPart(new THREE.CylinderGeometry(0.30, 0.30, 0.14, 40), bitDarkMat, -LENGTH / 2 - 0.04));
+  round.add(bitPart(new THREE.SphereGeometry(0.36, 40, 28), bitMat, -LENGTH / 2 - 0.33, 0.92));
+  bitGroups.round = round;
+
+  for (const key of Object.keys(bitGroups)) {
+    bitGroups[key].visible = key === selectedBit;
+    spinGroup.add(bitGroups[key]);
+  }
+}
+function setBit(bit) {
+  if (!bitGroups[bit]) return;
+  selectedBit = bit;
+  for (const key of Object.keys(bitGroups)) {
+    bitGroups[key].visible = key === bit;
+  }
 }
 
 /* ============ 町工場の背景 ============ */
@@ -314,11 +439,10 @@ function toonBox(w, h, d, color, x, y, z) {
   scene.add(mesh);
   return mesh;
 }
-function toonCyl(r, h, color, x, y, z) {
-  const geo = new THREE.CylinderGeometry(r, r, h, 40);
+function toonCyl(r, h, color, x, y, z, rTop = null) {
+  const geo = new THREE.CylinderGeometry(rTop === null ? r : rTop, r, h, 48);
   const mesh = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ color, gradientMap }));
   mesh.position.set(x, y, z);
-  mesh.rotation.z = Math.PI / 2;   // 軸を横（X）向きに
   scene.add(mesh);
   return mesh;
 }
@@ -353,38 +477,39 @@ function toonCyl(r, h, color, x, y, z) {
   toonBox(0.9, 0.55, 0.45, 0x46545e, 4.85, 1.25, -3.9);
 }
 
-/* ============ ろくろ本体（太く短い木材に合わせた寸法） ============ */
-const bedY = -1.88;
-toonBox(3.3, 0.30, 1.15, 0x46545e, 0, bedY, 0);                    // ベッド
-toonBox(0.42, 0.72, 0.95, 0x33404a, -1.32, bedY - 0.5, 0);         // 脚
-toonBox(0.42, 0.72, 0.95, 0x33404a,  1.32, bedY - 0.5, 0);
-toonBox(0.40, 1.95, 1.05, 0x5d7d8c, -1.38, -0.78, -0.28);          // 主軸台
-toonBox(0.40, 1.55, 1.0, 0x5d7d8c, 1.38, -0.98, -0.28);            // 心押し台
-const chuck = toonCyl(0.45, 0.32, 0x8a8f96, -LENGTH / 2 - 0.16, 0, 0);
-const chuckRing = toonCyl(0.53, 0.14, 0x5b6066, -LENGTH / 2 - 0.30, 0, 0);
-toonCyl(0.32, 0.34, 0x8a8f96, LENGTH / 2 + 0.30, 0, 0);
-const center = new THREE.Mesh(
-  new THREE.ConeGeometry(0.20, 0.5, 32),
-  new THREE.MeshToonMaterial({ color: 0xb9bec6, gradientMap })
-);
-center.position.set(LENGTH / 2 + 0.08, 0, 0);
-center.rotation.z = Math.PI / 2;   // 先端を木材側（-X）へ
-scene.add(center);
-
-// 刃物台（木材の下側・手前）
-toonBox(2.7, 0.13, 0.32, 0x7a5636, 0, -1.66, 1.02);
-toonBox(0.26, 0.42, 0.26, 0x46545e, -1.05, -1.9, 1.02);
-toonBox(0.26, 0.42, 0.26, 0x46545e,  1.05, -1.9, 1.02);
+/* ============ ろくろ本体（陶芸ろくろ型・縦向き） ============ */
+// 円形の回転台
+const turntable = toonCyl(1.72, 0.26, 0x5d7d8c, 0, -2.53, 0);
+toonCyl(1.78, 0.10, 0x46545e, 0, -2.69, 0);
+toonCyl(0.62, 0.42, 0x33404a, 0, -2.93, 0, 0.48);   // 台座
+// 台の中心から伸びる細い軸と受け皿（ビットの下で支える）
+toonCyl(0.07, 0.48, 0x8a8f96, 0, -2.16, 0);
+toonCyl(0.20, 0.07, 0x5b6066, 0, -1.92, 0);
+// 木材の後ろ側の細い支柱と、上を軽く押さえるアーム（コマの形を隠さない）
+toonBox(0.16, 4.3, 0.16, 0x46545e, 0, -0.55, -1.95);
+toonBox(0.14, 0.14, 1.95, 0x46545e, 0, 1.52, -0.98);
+{
+  const pin = new THREE.Mesh(
+    new THREE.ConeGeometry(0.09, 0.30, 24),
+    new THREE.MeshToonMaterial({ color: 0xb9bec6, gradientMap })
+  );
+  pin.position.set(0, 1.36, 0);
+  pin.rotation.x = Math.PI;   // 先端を下（木材の上面）へ
+  scene.add(pin);
+}
 
 const grid = new THREE.GridHelper(34, 34, 0x6b563c, 0x453723);
-grid.position.y = bedY - 0.88;
+grid.position.y = -3.16;
 grid.material.transparent = true;
 grid.material.opacity = 0.6;
 scene.add(grid);
 
 /* ============ 画面座標まわり ============
    座標は canvas.getBoundingClientRect() 基準のCSSピクセルで扱う
-   （devicePixelRatioでは変換しない）。 */
+   （devicePixelRatioでは変換しない）。
+   タッチ開始とドラッグ中で同じ変換を使う:
+   指の上下位置 → 高さ y（スライス）、指の左右位置 → 半径。
+   残る輪郭（左右どちら側でも）が指の位置に一致する。 */
 const _v = new THREE.Vector3();
 function projectToScreen(x, y, z) {
   const rect = el.getBoundingClientRect();
@@ -394,84 +519,59 @@ function projectToScreen(x, y, z) {
     y: rect.top + (-_v.y * 0.5 + 0.5) * rect.height
   };
 }
-// 軸方向位置axial・半径rの断面で、画面上の上側(side=+1)/下側(side=-1)輪郭点
-function silhouetteScreen(axial, r, side) {
-  let best = null;
-  const N = 72;
-  for (let k = 0; k < N; k++) {
-    const phi = k / N * Math.PI * 2;
-    const p = projectToScreen(axial, r * Math.cos(phi), r * Math.sin(phi));
-    if (!best || (side > 0 ? p.y < best.y : p.y > best.y)) best = p;
-  }
-  return best;
+// 画面上の中心線とスケール（CSSピクセル / ワールド単位）
+function screenFrame() {
+  const c = projectToScreen(0, 0, 0);
+  const px = projectToScreen(1, 0, 0);
+  const py = projectToScreen(0, 1, 0);
+  return { cx: c.x, cy: c.y, scaleX: px.x - c.x, scaleY: c.y - py.y };
 }
-function centerScreenY(axial) {
-  return projectToScreen(axial, 0, 0).y;
+// 指位置 → { y: 高さ, side: -1=左/+1=右, radius: 指が示す半径 }
+function fingerToCarve(fx, fy, side) {
+  const f = screenFrame();
+  const y = THREE.MathUtils.clamp((f.cy - fy) / f.scaleY, -LENGTH / 2, LENGTH / 2);
+  const signed = side * (fx - f.cx);   // 選んだ側への符号付き距離(px)
+  const radius = signed <= 0 ? R_MIN : Math.min(R_INIT, signed / f.scaleX);
+  return { y, radius };
 }
-// 指の画面Yが輪郭になる半径を求める（sideはドラッグ中保持）
-function radiusForScreenY(axial, side, fingerY) {
-  const cy = centerScreenY(axial);
-  if (side > 0 ? fingerY >= cy : fingerY <= cy) return R_MIN;  // 中心線を越えたら最小半径
-  const edgeInit = silhouetteScreen(axial, R_INIT, side).y;
-  if (side > 0 ? fingerY <= edgeInit : fingerY >= edgeInit) return R_INIT;
-  let lo = R_MIN, hi = R_INIT;
-  for (let it = 0; it < 20; it++) {
-    const mid = (lo + hi) / 2;
-    const y = silhouetteScreen(axial, mid, side).y;
-    // 上側: 半径が大きいほど画面Yは小さい / 下側: 大きいほど画面Yは大きい
-    if (side > 0 ? y > fingerY : y < fingerY) lo = mid; else hi = mid;
-  }
-  return (lo + hi) / 2;
+// 高さyにおける現在の半径（スライス間を補間）
+function radiusAtY(y) {
+  const t = THREE.MathUtils.clamp((y + LENGTH / 2) / LENGTH, 0, 1) * (SLICES - 1);
+  const i = Math.floor(t), frac = t - i;
+  if (i >= SLICES - 1) return radii[SLICES - 1];
+  return radii[i] * (1 - frac) + radii[i + 1] * frac;
 }
-// 指の画面Xから軸方向位置を求める（元の輪郭ベース。削れた空間でも継続できる）
-function axialForScreenX(fingerX, r, side) {
-  let lo = -LENGTH / 2 - 0.4, hi = LENGTH / 2 + 0.4;
-  for (let it = 0; it < 22; it++) {
-    const mid = (lo + hi) / 2;
-    const x = silhouetteScreen(mid, Math.max(r, R_MIN), side).x;
-    if (x < fingerX) lo = mid; else hi = mid;
-  }
-  return THREE.MathUtils.clamp((lo + hi) / 2, -LENGTH / 2, LENGTH / 2);
-}
-// 元の輪郭（R_INIT）までの画面距離と最も近い軸位置・側
-function distanceToOriginalOutline(fx, fy) {
-  const pts = [];
-  const M = 40;
-  for (let k = 0; k <= M; k++) {
-    const a = -LENGTH / 2 + LENGTH * k / M;
-    pts.push({ p: silhouetteScreen(a, R_INIT, 1), axial: a, side: 1 });
-  }
-  for (let k = M; k >= 0; k--) {
-    const a = -LENGTH / 2 + LENGTH * k / M;
-    pts.push({ p: silhouetteScreen(a, R_INIT, -1), axial: a, side: -1 });
-  }
-  let best = { dist: Infinity, axial: 0, side: 1 };
-  for (let k = 0; k < pts.length; k++) {
-    const A = pts[k], B = pts[(k + 1) % pts.length];
-    const abx = B.p.x - A.p.x, aby = B.p.y - A.p.y;
-    const len2 = abx * abx + aby * aby || 1;
-    let t = ((fx - A.p.x) * abx + (fy - A.p.y) * aby) / len2;
-    t = Math.max(0, Math.min(1, t));
-    const dx = fx - (A.p.x + abx * t), dy = fy - (A.p.y + aby * t);
-    const d = Math.hypot(dx, dy);
-    if (d < best.dist) {
-      best = { dist: d, axial: A.axial + (B.axial - A.axial) * t, side: t < 0.5 ? A.side : B.side };
-    }
-  }
-  return best;
+// 開始できるか判定し、できれば { side, y, radius } を返す
+function carveStart(fx, fy) {
+  const f = screenFrame();
+  const yRaw = (f.cy - fy) / f.scaleY;
+  const yMargin = 16 / f.scaleY;
+  if (yRaw < -LENGTH / 2 - yMargin || yRaw > LENGTH / 2 + yMargin) return null;
+  const dx = fx - f.cx;
+  const distPx = Math.abs(dx);
+  // 元の木材から16px以上外側の空いている場所では開始しない
+  if (distPx > R_INIT * f.scaleX + 16) return null;
+  const y = THREE.MathUtils.clamp(yRaw, -LENGTH / 2, LENGTH / 2);
+  const currentPx = radiusAtY(y) * f.scaleX;
+  const insideOriginal = distPx <= R_INIT * f.scaleX;
+  const nearCurrent = Math.abs(distPx - currentPx) <= 32;
+  if (!insideOriginal && !nearCurrent) return null;
+  const side = dx < 0 ? -1 : 1;
+  const { radius } = fingerToCarve(fx, fy, side);
+  return { side, y, radius };
 }
 
 /* ============ 削る処理 ============
    ブラシは「半径の上限プロファイル」を与える方式。
    同じ場所を同じ深さで繰り返し指定しても上限は変わらないので、
    イベント数で周囲まで削れすぎることはない。 */
-function carveAt(axial, targetR) {
+function carveAt(y, targetR) {
   targetR = Math.max(R_MIN, Math.min(R_INIT, targetR));
   let reduction = 0;
   const depth = R_INIT - targetR;
   if (depth <= 0) return 0;
   for (let i = 0; i < SLICES; i++) {
-    const d = sliceX(i) - axial;
+    const d = sliceY(i) - y;
     if (Math.abs(d) > BRUSH_CUTOFF) continue;
     const limit = R_INIT - depth * Math.exp(-(d * d) / (2 * BRUSH_SIGMA * BRUSH_SIGMA));
     if (limit < radii[i]) {
@@ -480,7 +580,7 @@ function carveAt(axial, targetR) {
     }
   }
   if (reduction > 0) {
-    // 斜面制限: 左→右、右→左をそれぞれ1回ずつ通す
+    // 斜面制限: 下→上、上→下をそれぞれ1回ずつ通す
     for (let i = 1; i < SLICES; i++) {
       if (radii[i] > radii[i - 1] + MAX_SLOPE) radii[i] = radii[i - 1] + MAX_SLOPE;
     }
@@ -643,6 +743,11 @@ function carveSound(reduction, speedPx, depthRatio) {
     const freq = 750 + depthRatio * 900 + Math.min(speedPx, 1500) * 0.55;
     audio.carveFilter.frequency.setTargetAtTime(freq, audio.ctx.currentTime, 0.05);
     setBgmDuck(true);
+    // 指を止めたまま削れなくなったら、約160ms後に音を止めてBGMを戻す
+    clearTimeout(audio.carveTimer);
+    audio.carveTimer = setTimeout(() => {
+      if (performance.now() - audio.lastCarveAt >= 150) fadeCarveSound();
+    }, 170);
   }
 }
 function fadeCarveSound() {
@@ -710,8 +815,11 @@ seToggle.addEventListener('click', () => {
     audio.seGain.gain.setTargetAtTime(audio.seOn ? 1 : 0, audio.ctx.currentTime, 0.05);
   }
 });
-// 最初のタッチ／クリックで音を開始（削り直しボタンが最初でも可）
-window.addEventListener('pointerdown', initAudio, { capture: true });
+// 最初のユーザー操作で音を開始（iOS対策: 複数イベントで作成・再開を試みる。
+// AudioContextはinitAudio内で1つだけ作る）
+for (const ev of ['pointerdown', 'touchend', 'pointerup', 'click']) {
+  window.addEventListener(ev, initAudio, { capture: true });
+}
 
 /* ============ ポインタ操作 ============ */
 const marker = document.getElementById('bladeMarker');
@@ -720,52 +828,39 @@ const markerHandle = marker.querySelector('.handle');
 function showMarker(fx, fy, side) {
   marker.style.display = 'block';
   marker.style.transform = `translate(${fx}px, ${fy}px)`;
-  // 指に隠れないよう、触っている側の外側へ刃をずらす
-  if (side > 0) {
-    markerBlade.style.left = '-6px'; markerBlade.style.top = '-52px';
-    markerBlade.style.transform = 'rotate(24deg)';
-    markerHandle.style.left = '26px'; markerHandle.style.top = '-62px';
-    markerHandle.style.transform = 'rotate(24deg)';
+  // 刃と柄をマーカーの近くにつなげ、指の外側（中心と反対側）へ出す。
+  // 画面の左右端では向きを反転してはみ出さないようにする。
+  let dir = side;   // +1: 右へ出す / -1: 左へ出す
+  if (dir > 0 && fx + 92 > window.innerWidth) dir = -1;
+  if (dir < 0 && fx - 92 < 0) dir = 1;
+  if (dir > 0) {
+    markerBlade.style.left = '10px'; markerBlade.style.top = '-30px';
+    markerBlade.style.transform = 'rotate(-18deg)';
+    markerHandle.style.left = '50px'; markerHandle.style.top = '-42px';
+    markerHandle.style.transform = 'rotate(-18deg)';
   } else {
-    markerBlade.style.left = '-6px'; markerBlade.style.top = '34px';
-    markerBlade.style.transform = 'rotate(-24deg) scaleY(-1)';
-    markerHandle.style.left = '26px'; markerHandle.style.top = '52px';
-    markerHandle.style.transform = 'rotate(-24deg)';
+    markerBlade.style.left = '-56px'; markerBlade.style.top = '-30px';
+    markerBlade.style.transform = 'rotate(18deg) scaleX(-1)';
+    markerHandle.style.left = '-80px'; markerHandle.style.top = '-42px';
+    markerHandle.style.transform = 'rotate(18deg)';
   }
 }
 function hideMarker() { marker.style.display = 'none'; }
 
-const raycaster = new THREE.Raycaster();
 let activePointerId = null;
 let dragSide = 1;
-let lastAxial = null, lastTargetR = null;
+let lastY = null, lastTargetR = null;
 let lastClient = null, lastMoveTime = 0;
 
 function startCarve(e) {
   const fx = e.clientX, fy = e.clientY;
-  const rect = el.getBoundingClientRect();
-  const ndc = new THREE.Vector2(
-    ((fx - rect.left) / rect.width) * 2 - 1,
-    -((fy - rect.top) / rect.height) * 2 + 1
-  );
-  raycaster.setFromCamera(ndc, camera);
-  const hits = raycaster.intersectObject(woodMesh, false);
-  let axial, side;
-  if (hits.length > 0) {
-    axial = THREE.MathUtils.clamp(hits[0].point.x, -LENGTH / 2, LENGTH / 2);
-    side = fy < centerScreenY(axial) ? 1 : -1;
-  } else {
-    const near = distanceToOriginalOutline(fx, fy);
-    if (near.dist > 12) return false;   // 空いている場所では削らない
-    axial = near.axial;
-    side = near.side;
-  }
-  dragSide = side;
-  const targetR = radiusForScreenY(axial, side, fy);
-  const reduction = carveAt(axial, targetR);
-  carveSound(reduction, 0, (R_INIT - targetR) / (R_INIT - R_MIN));
-  showMarker(fx, fy, side);
-  lastAxial = axial; lastTargetR = targetR;
+  const start = carveStart(fx, fy);
+  if (!start) return false;   // 空いている場所では削らない
+  dragSide = start.side;
+  const reduction = carveAt(start.y, start.radius);
+  carveSound(reduction, 0, (R_INIT - start.radius) / (R_INIT - R_MIN));
+  showMarker(fx, fy, dragSide);
+  lastY = start.y; lastTargetR = start.radius;
   lastClient = { x: fx, y: fy };
   lastMoveTime = performance.now();
   return true;
@@ -788,53 +883,54 @@ el.addEventListener('pointermove', (e) => {
   const dt = Math.max((now - lastMoveTime) / 1000, 0.001);
   const speedPx = lastClient ? Math.hypot(fx - lastClient.x, fy - lastClient.y) / dt : 0;
 
-  // 木材の端から大きく外れたら、その間は削らない
-  const leftEdgeX = silhouetteScreen(-LENGTH / 2, R_INIT, dragSide).x;
-  const rightEdgeX = silhouetteScreen(LENGTH / 2, R_INIT, dragSide).x;
-  const edgeY = silhouetteScreen(0, R_INIT, dragSide).y;
-  const outsideX = fx < leftEdgeX - 36 || fx > rightEdgeX + 36;
-  const outsideY = dragSide > 0 ? fy < edgeY - 48 : fy > edgeY + 48;
-  if (outsideX || outsideY) {
-    lastAxial = null; lastTargetR = null;
-    lastClient = { x: fx, y: fy }; lastMoveTime = now;
-    hideMarker();
-    fadeCarveSound();
-    return;
-  }
-
-  const axial = axialForScreenX(fx, lastTargetR ?? R_INIT, dragSide);
-  const targetR = radiusForScreenY(axial, dragSide, fy);
+  // 開始時と同じ変換。側は指を離すまで保持し、中心線を越えたら最小半径。
+  const { y, radius: targetR } = fingerToCarve(fx, fy, dragSide);
 
   let reduction = 0;
-  if (lastAxial !== null) {
-    const dist = Math.hypot(axial - lastAxial, targetR - lastTargetR);
-    const steps = Math.min(48, Math.max(1, Math.ceil(dist / 0.02)));
+  if (lastY !== null) {
+    // 補間を細かくし、速いドラッグと細かいドラッグで同じ線なら同じ形にする
+    const dist = Math.hypot(y - lastY, targetR - lastTargetR);
+    const steps = Math.min(512, Math.max(1, Math.ceil(dist / 0.015)));
     for (let s = 1; s <= steps; s++) {
       reduction += carveAt(
-        lastAxial + (axial - lastAxial) * s / steps,
+        lastY + (y - lastY) * s / steps,
         lastTargetR + (targetR - lastTargetR) * s / steps
       );
     }
   } else {
-    reduction = carveAt(axial, targetR);
+    reduction = carveAt(y, targetR);
   }
   carveSound(reduction, speedPx, (R_INIT - targetR) / (R_INIT - R_MIN));
   if (reduction <= 0.0004 && now - audio.lastCarveAt > 130) fadeCarveSound();
   showMarker(fx, fy, dragSide);
-  lastAxial = axial; lastTargetR = targetR;
+  lastY = y; lastTargetR = targetR;
   lastClient = { x: fx, y: fy }; lastMoveTime = now;
 });
 
 function endCarve(e) {
   if (e.pointerId !== activePointerId) return;
   activePointerId = null;
-  lastAxial = null; lastTargetR = null; lastClient = null;
+  lastY = null; lastTargetR = null; lastClient = null;
   hideMarker();
   fadeCarveSound();
 }
 el.addEventListener('pointerup', endCarve);
 el.addEventListener('pointercancel', endCarve);
 el.addEventListener('lostpointercapture', endCarve);
+
+/* ============ 軸先ビット選択 ============ */
+const bitSelectEl = document.getElementById('bitSelect');
+for (const btn of bitSelectEl.querySelectorAll('.bitBtn')) {
+  btn.addEventListener('click', () => {
+    initAudio();   // 選択ボタンを押した時点で音とBGMを開始
+    setBit(btn.dataset.bit);
+    bitSelectEl.style.display = 'none';
+  });
+}
+document.getElementById('bitChangeBtn').addEventListener('click', () => {
+  initAudio();
+  bitSelectEl.style.display = 'flex';   // 削った形は維持したまま選択画面へ
+});
 
 /* ============ 削り直し ============ */
 function reset() {
@@ -850,11 +946,19 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 /* ============ 外部公開API ============ */
 window.KOMA = {
   getRadii() { return Array.from(radii); },
+  getBit() { return selectedBit; },
+  getTop() {
+    return {
+      radii: Array.from(radii),
+      bit: selectedBit,
+      LENGTH, R_INIT, R_MIN
+    };
+  },
   reset,
   SLICES, LENGTH, R_INIT, R_MIN,
-  // 検証用: ワールド座標→画面CSSピクセル
+  // 検証用: ワールド座標→画面CSSピクセル / 画面フレーム
   project(x, y, z) { return projectToScreen(x, y, z); },
-  silhouette(axial, r, side) { return silhouetteScreen(axial, r, side); },
+  frame() { return screenFrame(); },
   audioState() {
     return {
       ctxState: audio.ctx ? audio.ctx.state : 'none',
@@ -874,12 +978,12 @@ function tick(now) {
   requestAnimationFrame(tick);
   const dt = Math.min((now - prev) / 1000, 0.05);
   prev = now;
-  spinGroup.rotation.x -= SPIN_SPEED * dt;
-  chuck.rotation.x -= SPIN_SPEED * dt;
-  chuckRing.rotation.x -= SPIN_SPEED * dt;
+  spinGroup.rotation.y -= SPIN_SPEED * dt;   // 垂直なY軸まわりに回転（ビットも一緒）
+  turntable.rotation.y -= SPIN_SPEED * dt;
   if (geoDirty) rebuildGeometry();   // 削ったときだけ・1フレーム最大1回
+  // 指を置いたまま止まっていて削れていない場合も、約160ms後に音を止める
   if (audio.ctx && audio.carveGain.gain.value > 0.001 &&
-      now - audio.lastCarveAt > 160 && activePointerId === null) {
+      now - audio.lastCarveAt > 160) {
     fadeCarveSound();
   }
   renderer.render(scene, camera);

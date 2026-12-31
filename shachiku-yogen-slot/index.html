@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027社畜おみくじ｜毛根女子</title>
+<meta name="description" content="お正月のおみくじ。引くと3つの言葉がつながって、2027年のあなたの社畜の未来を予言します。結果はXでシェア！">
+<meta name="theme-color" content="#7A1218">
+<link rel="icon" type="image/png" href="img/favicon.v3.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.v3.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027社畜おみくじ">
+<meta property="og:title" content="2027社畜おみくじ">
+<meta property="og:description" content="お正月のおみくじ。引いて、つながった予言を見て、シェア。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://anko-web3jp.github.io/anko-hikaku/shachiku-yogen-slot/">
+<meta property="og:image" content="https://anko-web3jp.github.io/anko-hikaku/shachiku-yogen-slot/img/og-shachiku.v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027社畜おみくじ">
+<meta name="twitter:description" content="お正月のおみくじ。引いて、つながった予言を見て、シェア。">
+<meta name="twitter:image" content="https://anko-web3jp.github.io/anko-hikaku/shachiku-yogen-slot/img/og-shachiku.v1.jpg">
+<meta name="twitter:creator" content="@moukon_genius">
+<link rel="stylesheet" href="assets/style.v4.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTS3NK8TK6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NTS3NK8TK6');
+</script>
+</head>
+<body data-screen="start">
+<div class="app" id="app">
+  <header class="top">
+    <h1 class="logo">2027社畜おみくじ</h1>
+    <button type="button" class="sound-btn" id="soundBtn" aria-label="音のオンオフ" aria-pressed="false">
+      <svg id="soundIconOff" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path stroke="#b81d22" stroke-width="2.4" stroke-linecap="round" d="M16 9l6 6M22 9l-6 6"/></svg>
+      <svg id="soundIconOn" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" hidden><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+    </button>
+  </header>
+
+  <main class="main" id="main">
+    <div class="gl" id="gl" aria-hidden="true"></div>
+    <img class="chara-dom" id="charaDom" src="img/chara-suit.v1.webp" width="320" height="411" alt="腕組みする毛根女子">
+    <div class="aura" id="aura" aria-hidden="true"></div>
+
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-candles"><span class="candle up"></span><span class="candle down"></span><span class="candle up"></span><span class="candle down"></span><span class="candle up"></span></div>
+    </div>
+
+    <section class="draw" id="draw" hidden aria-live="polite">
+      <p class="counter" id="counter">1 / 3</p>
+      <div class="plate-wrap" id="plateWrap">
+        <div class="plate" id="plate"><span class="plate-word" id="plateWord"></span></div>
+      </div>
+      <p class="tap-hint" id="tapHint" hidden>タップでストップ</p>
+      <div class="doon" id="doon" hidden>
+        <div class="doon-lines" id="doonLines"></div>
+      </div>
+    </section>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <div class="r-top">
+        <div class="stamp" id="rank"></div>
+        <p class="today-badge" id="todayBadge" hidden>本日の予言</p>
+      </div>
+      <div class="r-sentence" id="rSentence"></div>
+      <div class="r-stars" id="rStars"></div>
+      <div class="r-host">
+        <img class="r-face" id="rFace" src="img/chara-suit.v1.webp" width="320" height="411" alt="">
+        <p class="r-comment" id="rComment"></p>
+      </div>
+      <div class="r-btns">
+        <button type="button" class="btn save" id="saveBtn" disabled>結果画像を保存</button>
+        <a class="btn share-quote" id="shareQuoteBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Xで引用してシェア</a>
+        <a class="btn share-plain" id="shareBtn" href="#" target="_blank" rel="noopener noreferrer"><span id="shareBtnLabel">Xでシェア</span></a>
+        <button type="button" class="btn again" id="againBtn">もう一回引く</button>
+      </div>
+    </section>
+
+    <img class="cutin" id="cutin" src="img/chara-suit.v1.webp" width="320" height="411" alt="" aria-hidden="true">
+    <div class="gekiatsu" id="gekiatsu" hidden aria-hidden="true">激アツ</div>
+    <div class="crack" id="crack" aria-hidden="true"></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+  </main>
+
+  <div class="start-ctl" id="startCtl">
+    <button type="button" class="draw-btn" id="drawBtn">引く</button>
+  </div>
+
+  <footer class="foot">※ネタです。転職は自己責任で！　作：毛根女子</footer>
+</div>
+
+<div class="overlay" id="saveOverlay" hidden>
+  <div class="sheet" role="dialog" aria-label="結果画像">
+    <p class="sheet-msg">長押しで保存してね</p>
+    <img id="savePreview" alt="結果カード">
+    <button type="button" class="sheet-close" id="saveClose">閉じる</button>
+  </div>
+</div>
+
+<div class="debug" id="debugPanel" hidden>
+  <p>デバッグ強制発生</p>
+  <button type="button" data-force="jackpot">大吉</button>
+  <button type="button" data-force="good">吉</button>
+  <button type="button" data-force="none">末吉</button>
+  <button type="button" data-force="kyo">凶</button>
+  <button type="button" data-force="bad">大凶</button>
+  <button type="button" data-force="promote">昇格</button>
+  <button type="button" data-force="confirm">確定</button>
+</div>
+
+<noscript><p style="text-align:center;color:#fff">JavaScriptをオンにしてね！</p></noscript>
+<script src="assets/app.v6.js"></script>
+<!-- access counter (hitscounter.dev): hidden 1x1, counts page loads today/total -->
+<img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fanko-web3jp.github.io%2Fanko-hikaku%2Fshachiku-yogen-slot%2F&label=Visitors&icon=eye-fill&color=%23198754&message=&style=flat&tz=Asia%2FTokyo" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true">
+</body>
+</html>

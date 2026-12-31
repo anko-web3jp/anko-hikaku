@@ -178,6 +178,106 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .foodFace i.l{left:12px}.foodFace i.r{right:12px}
 .foodFace b{position:absolute;left:50%;bottom:8px;width:14px;height:8px;border-bottom:3px solid #191410;border-radius:50%;transform:translateX(-50%)}
 .foodFace small{position:absolute;right:-4px;bottom:-6px;font-size:14px}
+.scrollHint{display:none;position:sticky;bottom:0;margin-top:8px;padding:6px;text-align:center;font-size:12px;font-weight:900;color:#17202e;background:#ffd54a;border:3px solid #111;border-radius:999px}.scrollHint.show{display:block}
+/* ジカンミー：スマホ求人画面＋30秒バイト */
+#miniGame.jikanMode{background:linear-gradient(#8fd0f2,#dff3ff)}
+#miniGame.jikanMode #miniCanvasWrap{opacity:.28}
+#jikanWrap{position:absolute;inset:0;z-index:2;display:none;align-items:flex-start;justify-content:center;padding:calc(58px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))}
+#miniGame.jikanMode #jikanWrap{display:flex}
+#miniGame.paused #jikanWrap{pointer-events:none;filter:grayscale(.45)}
+#jikanPhone{width:min(520px,100%);height:100%;max-height:760px;background:#f4f7fb;color:#17202e;border:4px solid #111;border-radius:28px;box-shadow:0 8px 0 rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column}
+#jikanHead{flex:none;background:linear-gradient(135deg,#00a6a6,#007f8c);color:#fff;padding:9px 14px 8px;border-bottom:3px solid #111}
+#jikanHead .jhTop{display:flex;align-items:baseline;gap:8px}
+#jikanHead .jhLogo{font-size:25px;font-weight:900;letter-spacing:.04em;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+#jikanHead .jhSub{font-size:12px;font-weight:900}
+#jikanHead .jhMoney{margin-left:auto;font-size:13px;font-weight:900;background:#fff;color:#006b74;border:2px solid #111;border-radius:999px;padding:3px 9px;white-space:nowrap}
+#jikanBody{flex:1;min-height:0;overflow-y:auto;padding:9px}
+.jikanLead{font-size:13px;font-weight:900;line-height:1.4;margin:0 2px 8px}.jikanLead b{color:#007f8c}
+#jikanJobs{display:grid;gap:8px}
+.jikanJob{display:flex;gap:9px;align-items:stretch;width:100%;text-align:left;background:#fff;border:3px solid #111;border-radius:17px;padding:8px;cursor:pointer;color:#17202e;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.jikanJob:active{transform:translateY(2px);box-shadow:none}
+.jikanArt{flex:none;width:58px;min-height:66px;border:3px solid #111;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:34px}
+.jikanJobBody{flex:1;min-width:0}.jikanJobName{font-size:16px;font-weight:900;line-height:1.25}
+.jikanMeta{font-size:12.5px;font-weight:800;line-height:1.45;color:#405064;margin-top:2px}.jikanMeta b{color:#17202e}
+.jikanPay{flex:none;width:82px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}
+.jikanPay .payLab{font-size:11px;font-weight:900;color:#007f8c}.jikanPay .payVal{font-size:19px;font-weight:900;color:#d84315;white-space:nowrap}
+.jikanApply{font-size:13px;font-weight:900;color:#fff;background:#ff7043;border:2px solid #111;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.jikanDiff{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:#5e35b1;border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:2px}
+.jikanWorkHead{background:#fff;border:3px solid #111;border-radius:15px;padding:8px 10px;margin-bottom:8px}
+.jikanWorkTitle{display:flex;gap:8px;align-items:baseline;font-size:16px;font-weight:900;line-height:1.3}
+.jikanWorkTitle .jwPay{margin-left:auto;color:#d84315;white-space:nowrap}
+.jikanGoal{font-size:13px;font-weight:900;line-height:1.4;margin-top:3px}
+.jikanProgress{height:15px;background:#dfe7ef;border:2px solid #111;border-radius:999px;overflow:hidden;margin-top:6px}
+.jikanProgress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#00a6a6 0 10px,#26c6da 10px 20px);transition:width .18s}
+.jikanStage{position:relative;background:linear-gradient(#fff8e1,#ffe9b8);border:3px solid #111;border-radius:18px;min-height:250px;overflow:hidden;padding:12px}
+.jikanStage.shake{animation:jikanShake .28s}@keyframes jikanShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.jikanFeedback{min-height:28px;text-align:center;font-size:17px;font-weight:900;line-height:1.35;margin:7px 0}
+.jikanBtns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.jikanBtns button,.jikanWideBtn{min-height:62px;border:3px solid #111;border-radius:16px;font-size:18px;font-weight:900;color:#17202e;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35);line-height:1.25;padding:7px 5px}
+.jikanBtns button small,.jikanWideBtn small{display:block;font-size:11.5px;font-weight:900;opacity:.78}
+.jikanBtns button:active,.jikanWideBtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.jikanBtns button:disabled{opacity:.42;filter:grayscale(.6)}.jikanWideBtn{width:100%}
+.sortBelt{height:190px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(90deg,rgba(38,50,56,.14) 0 34px,transparent 34px 68px);border-top:5px solid #607d8b;border-bottom:5px solid #607d8b;margin:8px -12px 0}
+.sortCandle{position:relative;width:76px;height:118px;border:4px solid #111;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #111;box-shadow:5px 6px 0 rgba(0,0,0,.25)}
+.sortCandle:before,.sortCandle:after{content:"";position:absolute;left:50%;width:6px;height:34px;background:#263238;transform:translateX(-50%);border-radius:3px}
+.sortCandle:before{top:-38px}.sortCandle:after{bottom:-38px}.sortCandle.bull{background:#e53935}.sortCandle.bear{background:#2563eb}
+.sortTimer{height:10px;background:#fff;border:2px solid #111;border-radius:999px;overflow:hidden;margin-top:10px}.sortTimer i{display:block;height:100%;background:#ff7043}
+.registerScene{text-align:center;padding-top:8px}.registerCustomer{font-size:58px;line-height:1.1}
+.registerBill{display:inline-block;background:#fff;border:3px solid #111;border-radius:14px;padding:9px 14px;font-size:17px;font-weight:900;line-height:1.55;margin-top:8px}
+.registerBill b{color:#d84315;font-size:21px}.changeGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.changeGrid button{min-height:58px;font-size:20px}
+.deliveryTrack{position:relative;height:245px;background:linear-gradient(#b3e5fc 0 58%,#a5d6a7 58% 72%,#78909c 72%);border:3px solid #111;border-radius:18px;overflow:hidden;cursor:pointer}
+.deliveryGoal{position:absolute;right:8px;top:18px;font-size:42px;text-align:center;line-height:1}
+.deliveryGoal small{display:block;font-size:11px;font-weight:900;background:#fff;border:2px solid #111;border-radius:999px;padding:2px 6px;margin-top:3px}
+.deliveryPet{position:absolute;left:12%;bottom:48px;width:48px;height:72px;border:4px solid #111;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #111;z-index:2}
+.deliveryPet:before{content:"";position:absolute;left:50%;top:-25px;width:5px;height:22px;background:#263238;transform:translateX(-50%)}
+.deliveryPet.bull{background:#e53935}.deliveryPet.bear{background:#2563eb}.deliveryPet.neutral{background:#fb8c00}
+.deliveryBox{position:absolute;right:-8px;top:48px;font-size:30px;z-index:3}
+.deliveryObstacle{position:absolute;bottom:42px;font-size:42px;line-height:1;z-index:1;transform:translateX(-50%)}
+.deliveryRoad{position:absolute;left:0;right:0;bottom:34px;border-top:5px dashed #fff}.deliveryLives{font-size:16px;font-weight:900}
+.jikanEnd{text-align:center;padding:18px 10px}.jikanEnd .endPet{font-size:64px;line-height:1.15}
+.jikanEnd h3{font-size:24px;line-height:1.35;margin:8px 0}.jikanEnd p{font-size:15px;font-weight:900;line-height:1.6}
+.passbook{max-width:340px;margin:14px auto 0;background:#fff;border:3px solid #111;border-radius:14px;padding:12px;text-align:left;font-size:15px;font-weight:900;line-height:1.7;box-shadow:5px 6px 0 rgba(0,0,0,.22)}
+.passbook .plus{color:#d84315;font-size:22px}.starOne{font-size:38px;letter-spacing:.08em;color:#ffb300;text-shadow:2px 2px 0 #111}
+.sadPet{display:inline-block;transform:rotate(-13deg) translateY(8px);filter:grayscale(.35)}
+@media (max-width:420px){#jikanWrap{padding-left:5px;padding-right:5px}#jikanPhone{border-radius:22px}#jikanHead{padding:7px 10px}#jikanHead .jhLogo{font-size:22px}#jikanBody{padding:7px}.jikanJob{gap:7px;padding:7px}.jikanArt{width:48px;min-height:62px;font-size:30px}.jikanJobName{font-size:15px}.jikanMeta{font-size:12px;line-height:1.4}.jikanPay{width:72px}.jikanPay .payVal{font-size:17px}.jikanStage{min-height:225px;padding:10px}.sortBelt{height:168px}.sortCandle{width:68px;height:104px}.deliveryTrack{height:225px}}
+@media (max-height:620px){.jikanLead{font-size:12px;margin-bottom:6px}#jikanJobs{gap:6px}.jikanJob{padding:6px}.jikanArt{min-height:56px}.jikanStage{min-height:205px}.sortBelt{height:145px}.deliveryTrack{height:205px}.registerCustomer{font-size:46px}}
+
+
+/* ジカンミー 320x568で操作ボタンまで収める圧縮 */
+#jikanHead .jhLogo{white-space:nowrap}
+@media (max-width:420px){
+ #jikanHead .jhSub{display:none}
+ #jikanHead .jhLogo{font-size:21px}
+ #jikanHead .jhMoney{font-size:12px;padding:2px 7px}
+ .jikanArt{width:40px;min-height:58px;font-size:27px}
+ .jikanPay{width:64px}.jikanPay .payVal{font-size:16px}.jikanApply{font-size:12px;padding:3px 7px}
+ .jikanJobName{font-size:14.5px}.jikanMeta{font-size:11.5px;line-height:1.38}
+ .jikanWorkHead{padding:6px 8px;margin-bottom:6px}
+ .jikanWorkTitle{font-size:14.5px}.jikanGoal{font-size:12.5px;margin-top:2px}
+ .jikanProgress{height:12px;margin-top:4px}
+ .jikanFeedback{min-height:24px;font-size:15px;margin:4px 0}
+ .jikanBtns button,.jikanWideBtn{min-height:54px;font-size:16.5px}
+ .changeGrid button{min-height:50px;font-size:18px}
+}
+@media (max-height:620px){
+ #jikanHead{padding:6px 10px}
+ .jikanStage{min-height:182px}
+ .sortBelt{height:132px}.sortCandle{height:92px;width:62px}
+ .registerCustomer{font-size:40px}.registerBill{font-size:15px;padding:6px 12px;margin-top:4px}
+ .deliveryTrack{height:188px}
+ .jikanEnd{padding:10px}.jikanEnd .endPet{font-size:48px}.jikanEnd h3{font-size:21px}
+}
+
+
+@media (max-width:420px){
+ #miniMenuModal .modalCard{padding:10px}
+ #miniMenuNote{font-size:11.5px;line-height:1.35}
+ #miniMenuList{gap:6px;margin-top:7px}
+ .miniItem{min-height:50px;padding:6px 11px}
+ #miniMenuModal .rowBtns{margin-top:7px}
+ #miniMenuModal .rowBtns button{min-height:44px}
+}
+
 /* トレード「毛根/円」（Phase 3） */
 #miniGame.tradeMode{background:#0b1220}
 #miniGame.tradeMode #miniPauseBtn{display:none}
@@ -378,6 +478,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <div class="rzLab rzLabTop">🔪 陰線は上半分タップ（見送りもOK）</div>
     <div class="rzLab rzLabBot">✋ 陽線は下半分タップ</div></div>
   <div id="rhythmJudge"></div><div id="rhythmCombo"></div>
+  <div id="jikanWrap"><div id="jikanPhone">
+    <div id="jikanHead"><div class="jhTop"><span class="jhLogo">📱 ジカンミー</span><span class="jhSub">スキマで稼ぐ</span><span class="jhMoney" id="jikanMoney"></span></div></div>
+    <div id="jikanBody"></div>
+  </div></div>
   <div id="miniMsg"></div><div id="miniSub"></div>
   <div id="miniControls"></div>
   <div id="tradeWrap">
@@ -465,7 +569,6 @@ const ECON={
   INITIAL_MONEY:3000,DAILY_SALARY:1200,SALARY_MAX_DAYS:3,
   CURE_PRICE:800,                 // 損切りのくすり
   MINI_YEN_AT_PAR:600,            // ミニゲーム満点目安で約¥600
-  QUIZ_CORRECT_YEN:350,           // クイズは正解1問ごとに支払う
 };
 function todayStr(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function fmtYen(n){return '¥'+Math.round(n).toLocaleString('ja-JP');}
@@ -557,10 +660,10 @@ const WEALTH_LINES=[
 
 /* キャラ定数テーブル：1行追加でキャラを増やせる。
    sign: buy=買いサイン / sell=売りサイン / neutral=どっちつかず
-   chart: クイズ・図鑑見本用のローソク列 [始値,終値,高値,安値]（0〜10）
+   chart: 図鑑見本用のローソク列 [始値,終値,高値,安値]（0〜10）
    neck: 見分けるポイントの水平ライン位置（0〜10、null=なし） */
 const SIGN_LABEL={buy:'買いサイン',sell:'売りサイン',neutral:'どっちつかず'};
-/* 見分けるポイント（クイズ・図鑑共用）。line=横線の呼び名（ネックラインでないものは正しい名前で） */
+/* 見分けるポイント（図鑑用）。line=横線の呼び名（ネックラインでないものは正しい名前で） */
 const POINT_TEXT={
  egg:{line:null,text:'まだ形がない。様子見の時間。'},
  smallBull:{line:null,text:'小さな陽線。買いの勢いはまだ弱い。'},
@@ -642,34 +745,34 @@ function decideRoute(s){const sc=routeScores(s);let best='balance',bv=-1e9;for(c
 /* ========= 伝説テーブル（Phase 4） =========
    伝説は5種：上昇/下落/バランス/回復の各ルート専用＋秘密1種。
    判定は完全体になってから intervalMs（3時間）ごと。条件を満たしていれば chance で進化。
-   条件は「出来」も見る：クイズ正答率（stats.quizAnswered/Correct）と
+   条件は「出来」も見る：ジカンミーのクリア数（stats.jikanClears）と
    リズムのPERFECT数（stats.rhythmPerfect）等。any のどれか1組を満たせばOK
    （出来が良ければ早い／回数をこなしても届く、の2本立て）。
    フィールド: care=お世話量(エサ+流す+治療x2) mini=ミニ総プレイ distinct=遊んだ種類数
-   quizAns/quizAcc=クイズ回答数/正答率 neglect=放置 cured=治療 rhythmPerfect=リズムPERFECT累計 */
+   jikanClears/jikanAcc=ジカンミークリア数/クリア率 neglect=放置 cured=治療 rhythmPerfect=リズムPERFECT累計 */
 const LEGEND_TABLE={
   intervalMs:3*3600*1000,   // 伝説判定の間隔（TIME.STAGE_MS[6] と同値）
   chance:0.3,               // 条件を満たした判定で伝説になれる確率
   forms:[
    {id:'legendGyaku',route:'bull',secret:false,
-    condText:'よくお世話して、ミニゲームを遊び、クイズ正答率50%以上（6問以上）',
-    any:[{care:12,mini:4,quizAns:6,quizAcc:0.5},{care:18,mini:8}]},
+    condText:'よくお世話して、ミニゲームを遊び、ジカンミーを3回クリア',
+    any:[{care:12,mini:4,jikanClears:3},{care:18,mini:8}]},
    {id:'legendSansan',route:'bear',secret:false,
-    condText:'放置気味に育てつつ、ミニゲームとクイズ（正答率40%以上・6問以上）もこなす',
-    any:[{neglect:5,mini:3,quizAns:6,quizAcc:0.4},{neglect:8,mini:6}]},
+    condText:'放置気味に育てつつ、ミニゲームとジカンミー（2回クリア）もこなす',
+    any:[{neglect:5,mini:3,jikanClears:2},{neglect:8,mini:6}]},
    {id:'legendPennant',route:'balance',secret:false,
-    condText:'バランスよくお世話し、ミニ3種類以上＋クイズ正答率60%以上（8問以上）',
-    any:[{care:12,mini:5,distinct:3,quizAns:8,quizAcc:0.6},{care:20,mini:10,distinct:3}]},
+    condText:'バランスよくお世話し、ミニ3種類すべて＋ジカンミーを4回クリア',
+    any:[{care:12,mini:5,distinct:3,jikanClears:4},{care:20,mini:10,distinct:3}]},
    {id:'legendSaucer',route:'recovery',secret:false,
-    condText:'塩漬けを2回以上治して、ミニゲーム＋クイズ正答率50%以上（6問以上）',
-    any:[{cured:2,care:10,mini:4,quizAns:6,quizAcc:0.5},{cured:3,mini:8}]},
+    condText:'塩漬けを2回以上治して、ミニゲーム＋ジカンミーを3回クリア',
+    any:[{cured:2,care:10,mini:4,jikanClears:3},{cured:3,mini:8}]},
    {id:'legendSanku',route:'secret',secret:true,
-    condText:'？？？（ヒント：クイズの腕前と、リズムの正確さ。その両方が伝説級のとき現れるらしい）',
-    any:[{quizAns:18,quizAcc:0.8,distinct:4,mini:10,rhythmPerfect:15},
-         {quizAns:30,quizAcc:0.75,mini:12,rhythmPerfect:30}]},
+    condText:'？？？（ヒント：ジカンミーの腕前と、リズムの正確さ。その両方が伝説級のとき現れるらしい）',
+    any:[{jikanClears:12,jikanAcc:0.7,distinct:3,mini:10,rhythmPerfect:15},
+         {jikanClears:20,mini:12,rhythmPerfect:30}]},
   ],
 };
-function blankStats(){return{quizAnswered:0,quizCorrect:0,
+function blankStats(){return{quizAnswered:0,quizCorrect:0,jikanPlays:0,jikanClears:0,jikanEarned:0,
   rhythmPlays:0,rhythmPerfect:0,rhythmGreat:0,rhythmGood:0,rhythmMiss:0,
   rhythmKnifePerfect:0,rhythmCut:0,rhythmSkip:0,rhythmMaxCombo:0};}
 function statsOf(s){return Object.assign(blankStats(),(s&&s.stats)||{});}
@@ -679,8 +782,8 @@ function legendMetrics(s){
   return{
     care:(c.feeds||0)+(c.flushes||0)+(c.cured||0)*2,
     mini:miniVals.reduce((a,m)=>a+(m.plays||0),0),
-    distinct:miniVals.filter(m=>(m.plays||0)>0).length,
-    quizAns:st.quizAnswered,quizAcc:st.quizAnswered>0?st.quizCorrect/st.quizAnswered:0,
+    distinct:['catch','trade','jikan'].filter(id=>s.miniStats&&s.miniStats[id]&&(s.miniStats[id].plays||0)>0).length,
+    jikanClears:st.jikanClears||0,jikanAcc:st.jikanPlays>0?(st.jikanClears||0)/st.jikanPlays:0,
     neglect:c.neglect||0,cured:c.cured||0,rhythmPerfect:st.rhythmPerfect,
   };
 }
@@ -736,7 +839,7 @@ try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const p=JSON.parse(raw);S=O
   if(!Array.isArray(S.poops))S.poops=[];
   if(!Array.isArray(S.miniExpGrants))S.miniExpGrants=[];
   if(!S.miniStats||typeof S.miniStats!=='object')S.miniStats={};
-  // Phase 4 移行：クイズ正答率・リズム成績（旧セーブには無いので0から。伝説2種・図鑑はそのまま）
+  // 成績移行：旧クイズ成績は保持し、ジカンミー・リズム成績は無ければ0から
   S.stats=Object.assign(blankStats(),(p.stats&&typeof p.stats==='object')?p.stats:{});
   for(const k of Object.keys(S.stats))if(typeof S.stats[k]!=='number'||!isFinite(S.stats[k])||S.stats[k]<0)S.stats[k]=0;
   if(typeof S.totalEaten!=='number')S.totalEaten=(S.counts.feeds||0);
@@ -1329,6 +1432,7 @@ const SE={
  cure(){[784,988,1175].forEach((f,i)=>tone(f,i*0.1,0.3,'triangle',0.14));},
  sick(){tone(392,0,0.35,'triangle',0.12,311);tone(311,0.3,0.45,'triangle',0.12,233);},
  evolve(){[392,523,659,784,1046,1318].forEach((f,i)=>tone(f,i*0.13,0.5,'triangle',0.17));noise(0.2,1.2,0.06,5000,0.4);tone(1568,0.85,0.8,'sine',0.14);},
+ coin(){[1568,2093,2637].forEach((f,i)=>tone(f,i*0.09,0.28,'triangle',0.16));noise(0.02,0.18,0.08,6500,1.2);tone(3136,0.28,0.42,'sine',0.12);},
 };
 
 /* 食べる音：se/ フォルダの音声ファイルがあれば使い、無ければWeb Audio生成音に切り替える。
@@ -3055,8 +3159,8 @@ function openZukan(){
       return '・<b>'+nm+'</b>（'+SIGN_LABEL[FORMS[e.id].sign]+'）：'+cond+
         (legendEligibleFor(e.id,S)?' <b>【条件クリア中！】</b>':'');
     }).join('<br>')+
-    '<br>いまの成績：クイズ '+st.quizCorrect+'/'+st.quizAnswered+'問正解'+
-    (st.quizAnswered?'（正答率'+Math.round(100*st.quizCorrect/st.quizAnswered)+'%）':'')+
+    '<br>いまの成績：ジカンミー '+st.jikanClears+'/'+st.jikanPlays+'回クリア'+
+    (st.jikanPlays?'（クリア率'+Math.round(100*st.jikanClears/st.jikanPlays)+'%）':'')+
     '／リズムPERFECT '+st.rhythmPerfect+'回／ミニ '+m.mini+'回（'+m.distinct+'種類）'+
     '／お世話量 '+m.care+'／治療 '+m.cured+'回／放置 '+(S.counts.neglect||0)+'回';
   list.appendChild(guide);
@@ -3971,8 +4075,8 @@ function miniReward(score,def){
   // 得点そのものではなく「達成度」（par=満点目安）で決める。ゲーム間で偏らない
   const par=(def&&def.par)||100;
   const achieve=clamp(score/par,0,1);
-  // お金がメイン報酬。満点目安で約¥600＝養分1人分。クイズは正解ごとに支払い済み
-  const yen=(def&&def.id==='quiz')?0:Math.round(clamp(score/par,0,1.3)*ECON.MINI_YEN_AT_PAR/10)*10;
+  // お金がメイン報酬。リズムは満点目安で約¥600＝養分1人分
+  const yen=Math.round(clamp(score/par,0,1.3)*ECON.MINI_YEN_AT_PAR/10)*10;
   if(yen>0)S.money+=yen;
   // 進化EXPはおまけ
   const want=Math.round(achieve*MINI.EXP_MAX_PER_PLAY_MS);
@@ -4127,18 +4231,20 @@ function updateMiniHud(){
   const hudName=miniCur.id==='catch'?'リズムつかみ':miniCur.name; // HUDでスコアが切れない短縮名
   $('miniTitle').textContent=miniCur.id==='trade'
     ?'📈 毛根/円　💰余力'+fmtYen(S.money)
-    :miniCur.icon+' '+hudName+'　⏱'+Math.max(0,Math.ceil(miniState.timeLeft))+'　⭐'+miniState.score;
+    :(miniCur.id==='jikan'&&miniState.phase==='setup'&&!gameJikan.ending
+      ?'📱 ジカンミー　仕事えらび'
+      :miniCur.icon+' '+hudName+'　⏱'+Math.max(0,Math.ceil(miniState.timeLeft))+'　⭐'+miniState.score);
 }
 function openMiniMenu(){
   toastHide();
   if(S.form==='egg'){toast('卵の間は遊べないよ');return;}
   const remain=miniExpRemaining();
-  $('miniMenuNote').textContent='遊ぶとお金がもらえるよ（満点目安で約'+fmtYen(ECON.MINI_YEN_AT_PAR)+'＝養分1人分）。クイズは正解1問ごとに'+fmtYen(ECON.QUIZ_CORRECT_YEN)+'。進化EXP上限まであと約'+Math.round(remain/60000)+'分ぶん。';
+  $('miniMenuNote').textContent='リズムは満点目安で約'+fmtYen(ECON.MINI_YEN_AT_PAR)+'、ジカンミーは表示給与を確実に、トレードは大きく増減。進化EXP上限まであと約'+Math.round(remain/60000)+'分ぶん。';
   const list=$('miniMenuList');list.innerHTML='';
   for(const g of MINI_GAMES){
     const b=document.createElement('button');b.className='miniItem';
     const st=S.miniStats[g.id];
-    b.innerHTML=g.icon+' '+g.name+(st?'<span class="miBest">ベスト '+(g.id==='trade'?fmtSignedYen(st.best):st.best)+'</span>':'')+'<small>'+g.desc+'</small>';
+    b.innerHTML=g.icon+' '+g.name+(st?'<span class="miBest">ベスト '+(g.id==='trade'?fmtSignedYen(st.best):(g.id==='jikan'?fmtYen(st.best):st.best))+'</span>':'')+'<small>'+g.desc+'</small>';
     b.addEventListener('click',()=>{audio();SE.tap();$('miniMenuModal').classList.remove('show');startMini(g.id);});
     list.appendChild(b);
   }
@@ -4158,6 +4264,7 @@ function startMini(id){
   $('miniGame').classList.add('show');$('miniGame').classList.remove('paused');
   $('miniGame').classList.toggle('tradeMode',!!def.tradeMode);
   $('miniGame').classList.toggle('rhythmMode',def.id==='catch');
+  $('miniGame').classList.toggle('jikanMode',def.id==='jikan');
   $('miniResult').classList.remove('show');
   $('miniPauseBtn').textContent='⏸';
   miniCtx.msg('');miniCtx.sub('');miniCtx.clearControls();
@@ -4180,10 +4287,8 @@ function finishMini(){
     ?custom.body+
     '<br>ごきげん '+(reward.mood>=0?'+':'')+reward.mood+
     '<br>おまけ：'+(reward.exp>0?'進化EXP +約'+Math.max(1,Math.round(reward.exp/60000))+'分ぶん':'進化EXPは0（1時間の上限に達してるよ）')+
-    '<br>ベスト損益 '+fmtSignedYen(st.best)+'（'+st.plays+'回プレイ）'
-    :((miniCur.id==='quiz'
-      ?'💰 クイズの賞金は正解ごとに支払い済み（1問 '+fmtYen(ECON.QUIZ_CORRECT_YEN)+'）'
-      :'💰 <b>'+fmtYen(reward.yen)+' ゲット！</b>（資産 '+fmtYen(S.money)+'）')+
+    '<br>'+(custom.bestLabel||'ベスト損益')+' '+(custom.bestText||fmtSignedYen(st.best))+'（'+st.plays+'回プレイ）'
+    :('💰 <b>'+fmtYen(reward.yen)+' ゲット！</b>（資産 '+fmtYen(S.money)+'）'+
     '<br>ごきげん +'+reward.mood+
     '<br>おまけ：'+(reward.exp>0?'進化EXP +約'+Math.max(1,Math.round(reward.exp/60000))+'分ぶん'
       :(score<=0?'進化EXPは0（スコア0だったよ）':'進化EXPは0（1時間の上限に達してるよ）'))+
@@ -4197,7 +4302,7 @@ function closeMini(){
   if(miniCur&&miniCur.onClose)miniCur.onClose(miniCtx);
   miniActive=false;miniCur=null;miniState=null;miniCtx=null;
   $('miniGame').classList.remove('show');$('miniGame').classList.remove('paused');
-  $('miniGame').classList.remove('tradeMode');$('miniGame').classList.remove('rhythmMode');
+  $('miniGame').classList.remove('tradeMode');$('miniGame').classList.remove('rhythmMode');$('miniGame').classList.remove('jikanMode');
   $('tradeSetup').classList.remove('show');
   $('miniResult').classList.remove('show');
   if(miniScene){disposeGroup(miniScene);miniScene=null;}
@@ -4252,7 +4357,7 @@ $('miniBackBtn').addEventListener('click',()=>{audio();closeMini();});
 $('miniAgainBtn').addEventListener('click',()=>{audio();const id=miniCur.id;startMini(id);});
 addEventListener('resize',()=>{if(miniRenderer){miniRenderer.setSize(innerWidth,innerHeight);fitMiniCamera();}});
 
-/* ---- 1. ローソク足つかみ（Phase 4: リズムゲーム化） ----
+/* ---- 1. リズムつかみ（Phase 4: リズムゲーム化） ----
    生成BGM（区間ごとに固定BPM: 96→128）に合わせ、陽線は下から・陰線は上から
    中央の判定ラインへ届く。陽線=下半分タップ / 陰線=上半分タップ。
    陰線は「落ちてくるナイフ」：PERFECTで大得点、外すと手切りギャグ。
@@ -4613,450 +4718,7 @@ const gameCatch={
     }
   },
 };
-/* ---- 2. チャートパターンクイズ ---- */
-const CONFUSABLE={doubleBottom:['gyakuSansan','saucer'],gyakuSansan:['doubleBottom'],doubleTop:['sansan'],sansan:['doubleTop'],engulfBull:['morningStar'],morningStar:['engulfBull'],engulfBear:['eveningStar'],eveningStar:['engulfBear'],legendGyaku:['gyakuSansan'],legendSansan:['sansan']};
-const gameQuiz={
-  updateInCount:true,
-  id:'quiz',icon:'🧩',name:'チャートパターンクイズ',duration:45,par:120,
-  desc:'3Dチャートのパターン名を当てよう',
-  init(ctx){this.q=0;this.total=6;this.lock=false;this.used=new Set();this.review=[];this.ready=false;this.nextQ(ctx);},
-  onPlayStart(ctx){ctx.msg('第'+this.q+'問：このパターンは？');},
-  expandChart(form){
-    // 答えとなる部分は元の本数・形のまま（1〜3本パターンはそのまま）。
-    // 前後の流れは薄い背景として足し、答え部分を強調する。
-    const src=form.chart,out=[];
-    const first=src[0],last=src[src.length-1];
-    const preDir=(form.id==='engulfBull'||form.id==='morningStar'||form.sign==='buy')?-1:1;
-    // 前後の流れは本数を増やし、押し・戻しと不揃いなヒゲで自然な値動きに
-    let y=clamp(first[0]-preDir*2.4,1,9);
-    const pre=[];
-    for(let i=0;i<8;i++){const o=y;
-      let d=preDir*rand(0.12,0.48);if(Math.random()<0.28)d-=preDir*rand(0.1,0.34); // たまに逆行
-      y=clamp(y+d,0.8,9.2);
-      pre.push([o,y,Math.max(o,y)+rand(0.05,0.4),Math.min(o,y)-rand(0.05,0.4)]);}
-    // 前置きの終点が本体の始値へ自然につながるよう全体を寄せる（本体そのものは変えない）
-    const shift=clamp((first[0]-preDir*0.15)-pre[pre.length-1][1],-1.2,1.2);
-    for(const c of pre)out.push({c:c.map(v=>clamp(v+shift,0.4,9.6)),core:false});
-    for(const c of src)out.push({c:[...c],core:true});
-    const postDir=form.sign==='sell'?-1:1;y=last[1];
-    for(let i=0;i<6;i++){const o=y;
-      let d=postDir*rand(0.14,0.52);if(Math.random()<0.28)d-=postDir*rand(0.1,0.36);
-      y=clamp(y+d,0.8,9.4);
-      out.push({c:[o,y,Math.max(o,y)+rand(0.05,0.4),Math.min(o,y)-rand(0.05,0.4)],core:false});}
-    return out;
-  },
-  pickQuestion(){
-    // 伝説は通常名に統合（出題プールから除外）。同じラウンドで重複させない
-    const pool=CHARACTERS.filter(c=>c.stage>=2&&c.stage<=6);
-    if(this.forceId&&FORMS[this.forceId]){const a=FORMS[this.forceId];this.forceId=null;return this.makeChoices(a,pool);}
-    if(this.review.length&&this.q>=3){
-      const rid=this.review.shift();
-      const answer=FORMS[rid];
-      return this.makeChoices(answer,pool);
-    }
-    let candidates=pool.filter(c=>!this.used.has(c.id));
-    if(!candidates.length)candidates=pool;
-    const discovered=candidates.filter(c=>S.discovered.includes(c.id)||(c.id==='gyakuSansan'&&S.discovered.includes('legendGyaku'))||(c.id==='sansan'&&S.discovered.includes('legendSansan')));
-    const src=(discovered.length>=3&&Math.random()<0.65)?discovered:candidates;
-    const answer=pick(src);
-    return this.makeChoices(answer,pool);
-  },
-  makeChoices(answer,pool){
-    this.used.add(answer.id);
-    const bad=new Set([answer.id,...(CONFUSABLE[answer.id]||[])]);
-    let cands=pool.filter(c=>!bad.has(c.id)&&c.stage===answer.stage);
-    if(cands.length<3)cands=pool.filter(c=>!bad.has(c.id));
-    cands=cands.sort(()=>Math.random()-0.5).slice(0,3);
-    const choices=[answer,...cands].sort(()=>Math.random()-0.5);
-    return{answer,choices};
-  },
-  nextQ(ctx){
-    if(this.q>=this.total){ctx.finish();return;}
-    this.q++;this.lock=false;this.ready=false;
-    const{answer,choices}=this.pickQuestion();this.answer=answer;this.choices=choices;
-    if(this.board){ctx.group.remove(this.board);disposeGroup(this.board);}
-    // 背景ボード面（中心y3.1・高さ4.05・幅7.25、z=-5.27）のすぐ手前に置き、
-    // ヒゲ・ブラケット含めチャート全体が面の内側に収まるよう逆算する
-    this.board=new THREE.Group();this.board.position.set(0,1.42,-5.02);ctx.group.add(this.board);
-    const data=this.expandChart(answer),n=data.length;
-    const step=Math.min(0.5,6.55/n);
-    // 値幅をボードの高さに正規化（形・本数はそのまま）
-    let vMin=1e9,vMax=-1e9;
-    for(const d of data){vMin=Math.min(vMin,d.c[3]);vMax=Math.max(vMax,d.c[2]);}
-    if(answer.neck!=null){vMin=Math.min(vMin,answer.neck);vMax=Math.max(vMax,answer.neck);}
-    const scale=3.18/Math.max(1.2,vMax-vMin);
-    // 検証用：チャート全体の範囲（ワールド座標）とボード面の範囲
-    const chartW=(n-1)*step+Math.min(0.5,step*0.85);
-    this.chartBounds={minX:-chartW/2,maxX:chartW/2,minY:1.42-0.29,maxY:1.42+3.18,
-      face:{minX:-3.625,maxX:3.625,minY:3.1-4.05/2,maxY:3.1+4.05/2}};
-    this.coreCount=data.filter(d=>d.core).length;
-    const coreIdx=data.map((d,i)=>d.core?i:-1).filter(i=>i>=0);
-    this.candles=data.map((d,i)=>{
-      const c=d.c;
-      // 本体は形を変えない。背景だけ少し揺らす
-      const j=d.core?0:rand(-0.06,0.06);
-      const o=c[0]+j-vMin,cl=c[1]+j-vMin;
-      const hi=Math.max(o,cl,c[2]-vMin),lo=Math.min(o,cl,c[3]-vMin);
-      const g=ctx.chartCandle(this.board,(i-(n-1)/2)*step,0,o,cl,hi,lo,scale,
-        step*(d.core?0.68:0.6),{faint:!d.core,core:d.core});
-      g.scale.y=0.01;g.userData.delay=i*0.055;
-      return g;
-    });
-    // 答え部分の下にブラケット
-    if(coreIdx.length){
-      const x1=(coreIdx[0]-(n-1)/2)*step,x2=(coreIdx[coreIdx.length-1]-(n-1)/2)*step;
-      const br=box(this.board,Math.max(0.5,x2-x1+step*0.9),0.09,0.1,0xffd54a,(x1+x2)/2,-0.24,0.42,0.02);
-      br.material=new THREE.MeshBasicMaterial({color:0xffd54a});
-    }
-    // チャートらしいグリッド（ボード面の内側だけ）
-    for(let gi=0;gi<=6;gi++){const gy=gi*(3.18/6);
-      const gl=box(this.board,6.7,0.018,0.02,0x2a4a6b,0,gy,-0.22,0);
-      gl.material=new THREE.MeshBasicMaterial({color:0x2a4a6b,transparent:true,opacity:0.8});}
-    for(let gi=0;gi<=8;gi++){const gx=-3.35+gi*(6.7/8);
-      const gl=box(this.board,0.018,3.18,0.02,0x2a4a6b,gx,1.59,-0.22,0);
-      gl.material=new THREE.MeshBasicMaterial({color:0x2a4a6b,transparent:true,opacity:0.55});}
-    this.readyAt=n*0.055+0.4;
-    this.neckLine=null;
-    if(answer.neck!=null){
-      this.neckLine=box(this.board,Math.min(6.9,n*step+0.5),0.07,0.12,0xffd54a,0,(answer.neck-vMin)*scale,0.42,0.02);
-      this.neckLine.material=new THREE.MeshBasicMaterial({color:0xffd54a});
-      this.neckLine.visible=false;
-      if(this.neckLine.userData.outline)this.neckLine.userData.outline.visible=false; // 答える前に線を見せない
-    }
-    this.animT=0;
-    ctx.msg('第'+this.q+'問：このパターンは？');
-    ctx.sub('チャートが出来上がるまで待ってね…');
-    // 出来上がる前は回答できない
-    ctx.controls(choices.map(c=>({label:c.name,disabled:true,fs:15,onClick:()=>this.answerQ(ctx,c)})),true);
-  },
-  answerQ(ctx,choice){
-    if(this.lock||!this.ready)return;this.lock=true;
-    const ok=choice.id===this.answer.id;
-    S.stats=statsOf(S);S.stats.quizAnswered++;if(ok)S.stats.quizCorrect++;save(); // 伝説条件（正答率）用
-    if(ok){ctx.addScore(20);SE.cure();
-      S.money+=ECON.QUIZ_CORRECT_YEN;save();updateHUD();
-      ctx.particles(new THREE.Vector3(0,3.4,0.6),'yen',14);}
-    else{SE.sick();
-      // 間違えた問題は後で再出題（覚える楽しさ）
-      if(!this.review.includes(this.answer.id)){this.review.push(this.answer.id);if(this.total<8)this.total++;}
-    }
-    if(this.neckLine){this.neckLine.visible=true;if(this.neckLine.userData.outline)this.neckLine.userData.outline.visible=true;}
-    const f=this.answer,pt=pointOf(f);
-    ctx.msg(ok?'正解！+20　💰'+fmtYen(ECON.QUIZ_CORRECT_YEN)+'ゲット！':'残念…正解は「'+f.name+'」');
-    ctx.sub('<b>'+f.name+'</b>（'+SIGN_LABEL[f.sign]+'）<br>'+f.meaning+
-      '<br>👀 見分け方：'+pt.text+
-      (f.neck!=null&&pt.line?'<br>黄色い線＝'+pt.line+'。':'')+
-      '<br><span style="font-size:11px;opacity:.75">※必ずそうなるわけではないよ</span>');
-    ctx.controls([{label:this.q>=this.total?'結果を見る':'次の問題へ',onClick:()=>this.nextQ(ctx)}]);
-  },
-  update(dt,t,ctx){
-    this.animT+=dt;
-    for(const g of this.candles){
-      const k=clamp((this.animT-g.userData.delay)/0.35,0,1);
-      g.scale.y=Math.max(0.01,k*(1+Math.sin(k*Math.PI)*0.12));
-    }
-    if(!this.ready&&this.animT>=this.readyAt&&!this.lock){
-      this.ready=true;ctx.sub('');
-      ctx.controls(this.choices.map(c=>({label:c.name,fs:15,onClick:()=>this.answerQ(ctx,c)})),true);
-    }
-    if(this.board)this.board.rotation.y=Math.sin(t*0.5)*0.06;
-  },
-};
-/* ---- 3. 上か下か ---- */
-const gameUpDown={
-  id:'updown',icon:'↕️',name:'上か下か',duration:35,par:220,
-  desc:'次の足は陽線？陰線？連続で倍率UP',
-  init(ctx){
-    this.price=5;this.hist=[];this.streak=0;this.lock=false;this.board=new THREE.Group();
-    this.board.position.set(-0.37,1.2,-4.85);ctx.group.add(this.board);
-    for(let i=0;i<7;i++){const o=this.price;this.price=clamp(this.price+rand(-1.4,1.4),1.6,8.4);
-      if(Math.abs(this.price-o)<0.35)this.price=o+(this.price>=o?0.5:-0.5);
-      this.hist.push([o,this.price]);}
-    this.draw(ctx);
-    this.petMini=buildForm(S.form==='egg'?'smallBull':S.form);
-    this.petMini.group.scale.setScalar(0.48);this.petMini.group.position.set(-2.7,0,1.35);ctx.group.add(this.petMini.group);
-    this.inv=buildInvestor('takane');this.inv.group.scale.setScalar(0.72);
-    this.inv.group.position.set(2.7,0,1.35);this.inv.group.rotation.y=-0.5;ctx.group.add(this.inv.group);
-    this.reactT=0;this.reactKind=null;this.reactVariant=0;
-    this.startMsg='次の足は上？下？';
-    ctx.msg(this.startMsg);
-    this.buttons(ctx);
-  },
-  onPlayStart(ctx){ctx.msg(this.startMsg);},
-  draw(ctx){
-    for(const c of this.board.children.slice()){this.board.remove(c);disposeGroup(c);}
-    const n=this.hist.length,step=0.74;
-    // 値幅をボード中央に正規化して大きく表示（ボード面中心 y=3.1）
-    let lo=1e9,hi=-1e9;
-    for(const h of this.hist){lo=Math.min(lo,h[0],h[1]);hi=Math.max(hi,h[0],h[1]);}
-    lo=Math.min(lo,this.price)-0.55;hi=Math.max(hi,this.price)+0.55;
-    const scale=2.95/Math.max(2.4,hi-lo);
-    this.board.position.set(-0.37,3.1-(hi+lo)/2*scale,-4.85);
-    this.hist.forEach((h,i)=>{
-      ctx.chartCandle(this.board,(i-(n-1)/2)*step,0,h[0],h[1],Math.max(h[0],h[1])+0.45,Math.min(h[0],h[1])-0.45,scale,0.56);
-    });
-    // 次の足は黄色ブロックではなく「？」の枠
-    const qx=(n/2)*step+0.02,qy=this.price*scale,qw=0.62,qh=1.55;
-    const q=new THREE.Group();q.position.set(qx,qy,0.1);this.board.add(q);
-    const frameMat=new THREE.MeshBasicMaterial({color:0xffffff});
-    const mkBar=(w,h,x,y)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,0.06),frameMat);b.position.set(x,y,0);q.add(b);};
-    mkBar(qw,0.07,0,qh/2);mkBar(qw,0.07,0,-qh/2);mkBar(0.07,qh,-qw/2,0);mkBar(0.07,qh,qw/2,0);
-    const qtex=canvasTex(160,160,(g)=>{g.clearRect(0,0,160,160);g.fillStyle='#ffd54a';
-      g.font='900 118px sans-serif';g.textAlign='center';g.textBaseline='middle';
-      g.strokeStyle='#111';g.lineWidth=10;g.strokeText('？',80,86);g.fillText('？',80,86);});
-    const qp=new THREE.Mesh(new THREE.PlaneGeometry(0.85,0.85),
-      new THREE.MeshBasicMaterial({map:qtex,transparent:true,depthWrite:false}));
-    qp.position.z=0.06;q.add(qp);
-    this.qBox=q;
-  },
-  buttons(ctx){
-    ctx.controls([
-      {label:'📈 上（陽線）',bg:'#ffcdd2',onClick:()=>this.guess(ctx,1)},
-      {label:'📉 下（陰線）',bg:'#bbdefb',onClick:()=>this.guess(ctx,-1)},
-    ],true);
-  },
-  guess(ctx,dir){
-    if(this.lock)return;this.lock=true;
-    const o=this.price;
-    // 上限・下限で止まって同値陽線扱いにならないよう、方向を先に決めて必ず動かす
-    let actual=Math.random()<0.5?1:-1;
-    if(o>8.2)actual=-1;if(o<1.8)actual=1;
-    this.price=clamp(o+actual*rand(0.55,1.7),1.1,8.9);
-    if(Math.abs(this.price-o)<0.4)this.price=o+actual*0.5;
-    this.hist.push([o,this.price]);if(this.hist.length>8)this.hist.shift();
-    this.draw(ctx);
-    const ok=dir===actual;
-    this.reactVariant=Math.floor(rand(0,4));
-    if(ok){this.streak++;const mult=Math.min(5,this.streak);const pts=10*mult;ctx.addScore(pts);
-      const lines=['当たった！読みが冴えてる！','天才トレーダー降臨！','相場の神に愛されてる！','養分たちが拍手してる！'];
-      ctx.msg(lines[this.reactVariant]+' +'+pts+'（'+this.streak+'連続×'+mult+'）');
-      SE.cure();this.reactKind='good';
-      ctx.particles(new THREE.Vector3(0,3.6,0.6),'yen',16);
-      ctx.particles(new THREE.Vector3(-2.7,2.4,1.4),'heart',10);
-    }else{this.streak=0;
-      const lines=['外れた…逆神降臨','相場は読めない…顔が真っ青','個人投資家が笑ってる…','塩漬けの予感しかしない'];
-      ctx.msg(lines[this.reactVariant]+' 倍率リセット');
-      SE.sick();this.reactKind='bad';
-      ctx.particles(new THREE.Vector3(2.7,2.2,1.4),'stink',10);
-      ctx.particles(new THREE.Vector3(-2.7,2.0,1.4),'zzz',5);
-    }
-    this.reactT=1.25;
-    ctx.clearControls();
-    this.resumePending=false;
-    setTimeout(()=>{if(miniCur!==this||!miniState||miniState.finished)return;
-      if(miniState.paused){this.resumePending=true;return;} // 一時停止中なら再開時に選択肢を戻す
-      this.lock=false;this.buttons(ctx);ctx.msg('次の足は上？下？');},1250);
-  },
-  onResume(ctx){
-    if(this.resumePending){this.resumePending=false;this.lock=false;this.buttons(ctx);ctx.msg('次の足は上？下？');}
-  },
-  update(dt,t,ctx){
-    if(this.qBox){const qs=1+Math.sin(t*5)*0.07;this.qBox.scale.set(qs,qs,1);}
-    const k=this.reactT>0?(1.25-this.reactT)/1.25:0;
-    if(this.petMini){
-      const g=this.petMini.group;
-      if(this.reactKind==='good'&&this.reactT>0){
-        if(this.reactVariant===0)g.position.y=Math.abs(Math.sin(k*Math.PI*3))*0.8;          // 大ジャンプ
-        else if(this.reactVariant===1){g.rotation.y+=dt*14;g.position.y=Math.sin(k*Math.PI)*0.5;} // 回転ジャンプ
-        else if(this.reactVariant===2){const sc=0.48*(1+Math.sin(k*Math.PI)*0.45);g.scale.set(sc,sc*1.15,sc);g.position.y=0;} // 巨大化
-        else{g.position.x=-2.7+Math.sin(k*Math.PI*4)*0.55;g.position.y=Math.abs(Math.sin(k*Math.PI*4))*0.4;} // スキップ往復
-      }else if(this.reactKind==='bad'&&this.reactT>0){
-        if(this.reactVariant===0){g.rotation.z=Math.sin(t*22)*0.22;g.position.y=0;}            // ガタガタ震え
-        else if(this.reactVariant===1){g.rotation.x=-Math.min(1,k*2)*1.35;g.position.y=0.15;} // 倒れる
-        else if(this.reactVariant===2){const sc=0.48*(1-Math.sin(k*Math.PI)*0.4);g.scale.set(sc,sc*0.7,sc);} // しぼむ
-        else{g.position.x=-2.7-Math.sin(k*Math.PI)*0.7;g.rotation.y=2.6;}                     // 隅っこへ逃げて背を向ける
-      }else{
-        g.position.set(-2.7,Math.sin(t*2.4)*0.05,1.35);g.rotation.set(0,0.35,0);g.scale.setScalar(0.48);
-      }
-    }
-    if(this.inv){
-      const g=this.inv.group;
-      if(this.reactKind==='good'&&this.reactT>0){
-        g.position.y=Math.abs(Math.sin(k*Math.PI*2))*0.45;g.rotation.z=0;
-        this.inv.armL.rotation.z=2.6;this.inv.armR.rotation.z=-2.6; // バンザイ
-      }else if(this.reactKind==='bad'&&this.reactT>0){
-        g.rotation.z=Math.sin(t*16)*0.3;g.position.y=0;
-        this.inv.armL.rotation.z=0.2;this.inv.armR.rotation.z=-0.2;
-        if(this.reactVariant===1)g.rotation.x=0.7; // うなだれ
-      }else{g.position.y=0;g.rotation.set(0,-0.5,0);}
-      this.inv.armL.rotation.x=Math.sin(t*7)*0.6;this.inv.armR.rotation.x=-Math.sin(t*7)*0.6;
-    }
-    if(this.reactT>0)this.reactT-=dt;
-  },
-};
-/* ---- 4. 損切りタイミング ---- */
-const gameStopLoss={
-  id:'stoploss',icon:'✂️',name:'損切りタイミング',duration:42,par:120,
-  desc:'退場ラインの前に損切りせよ',
-  init(ctx){this.round=0;this.newRound(ctx);},
-  onPlayStart(ctx){ctx.msg('第'+this.round+'R：下落したら損切り！');},
-  genPath(){
-    const speed=rand(0.08,0.105);
-    // 展開：退場まで落ちる／本物に反発して戻る／だらだら下げる
-    const roll=Math.random();
-    const kind=roll<0.55?'crash':(roll<0.82?'rebound':'slow');
-    const path=[];let y=8.6;const startY=y;
-    const rebounds=new Set();
-    while(rebounds.size<3)rebounds.add(Math.floor(rand(10,40)));
-    for(let i=0;i<=60;i++){
-      path.push(y);
-      if(kind==='rebound'&&i>=38)y+=rand(0.22,0.42);        // 本物の反発
-      else if(rebounds.has(i))y+=rand(0.7,1.3);                    // 偽の反発
-      else y-=rand(0.1,0.3)*(kind==='crash'?1.3:(kind==='slow'?0.72:1.0));
-      y+=rand(-0.05,0.05); // 自然なノイズ
-      y=clamp(y,0.4,9.6);
-    }
-    if(kind==='crash'&&path[60]>1.0){
-      for(let i=44;i<=60;i++)path[i]=Math.min(path[i],path[43]-(i-43)*0.45);
-    }
-    if(kind==='rebound')path[60]=Math.max(path[60],startY*0.96);
-    let clearIdx=path.findIndex(v=>v<=startY*0.74); // 下落がはっきりした時点
-    if(clearIdx<0)clearIdx=42;
-    return{speed,kind,path,startY,exitY:1.15,clearIdx};
-  },
-  newRound(ctx){
-    this.round++;this.p=12/60;this.done=false;this.autoT=0;this.drawnIdx=-1;this.revealed=false;
-    Object.assign(this,this.genPath());
-    if(this.board){ctx.group.remove(this.board);disposeGroup(this.board);}
-    this.board=new THREE.Group();this.board.position.set(0,0.55,-2.0);ctx.group.add(this.board);
-    // チャートらしいグリッド（背景ボード面の内側）
-    for(let gi=0;gi<=6;gi++){const gl=box(this.board,6.1,0.018,0.02,0x2a4a6b,0,gi*0.63,-0.24,0);
-      gl.material=new THREE.MeshBasicMaterial({color:0x2a4a6b,transparent:true,opacity:0.8});}
-    for(let gi=0;gi<=10;gi++){const gl=box(this.board,0.018,3.8,0.02,0x2a4a6b,-3.05+gi*0.61,1.9,-0.24,0);
-      gl.material=new THREE.MeshBasicMaterial({color:0x2a4a6b,transparent:true,opacity:0.5});}
-    const exit=box(this.board,6.1,0.12,0.3,0xe53935,0,this.exitY*0.42,0.3,0.02);
-    exit.material=new THREE.MeshBasicMaterial({color:0xe53935});
-    // いつが損切りのタイミングか分かるよう、下落がはっきりした時点からの
-    // 「損切りゾーン」を帯で表示する（入ると光って知らせる）
-    const zoneX0=-2.9+(this.clearIdx/60)*5.8,zoneX1=-2.9+((this.clearIdx+16)/60)*5.8;
-    this.zoneBand=box(this.board,Math.max(0.3,zoneX1-zoneX0),4.15,0.06,0x69f0ae,(zoneX0+zoneX1)/2,2.05,-0.12,0);
-    this.zoneBand.material=new THREE.MeshBasicMaterial({color:0x69f0ae,transparent:true,opacity:0.1,depthWrite:false});
-    this.zoneLine=box(this.board,0.09,4.15,0.08,0x69f0ae,zoneX0,2.05,0.02,0);
-    this.zoneLine.material=new THREE.MeshBasicMaterial({color:0x69f0ae,transparent:true,opacity:0.55});
-    this.zonePhase='before';
-    this.marker=ctx.candle(-2.9,this.path[0]*0.42,0.55,0.95,BLUE);
-    this.marker.position.z=0.55;
-    this.prevPt=null;
-    if(this.inv){ctx.group.remove(this.inv.group);disposeGroup(this.inv.group);}
-    this.inv=buildInvestor('panic');this.inv.group.scale.setScalar(0.8);
-    this.inv.group.position.set(2.72,0,0.95);this.inv.group.rotation.y=-0.6;ctx.group.add(this.inv.group);
-    ctx.msg('第'+this.round+'R：下落したら損切り！');
-    ctx.sub('赤＝退場ライン、緑の帯＝損切りゾーン');
-    this.drawTo(ctx,12); // 最初からある程度の本数を表示
-    this.marker.position.x=-2.9+this.p*5.8;this.marker.position.y=this.path[12]*0.42;
-    ctx.controls([{label:'✂️ 損切り！',bg:'#ffcdd2',onClick:()=>this.cut(ctx)}]);
-  },
-  scoreAt(idx){
-    // 実際の値動きで採点：下落がはっきりした直後が30点、遅れるほど少しずつ減点
-    const y=this.path[idx];
-    const drop=(this.startY-y)/this.startY;
-    if(y<=this.exitY)return{pts:0,msg:'退場ライン突破…0点'};
-    if(idx<this.clearIdx-16||drop<0.08)return{pts:2,msg:'まだ始まってない！早すぎ損切り +2'};
-    if(idx<this.clearIdx){
-      const pts=Math.round(10+17*(idx-(this.clearIdx-16))/16);
-      return{pts,msg:'下落は見えてきた。早めの損切り +'+pts};
-    }
-    // 下落がはっきりしてから少しの間は満点、その後は少しずつ減点
-    // （30点は約1秒、20点以上は約3秒取れる幅）
-    const late=idx-this.clearIdx;
-    let pts=late<=5?30:Math.round(30-(late-5)*0.85-Math.max(0,drop-0.5)*18);
-    pts=clamp(pts,3,30);
-    const wound=drop<0.34?'傷が浅い！':drop<0.55?'まだ助かる傷！':drop<0.77?'かなり痛い傷…':'重傷…ほぼ退場';
-    return{pts,msg:(pts>=28?'完璧な損切り！':pts>=20?'いい損切り！':pts>=12?'遅めの損切り':'遅すぎる損切り')+wound+' +'+pts};
-  },
-  revealFuture(ctx,fromIdx){
-    // 持ち続けた場合の結果が分かるよう、残りの値動きを薄く表示する
-    if(this.revealed)return;this.revealed=true;
-    let prev=new THREE.Vector3(-2.9+(fromIdx/60)*5.8,this.path[fromIdx]*0.42,0.18);
-    for(let i=fromIdx+1;i<=60;i++){
-      const pt=new THREE.Vector3(-2.9+(i/60)*5.8,this.path[i]*0.42,0.18);
-      const len=prev.distanceTo(pt);
-      const seg=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,len,6),
-        new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.45}));
-      seg.position.copy(prev).lerp(pt,0.5);
-      seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),pt.clone().sub(prev).normalize());
-      this.board.add(seg);prev=pt;
-    }
-    const endY=this.path[60];
-    const outcome=this.kind==='rebound'?'本物の反発だった！持ってたら戻ってた…'
-      :(endY<=this.exitY?'持ってたら退場してた。切って正解！':'持ってたらさらに下がってた。');
-    ctx.sub('白い線＝持ち続けた場合。'+outcome);
-  },
-  cut(ctx){
-    if(this.done)return;this.done=true;
-    const idx=Math.min(60,Math.floor(this.p*60));
-    const{pts,msg}=this.scoreAt(idx);
-    ctx.addScore(pts);
-    if(pts>=26){SE.cure();ctx.particles(new THREE.Vector3(0,3.2,0.6),'star',18);}
-    else SE.tap();
-    ctx.msg(msg);
-    this.revealFuture(ctx,idx);
-    this.autoT=2.8;
-    ctx.controls([{label:'次のラウンドへ',onClick:()=>this.newRound(ctx)}]);
-  },
-  drawTo(ctx,idx){
-    while(this.drawnIdx<idx){
-      this.drawnIdx++;
-      const i=this.drawnIdx,px=-2.9+(i/60)*5.8,py=this.path[i]*0.42;
-      if(this.prevPt){
-        const a=this.prevPt,b=new THREE.Vector3(px,py,0.25);
-        const len=a.distanceTo(b);
-        const seg=new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,len,6),
-          new THREE.MeshBasicMaterial({color:0xcfd8dc,transparent:true,opacity:0.35}));
-        seg.position.copy(a).lerp(b,0.5);
-        seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());
-        this.board.add(seg);
-      }
-      this.prevPt=new THREE.Vector3(px,py,0.25);
-      if(i%2===0&&i>0){ // 本数を増やし、ヒゲは不揃いに
-        const o=this.path[i-2],c=this.path[i];
-        const hi=Math.max(o,c,this.path[i-1])+rand(0.04,0.26);
-        const lo=Math.min(o,c,this.path[i-1])-rand(0.04,0.26);
-        ctx.chartCandle(this.board,px-0.048,0,o,c,hi,lo,0.42,0.135);
-      }
-    }
-  },
-  update(dt,t,ctx){
-    if(this.inv){this.inv.armL.rotation.x=Math.sin(t*9)*0.8;this.inv.armR.rotation.x=-Math.sin(t*9)*0.8;
-      if(!this.done)this.inv.group.position.y=Math.abs(Math.sin(t*9))*0.08;}
-    if(this.done){
-      if(this.autoT>0){this.autoT-=dt;if(this.autoT<=0)this.newRound(ctx);}
-      return;
-    }
-    this.p+=dt*this.speed;
-    const idx=Math.min(60,Math.floor(this.p*60));
-    // 損切りゾーンに入ったら帯を光らせ、案内も切り替える
-    const lateNow=idx-this.clearIdx;
-    const phase=lateNow<0?'before':(lateNow<=16?'zone':'late');
-    if(this.zoneBand){
-      if(phase==='zone'){this.zoneBand.material.opacity=0.3+Math.sin(t*7)*0.1;
-        this.zoneBand.material.color.setHex(0x69f0ae);this.zoneLine.material.opacity=0.95;}
-      else if(phase==='late'){this.zoneBand.material.opacity=0.13;
-        this.zoneBand.material.color.setHex(0xffb74d);this.zoneLine.material.opacity=0.5;}
-      else{this.zoneBand.material.opacity=0.1;this.zoneLine.material.opacity=0.55;}
-    }
-    if(phase!==this.zonePhase){this.zonePhase=phase;
-      if(phase==='zone')ctx.sub('いま！下落がはっきりした。損切り！');
-      else if(phase==='late')ctx.sub('遅れてる…でも退場ラインの前に切ろう！');
-    }
-    const x=-2.9+this.p*5.8,y=this.path[idx];
-    this.marker.position.x=x;this.marker.position.y=y*0.42;
-    this.marker.rotation.z=Math.sin(t*6)*0.1;
-    this.drawTo(ctx,idx);
-    if(y<=this.exitY||this.p>=1){
-      this.done=true;
-      const exited=y<=this.exitY;
-      ctx.msg(exited?'退場…！ラインを突破した 0点'
-        :(this.kind==='rebound'?'持ち切った！反発して戻った +26':'時間切れ…損切りできなかった 0点'));
-      if(!exited&&this.kind==='rebound'){ctx.addScore(26);SE.cure();}
-      else{SE.sick();if(this.inv)this.inv.group.rotation.z=1.35;
-        ctx.particles(new THREE.Vector3(x,1,0.6),'stink',16);}
-      this.autoT=2.8;
-      ctx.controls([{label:'次のラウンドへ',onClick:()=>this.newRound(ctx)}]);
-    }
-  },
-};
-/* ---- 5. トレード「毛根/円」（Phase 3） ----
+/* ---- 2. トレード「毛根/円」（Phase 3） ----
    いつでも動いている相場。ラウンド・制限時間なし。ポジションは決済するまで
    持ち続けられ、画面を出ても・閉じても消えない（S.tradePosに保存）。
    ヒントや売買を促す表示は出さない。チャートは止めない・スローにしない。 */
@@ -5213,7 +4875,7 @@ const gameTrade={
     $('tradeSetupInfo').innerHTML=S.tradePos
       ?'いま '+(S.tradePos.dir>0?'📈ロング':'📉ショート')+' '+fmtYen(S.tradePos.bet)+' レバ'+S.tradePos.lev+'倍を保有中。決済するまで証拠金は使えないよ。'
       :S.money<MKT.MIN_BET
-        ?'余力が0円だよ。ほかのミニゲームで稼いでから来てね（クイズ・つかみ等は0円でも遊べる）。チャートは見れるよ。'
+        ?'余力が0円だよ。ほかのミニゲームで稼いでから来てね（ジカンミー・リズムは0円でも遊べる）。チャートは見れるよ。'
         :'証拠金 <b>'+fmtYen(bet)+'</b>・レバ <b>'+this.lev+'倍</b>。逆に <b>'+(cutPct>=10?cutPct.toFixed(0):cutPct.toFixed(2))+'%</b> 動くと強制ロスカット。利確・損切りはチャート画面で予約できるよ。';
     $('tradeStartBtn').textContent='▶ チャートを見る';
   },
@@ -5557,7 +5219,262 @@ const gameTrade={
 };
 window.__gameTradeRef=gameTrade;
 
-const MINI_GAMES=[gameCatch,gameQuiz,gameUpDown,gameStopLoss,gameTrade];
+/* ---- 3. ジカンミー（スキマバイト風・30秒） ----
+   求人カードで仕事名／時間／クリア条件／給与を応募前に明示。
+   クリアで表示給与を全額即日払い、失敗は0円＋星1評価。
+   トレードより小さいが確実な稼ぎ役。0円でも遊べる。 */
+const JIKAN_JOBS=[
+ {type:'sort',icon:'📦',bg:'#ffe0b2',names:['倉庫でローソク足の仕分け','夜勤倉庫で高速仕分け','大量入荷の仕分け応援','出荷前のローソク足チェック'],
+  levels:[{target:14,interval:1.7,pay:700},{target:18,interval:1.4,pay:900},{target:22,interval:1.15,pay:1100},{target:26,interval:.95,pay:1400}],
+  goal:j=>j.target+'本を正しく仕分けでクリア',how:'陽線は赤い箱、陰線は青い箱へタップ'},
+ {type:'register',icon:'🏪',bg:'#c8e6c9',names:['コンビニのレジ打ち','夕方ピークのレジ応援','深夜コンビニのレジ打ち','セール日のレジ応援'],
+  levels:[{target:6,pay:750},{target:8,pay:950},{target:10,pay:1150},{target:12,pay:1450}],
+  goal:j=>j.target+'回、正しいお釣りを渡せばクリア',how:'合計と預かり金からお釣りを選ぶ'},
+ {type:'delivery',icon:'🛵',bg:'#bbdefb',names:['養分の配達','夕方の養分配達','雨の日の養分配達','急ぎの養分配達'],
+  levels:[{speed:4.4,spawn:1.65,obsSpeed:30,pay:800},{speed:4.25,spawn:1.4,obsSpeed:34,pay:1000},
+          {speed:4.1,spawn:1.18,obsSpeed:38,pay:1250},{speed:4.0,spawn:1.0,obsSpeed:43,pay:1550}],
+  goal:()=>'配達先まで運べばクリア（ぶつかると遅れる）',how:'タップでジャンプして障害物をよける'},
+];
+const JIKAN_DIFF=['かんたん','ふつう','きつめ','激務'];
+const gameJikan={
+  id:'jikan',icon:'📱',name:'ジカンミー',duration:30,par:1000,setupPhase:true,manualFinish:true,customResult:true,
+  desc:'30秒バイト！クリアで表示給与を確実ゲット',
+  init(ctx){
+    this.jobs=this.makeJobs();this.job=null;this.ending=false;this.endT=0;this.recorded=false;
+    this.clear=false;this.progress=0;this.mistakes=0;this.feedback='';
+    // 背景にペット本人（スマホ画面の後ろで見守る）
+    this.petMini=buildForm(S.form==='egg'?'smallBull':S.form);
+    this.petMini.group.scale.setScalar(.55);this.petMini.group.position.set(-2.7,0,1.1);
+    ctx.group.add(this.petMini.group);
+    ctx.msg('');ctx.sub('');ctx.clearControls();
+    this.renderJobs();
+  },
+  makeJobs(){
+    const defs=JIKAN_JOBS.slice();
+    if(Math.random()<.55)defs.push(pick(JIKAN_JOBS)); // 3〜4件
+    for(let i=defs.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[defs[i],defs[k]]=[defs[k],defs[i]];}
+    return defs.map((d,i)=>{
+      const level=Math.floor(Math.random()*4),lv=d.levels[level];
+      return Object.assign({},lv,{type:d.type,icon:d.icon,bg:d.bg,level,
+        name:pick(d.names),goal:d.goal(lv),how:d.how,seconds:30,key:d.type+'-'+i+'-'+level});
+    });
+  },
+  body(){return $('jikanBody');},
+  moneyLine(){$('jikanMoney').textContent='💰 '+fmtYen(S.money);},
+  renderJobs(){
+    this.moneyLine();
+    this.body().innerHTML='<p class="jikanLead">今日の求人 <b>'+this.jobs.length+'件</b>。給与・条件を確認して応募。クリアで即日払い、失敗は0円。'+(this.jobs.length>3?' <b>▼下にも求人</b>':'')+'</p>'+
+      '<div id="jikanJobs">'+this.jobs.map((j,i)=>
+        '<button class="jikanJob" data-job="'+i+'" aria-label="'+j.name+' 給与'+fmtYen(j.pay)+'">'+
+        '<span class="jikanArt" style="background:'+j.bg+'">'+j.icon+'</span>'+
+        '<span class="jikanJobBody"><span class="jikanJobName">'+j.name+'<span class="jikanDiff">'+JIKAN_DIFF[j.level]+'</span></span>'+
+        '<span class="jikanMeta" style="display:block">⏱ 約'+j.seconds+'秒<br>🎯 <b>'+j.goal+'</b><br>'+j.how+'</span></span>'+
+        '<span class="jikanPay"><span class="payLab">給与</span><span class="payVal">'+fmtYen(j.pay)+'</span><span class="jikanApply">応募する</span></span></button>'
+      ).join('')+'</div>';
+    this.body().scrollTop=0;
+    this.body().querySelectorAll('[data-job]').forEach(b=>b.addEventListener('click',()=>{
+      if(!miniState||miniState.paused)return;audio();SE.tap();this.startJob(+b.dataset.job);
+    }));
+    updateMiniHud();
+  },
+  startJob(index){
+    const j=this.jobs[index];if(!j)return false;
+    this.job=j;this.clear=false;this.recorded=false;this.ending=false;
+    this.progress=0;this.mistakes=0;this.feedback='スタート！';
+    miniState.phase='play';miniState.timeLeft=j.seconds;miniState.t=0;miniState.score=0;
+    if(j.type==='sort'){this.current=null;this.sortT=0;this.nextSort();}
+    if(j.type==='register')this.nextRegister();
+    if(j.type==='delivery'){
+      this.dist=0;this.lives=3;this.jumpY=0;this.jumpV=0;this.obstacles=[];this.spawnT=.8;this.invuln=0;this.stun=0;
+    }
+    this.renderWork();updateMiniHud();
+    return true;
+  },
+  workHead(){
+    const j=this.job,pct=j.type==='delivery'?this.dist:clamp(this.progress/j.target*100,0,100);
+    const prog=j.type==='delivery'?Math.floor(this.dist)+'%':this.progress+' / '+j.target;
+    return '<div class="jikanWorkHead"><div class="jikanWorkTitle"><span>'+j.icon+' '+j.name+'</span><span class="jwPay">給与 '+fmtYen(j.pay)+'</span></div>'+
+      '<div class="jikanGoal">🎯 '+j.goal+'　進み具合 '+prog+'</div>'+
+      '<div class="jikanProgress"><i style="width:'+pct+'%"></i></div></div>';
+  },
+  renderWork(){
+    this.moneyLine();
+    const j=this.job;let stage='',buttons='';
+    if(j.type==='sort'){
+      const bull=this.current==='bull';
+      stage='<div class="jikanStage" id="jikanStage"><div class="sortBelt"><div class="sortCandle '+(bull?'bull':'bear')+'">'+(bull?'陽線':'陰線')+'</div></div>'+
+        '<div class="sortTimer"><i id="sortTimerBar" style="width:100%"></i></div></div>';
+      buttons='<div class="jikanBtns"><button data-act="bear" style="background:linear-gradient(#82b1ff,#2563eb);color:#fff">🔵 陰線の箱<small>青いローソク足</small></button>'+
+        '<button data-act="bull" style="background:linear-gradient(#ff8a80,#e53935);color:#fff">🔴 陽線の箱<small>赤いローソク足</small></button></div>';
+    }else if(j.type==='register'){
+      const q=this.question;
+      stage='<div class="jikanStage" id="jikanStage"><div class="registerScene"><div class="registerCustomer">'+q.customer+'</div>'+
+        '<div class="registerBill">合計 <b>'+fmtYen(q.total)+'</b><br>'+fmtYen(q.paid)+' お預かりします</div></div></div>';
+      buttons='<div class="jikanBtns changeGrid">'+q.choices.map((c,i)=>
+        '<button data-change="'+i+'" '+(q.disabled.includes(i)?'disabled':'')+' style="background:#fff8e1">'+fmtYen(c)+'<small>お釣り</small></button>').join('')+'</div>';
+    }else{
+      const sign=FORMS[S.form]&&FORMS[S.form].sign;
+      const cls=sign==='sell'?'bear':(sign==='neutral'?'neutral':'bull');
+      stage='<div class="deliveryTrack" id="deliveryTrack" role="button" aria-label="タップでジャンプ">'+
+        '<div class="deliveryGoal">🏠<small>配達先</small></div><div class="deliveryRoad"></div>'+
+        '<div class="deliveryPet '+cls+'" id="deliveryPet">◡<span class="deliveryBox">📦</span></div>'+
+        '<div id="deliveryObstacles"></div></div>';
+      buttons='<button class="jikanWideBtn" data-act="jump" style="background:linear-gradient(#ffe082,#ffb300)">⬆ ジャンプ<small>画面タップでもOK・障害物をよけよう</small></button>';
+    }
+    this.body().scrollTop=0;
+    this.body().innerHTML=this.workHead()+stage+'<div class="jikanFeedback" id="jikanFeedback">'+this.feedback+'</div>'+buttons;
+    this.body().querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{
+      if(!miniState||miniState.paused||this.ending)return;audio();this.act(b.dataset.act);
+    }));
+    this.body().querySelectorAll('[data-change]').forEach(b=>b.addEventListener('click',()=>{
+      if(!miniState||miniState.paused||this.ending)return;audio();this.answerChange(+b.dataset.change);
+    }));
+    const track=$('deliveryTrack');
+    if(track)track.addEventListener('pointerdown',e=>{e.preventDefault();
+      if(!miniState||miniState.paused||this.ending)return;audio();this.act('jump');});
+    if(j.type==='delivery')this.renderDelivery();
+  },
+  setFeedback(t){this.feedback=t;const el=$('jikanFeedback');if(el)el.textContent=t;},
+  shake(){const el=$('jikanStage')||$('deliveryTrack');if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}},
+  nextSort(){this.current=Math.random()<.5?'bull':'bear';this.sortT=this.job.interval;},
+  act(action){
+    if(!this.job||this.ending)return;
+    if(this.job.type==='sort'&&(action==='bull'||action==='bear')){
+      if(action===this.current){
+        this.progress++;miniState.score=this.progress;SE.tap();
+        this.setFeedback('✅ 仕分けOK！ '+this.progress+' / '+this.job.target);
+        if(this.progress>=this.job.target)return this.endJob(true);
+      }else{
+        this.mistakes++;SE.sick();this.shake();
+        this.setFeedback('❌ 箱がちがう！ミス '+this.mistakes+'回');
+      }
+      this.nextSort();this.renderWork();updateMiniHud();
+    }else if(this.job.type==='delivery'&&action==='jump'){
+      if(this.jumpY<=0&&this.stun<=0){this.jumpV=430;SE.tap();}
+    }
+  },
+  nextRegister(){
+    const totals=[120,180,240,320,380,460,540,620,780,860,940,1080,1260,1480];
+    const total=pick(totals);
+    const paid=total<=500?pick([500,1000]):(total<=1000?1000:pick([2000,5000]));
+    const answer=paid-total;
+    const cand=new Set([answer]);
+    for(const d of[10,-10,50,-50,100,-100,200,-200,500,-500]){
+      if(cand.size>=4)break;
+      const v=answer+d;if(v>=0)cand.add(v);
+    }
+    while(cand.size<4)cand.add(answer+cand.size*10);
+    const choices=[...cand].sort(()=>Math.random()-.5);
+    this.question={total,paid,answer,choices,disabled:[],customer:pick(['🧑','👩','👨','🧓','👧','🦊'])};
+  },
+  answerChange(i){
+    const q=this.question;if(!q||q.disabled.includes(i))return;
+    if(q.choices[i]===q.answer){
+      this.progress++;miniState.score=this.progress;SE.tap();
+      this.setFeedback('✅ ありがとうございました！ '+this.progress+' / '+this.job.target);
+      if(this.progress>=this.job.target)return this.endJob(true);
+      this.nextRegister();
+    }else{
+      this.mistakes++;q.disabled.push(i);miniState.timeLeft=Math.max(0,miniState.timeLeft-1);
+      SE.sick();this.shake();this.setFeedback('❌ お釣りがちがう！残り時間 -1秒');
+    }
+    this.renderWork();updateMiniHud();
+  },
+  renderDelivery(){
+    const pet=$('deliveryPet');if(!pet)return;
+    pet.style.transform='translateY('+(-this.jumpY)+'px) rotate('+(this.stun>0?-14:0)+'deg)';
+    pet.style.opacity=this.invuln>0&&Math.floor(performance.now()/90)%2?'0.45':'1';
+    const wrap=$('deliveryObstacles');
+    if(wrap)wrap.innerHTML=this.obstacles.map(o=>'<span class="deliveryObstacle" style="left:'+o.x+'%">'+o.icon+'</span>').join('');
+    const head=this.body().querySelector('.jikanProgress i');if(head)head.style.width=this.dist+'%';
+    const goal=this.body().querySelector('.jikanGoal');
+    if(goal)goal.innerHTML='🎯 '+this.job.goal+'　進み具合 '+Math.floor(this.dist)+'%　<span class="deliveryLives">'+'❤️'.repeat(this.lives)+'🖤'.repeat(3-this.lives)+'</span>';
+  },
+  updateDelivery(dt){
+    const j=this.job;
+    if(this.stun>0)this.stun-=dt;
+    else this.dist=Math.min(100,this.dist+j.speed*dt);
+    miniState.score=Math.floor(this.dist);
+    if(this.jumpY>0||this.jumpV>0){
+      this.jumpY+=this.jumpV*dt;this.jumpV-=1150*dt;
+      if(this.jumpY<=0){this.jumpY=0;this.jumpV=0;}
+    }
+    this.spawnT-=dt;
+    if(this.spawnT<=0&&this.dist<96){
+      this.obstacles.push({x:104,icon:pick(['🚧','📦','🛑','🧱']),hit:false});
+      this.spawnT=j.spawn*rand(.82,1.25);
+    }
+    for(const o of this.obstacles){
+      o.x-=j.obsSpeed*dt;
+      if(!o.hit&&o.x>13&&o.x<24&&this.jumpY<54&&this.invuln<=0){
+        o.hit=true;this.lives--;this.mistakes++;this.invuln=1.1;this.stun=.65;
+        this.dist=Math.max(0,this.dist-4);SE.sick();this.shake();
+        this.setFeedback('💥 ぶつかった！配達が遅れる…残り❤️'+this.lives);
+        if(this.lives<=0)return this.endJob(false,'配達中に力尽きた…');
+      }
+    }
+    this.obstacles=this.obstacles.filter(o=>o.x>-8);
+    if(this.invuln>0)this.invuln-=dt;
+    this.renderDelivery();
+    if(this.dist>=100)this.endJob(true);
+  },
+  update(dt){
+    if(this.ending){
+      this.endT-=dt;
+      if(this.petMini)this.petMini.group.rotation.z=this.clear?Math.sin(performance.now()/90)*.12:-.22;
+      if(this.endT<=0&&miniState&&!miniState.finished)miniCtx.finish();
+      return;
+    }
+    if(!this.job||!miniState||miniState.phase!=='play')return;
+    if(miniState.timeLeft<=0)return this.endJob(false,'時間切れ…');
+    if(this.job.type==='sort'){
+      this.sortT-=dt;
+      const bar=$('sortTimerBar');if(bar)bar.style.width=clamp(this.sortT/this.job.interval*100,0,100)+'%';
+      if(this.sortT<=0){
+        this.mistakes++;SE.sick();this.shake();
+        this.setFeedback('⌛ 流れちゃった！ミス '+this.mistakes+'回');
+        this.nextSort();this.renderWork();
+      }
+    }else if(this.job.type==='delivery')this.updateDelivery(dt);
+  },
+  endJob(clear,reason){
+    if(this.ending||this.recorded)return;
+    this.ending=true;this.clear=!!clear;this.endT=1.7;this.recorded=true;
+    miniState.phase='setup';miniState.score=clear?this.job.pay:0;
+    S.stats=statsOf(S);S.stats.jikanPlays++;
+    if(clear){S.stats.jikanClears++;S.stats.jikanEarned+=this.job.pay;S.money+=this.job.pay;}
+    save();updateHUD();this.moneyLine();
+    if(clear){
+      SE.coin();setTimeout(()=>{if(S.sound)SE.coin();},260);
+      this.body().scrollTop=0;this.body().innerHTML='<div class="jikanEnd"><div class="endPet">🎉🕯️💰</div>'+
+        '<h3>お疲れさまでした！<br>本日の給与 '+fmtYen(this.job.pay)+'</h3>'+
+        '<p>チャリン♪ 即日払いで振り込まれたよ。</p>'+
+        '<div class="passbook">🏦 ローソク足っち通帳<br>ジカンミー給与 <span class="plus">+'+fmtYen(this.job.pay)+'</span><br>残高 '+fmtYen(S.money)+'</div></div>';
+      if(miniCtx)miniCtx.particles(new THREE.Vector3(0,2.4,1),'spark',24);
+    }else{
+      SE.sick();
+      this.body().scrollTop=0;this.body().innerHTML='<div class="jikanEnd"><div class="endPet"><span class="sadPet">🕯️💧</span></div>'+
+        '<div class="starOne">★☆☆☆☆</div><h3>店長から星1の評価が付きました</h3>'+
+        '<p>'+(reason||'クリア条件を満たせなかった…')+'<br>本日の給与は ¥0 です。</p>'+
+        '<p>ローソク足っち「ご、ごめんなさい…次はがんばる…」</p></div>';
+    }
+    updateMiniHud();
+  },
+  resultData(){
+    const j=this.job||{pay:0,name:'ジカンミー'};
+    return{achieve:this.clear?.88:.15,moodDelta:this.clear?10:-8,
+      title:this.clear?'🎉 バイトクリア！':'★☆☆☆☆ 星1評価…',
+      body:this.clear
+        ?'お疲れさまでした！本日の給与 <b>'+fmtYen(j.pay)+'</b> を即日払いで受け取ったよ。'+
+         '<br>🏦 通帳残高 '+fmtYen(S.money)+'（ミス '+this.mistakes+'回）'
+        :'店長から星1の評価が付きました。本日の給与は <b>¥0</b>。'+
+         '<br>ローソク足っちはしょんぼりしている…（ミス '+this.mistakes+'回）',
+      bestLabel:'ベスト給与',bestText:fmtYen(Math.max((S.miniStats.jikan||{}).best||0,this.clear?j.pay:0))};
+  },
+  onClose(){this.job=null;this.ending=false;},
+};
+
+const MINI_GAMES=[gameCatch,gameTrade,gameJikan];
 
 /* 検証用フック（通常プレイには影響しない） */
 window.CANDLEPET={
@@ -5585,32 +5502,6 @@ window.CANDLEPET={
   finishMini:()=>finishMini(),closeMini:()=>closeMini(),
   miniExpRemaining:()=>miniExpRemaining(),
   miniReward:(score,id)=>miniReward(score,MINI_GAMES.find(g=>g.id===id)||miniCur),
-  quizAnswer:()=>gameQuiz.answer?gameQuiz.answer.id:null,
-  quizForce:(id)=>{gameQuiz.forceId=id;if(miniCtx)gameQuiz.nextQ(miniCtx);return gameQuiz.answer?gameQuiz.answer.id:null;},
-  quizBounds:()=>gameQuiz.chartBounds||null,
-  quizCoreCount:()=>gameQuiz.coreCount||0,
-  stoplossStats:(trials)=>{
-    const bak={path:gameStopLoss.path,kind:gameStopLoss.kind,clearIdx:gameStopLoss.clearIdx,
-      startY:gameStopLoss.startY,exitY:gameStopLoss.exitY,speed:gameStopLoss.speed};
-    let t30=0,t20=0,n=trials||300,exitCount=0,shallow77=0;
-    for(let i=0;i<n;i++){
-      Object.assign(gameStopLoss,gameStopLoss.genPath());
-      const secPerIdx=1/(gameStopLoss.speed*60);
-      let c30=0,c20=0;
-      for(let idx=gameStopLoss.clearIdx;idx<=60;idx++){
-        const pts=gameStopLoss.scoreAt(idx).pts;
-        if(pts>=30)c30++;if(pts>=20)c20++;
-      }
-      t30+=c30*secPerIdx;t20+=c20*secPerIdx;
-      if(gameStopLoss.path[60]<=gameStopLoss.exitY)exitCount++;
-      // 77%下落時点の表示チェック
-      const idx77=gameStopLoss.path.findIndex(v=>(gameStopLoss.startY-v)/gameStopLoss.startY>=0.77);
-      if(idx77>=0&&gameStopLoss.scoreAt(idx77).msg.includes('傷が浅い'))shallow77++;
-    }
-    Object.assign(gameStopLoss,bak);
-    return{trials:n,avgSec30:t30/n,avgSec20:t20/n,exitRate:exitCount/n,shallow77};
-  },
-  quizChoose:(id)=>gameQuiz.answerQ(miniCtx,FORMS[id]),
   reset:()=>restartEgg(false),
   idle:()=>idleAction?idleAction.id:null,
   idleInfo:()=>idleAction?{id:idleAction.id,t:idleAction.t,dur:idleAction.dur,phase:idleAction.phase||0,
@@ -5632,7 +5523,11 @@ window.CANDLEPET={
   forceEscape:()=>{if(investor){investor.escape=true;investor.escapeAt=0;}},
   setEscape:(v)=>{if(investor)investor.escape=!!v;return investor?investor.escape:null;},
   investorState:()=>investor?investor.state:null,
-  games:()=>({catch:gameCatch,quiz:gameQuiz,updown:gameUpDown,stoploss:gameStopLoss,trade:gameTrade}),
+  games:()=>({catch:gameCatch,trade:gameTrade,jikan:gameJikan}),
+  jikanInfo:()=>({jobs:gameJikan.jobs,job:gameJikan.job,progress:gameJikan.progress,mistakes:gameJikan.mistakes,clear:gameJikan.clear,ending:gameJikan.ending,current:gameJikan.current||null,question:gameJikan.question||null,dist:gameJikan.dist||0,lives:gameJikan.lives||0}),
+  jikanChoose:(i)=>gameJikan.startJob(i),
+  jikanAct:(a)=>gameJikan.act(a),
+  jikanAnswer:(i)=>gameJikan.answerChange(i),
   tradeState:()=>({price:mktPriceNow(),idx:mktIdxAt(marketNow()),
     pos:S.tradePos?Object.assign({},S.tradePos):null,
     unrealized:S.tradePos?tradeUnrealized(S.tradePos):0,

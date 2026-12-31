@@ -110,6 +110,11 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #miniControls button:disabled{opacity:.45;filter:grayscale(.7)}
 #investorBubble{position:fixed;z-index:9;width:max-content;max-width:min(200px,62vw);white-space:normal;word-break:break-word;text-align:center;padding:6px 10px;background:#fffbe6;color:#17202e;border:3px solid #111;border-radius:14px;font-size:13px;font-weight:900;line-height:1.3;transform:translate(-50%,-100%);pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 #investorBubble.show{opacity:1}
+#mangaText{position:fixed;z-index:14;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-7deg) scale(.4);font-size:clamp(44px,13vw,84px);font-weight:900;color:#fff;-webkit-text-stroke:3px #111;text-shadow:5px 5px 0 #111;letter-spacing:.02em;pointer-events:none;opacity:0;white-space:nowrap}
+#mangaText.show{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(1);transition:transform .14s cubic-bezier(.2,2.2,.4,1),opacity .12s}
+.foodFace{overflow:hidden;background:#fff}
+.foodFace svg{display:block;width:100%;height:100%}
+.foodFace small{position:absolute;right:0;bottom:0;font-size:13px;background:rgba(255,255,255,.85);border-radius:6px;padding:0 2px}
 #todayFood{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .foodFace{width:44px;height:44px;border:3px solid #111;border-radius:50%;position:relative;flex:none}
 .foodFace i{position:absolute;top:15px;width:5px;height:8px;background:#191410;border-radius:50%}
@@ -162,6 +167,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </div>
 <div id="bubble"></div>
 <div id="investorBubble"></div>
+<div id="mangaText"></div>
 <div id="toast" class="panel"></div>
 <div id="feedMenu" class="panel">
   <h2>どの養分をあげる？</h2>
@@ -274,10 +280,10 @@ const CHARACTERS=[
  {id:'egg',name:'たまご',stage:0,route:null,pol:0,sign:'neutral',desc:'なにが生まれるかな…',meaning:'たまご：まだ何も分からない。様子見の時間。',chart:[[5,5.4,5.8,4.6],[5.4,5.1,5.7,4.8]],neck:null},
  {id:'smallBull',name:'小陽線',stage:1,route:'bull',pol:1,sign:'buy',desc:'ちいさくても前向き。',meaning:'小陽線：買いが少し勝った形。勢いはまだ弱い。',chart:[[4,5,5.5,3.6],[5,6,6.5,4.7]],neck:null},
  {id:'smallBear',name:'小陰線',stage:1,route:'bear',pol:-1,sign:'sell',desc:'生まれたてから反省中。',meaning:'小陰線：売りが少し勝った形。勢いはまだ弱い。',chart:[[6,5,6.4,4.6],[5,4,5.3,3.6]],neck:null},
- {id:'bigBull',name:'大陽線',stage:2,route:'bull',pol:1,sign:'buy',desc:'勢いがすごい。',meaning:'大陽線：買いが圧倒した形。上昇の勢いが強い。',chart:[[3,4,4.4,2.7],[4,7.6,8,3.8]],neck:null},
- {id:'bigBear',name:'大陰線',stage:2,route:'bear',pol:-1,sign:'sell',desc:'落ち方がプロ級。',meaning:'大陰線：売りが圧倒した形。下落の勢いが強い。',chart:[[7,6,7.3,5.7],[6,2.6,6.2,2.2]],neck:null},
- {id:'doji',name:'十字線',stage:2,route:'balance',pol:0,sign:'neutral',desc:'迷いが形になった。',meaning:'十字線：買いと売りが互角。方向転換の前触れにもなる。',chart:[[5,5.1,7,3.1],[5.1,5,6.8,3.3]],neck:null},
- {id:'lowerWick',name:'下ヒゲ',stage:2,route:'recovery',pol:1,sign:'buy',desc:'底から這い上がった証。',meaning:'下ヒゲ：大きく売られたが買い戻された形。底打ちのサイン。',chart:[[6,5,6.4,4.7],[5.6,6.1,6.5,2.2]],neck:null},
+ {id:'bigBull',name:'大陽線',stage:2,route:'bull',pol:1,sign:'buy',desc:'勢いがすごい。',meaning:'大陽線：買いが圧倒した形。上昇の勢いが強い。',chart:[[3.2,7.6,8,2.9]],neck:null},
+ {id:'bigBear',name:'大陰線',stage:2,route:'bear',pol:-1,sign:'sell',desc:'落ち方がプロ級。',meaning:'大陰線：売りが圧倒した形。下落の勢いが強い。',chart:[[7.2,2.6,7.5,2.2]],neck:null},
+ {id:'doji',name:'十字線',stage:2,route:'balance',pol:0,sign:'neutral',desc:'迷いが形になった。',meaning:'十字線：買いと売りが互角。方向転換の前触れにもなる。',chart:[[5,5.1,7.2,3]],neck:null},
+ {id:'lowerWick',name:'下ヒゲ',stage:2,route:'recovery',pol:1,sign:'buy',desc:'底から這い上がった証。',meaning:'下ヒゲ：大きく売られたが買い戻された形。底打ちのサイン。',chart:[[5.6,6.1,6.5,2.2]],neck:null},
  {id:'engulfBull',name:'包み足（陽の包み）',stage:3,route:'bull',pol:1,sign:'buy',desc:'昨日の陰線を丸ごと包んだ。',meaning:'陽の包み足：前の陰線を包む大陽線。買いが逆転したサイン。',chart:[[6.4,4.6,6.7,4.3],[4.2,6.9,7.2,4]],neck:6.4},
  {id:'engulfBear',name:'包み足（陰の包み）',stage:3,route:'bear',pol:-1,sign:'sell',desc:'昨日の陽線を丸ごと包んだ。',meaning:'陰の包み足：前の陽線を包む大陰線。売りが逆転したサイン。',chart:[[3.6,5.4,5.7,3.3],[5.8,3.1,6,2.8]],neck:3.6},
  {id:'morningStar',name:'明けの明星',stage:4,route:'bull',pol:1,sign:'buy',desc:'夜明けの一番星。',meaning:'明けの明星：大陰線→小さな足→大陽線。底打ちのサイン。',chart:[[7.5,4.5,7.8,4.2],[4.1,4.4,4.8,3.7],[4.6,7.4,7.7,4.3]],neck:6},
@@ -315,7 +321,7 @@ function routeScores(s){
   // バランスは両方をあげた割合で判定
   const balance=(total>=2&&ratio>=0.3&&ratio<=0.7)?4.2-Math.abs(ratio-0.5)*4:(total===0?1.2:0.4);
   // 回復は「治療したかどうか」で判定（エサ数に埋もれない）
-  const recovery=(c.cured||0)>=1?5.6+Math.min(1.2,((c.cured||0)-1)*0.6):((c.sick||0)>=1?1.6:0);
+  const recovery=(c.cured||0)>=1?9.2+Math.min(1.2,((c.cured||0)-1)*0.6):((c.sick||0)>=1?1.6:0); // 治療したらエサが多くても回復系になれる
   return{bull,bear,balance,recovery};}
 function decideRoute(s){const sc=routeScores(s);let best='balance',bv=-1e9;for(const k in sc)if(sc[k]>bv){bv=sc[k];best=k;}return best;}
 function legendEligible(s){
@@ -334,10 +340,11 @@ const LINES={
  tapBull:['なに？遊ぶ？','えへへ、くすぐったい','今日も元気だよ！'],
  tapBear:['…なに','ほっといて…いや、遊んで','ため息しか出ない']};
 const INVESTOR_LINES={takane:'ここが底だ！',panic:'ここが底だ！…たぶん',lever:'レバ100倍だー！！'};
-const INVESTOR_CHATTER={
- takane:['ここが底だ！','押し目だ！買い増しだ！','含み損は気のせい！','明日は爆上げ確定！'],
- panic:['ここが底だ！…たぶん','売ったら上がるんだよな…','損切り？知らない子ですね','あと少しで戻るはず…'],
- lever:['レバ100倍だー！！','一撃で億る！','ロスカット？何それ','ここが底だ！全力買い！']};
+const INVESTOR_CHATTER={ // 食べられる瞬間まで「ここが底だ！」を繰り返す（気づかない）
+ takane:['ここが底だ！','ここが底だ！買い増しだ！','ここが底だ！含み損は気のせい！'],
+ panic:['ここが底だ！','ここが底だ！…たぶん底だ！','ここが底だ！あと少しで戻る！'],
+ lever:['ここが底だ！レバ100倍だー！！','ここが底だ！全力買い！','ここが底だ！一撃で億る！']};
+const PANIC_FLEE_LINES=['うわあ、暴落だ！','スマホが真っ赤だー！','底が抜けたー！逃げろー！','うわああ！まだ下がる！'];
 
 /* ========= 状態 ========= */
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -441,20 +448,36 @@ const SE={
    差し替え用ファイル: ./se/scream-1.mp3 ./se/scream-2.mp3 ./se/scream-3.mp3 ./se/chew.mp3 ./se/gulp.mp3 */
 const EAT_SE_FILES={scream:['./se/scream-1.mp3','./se/scream-2.mp3','./se/scream-3.mp3'],chew:'./se/chew.mp3',gulp:'./se/gulp.mp3'};
 const eatSeCache={};
+let eatSeGen=0;const playingEatAudios=new Set();
+function stopEatAudio(){eatSeGen++;for(const a of playingEatAudios){try{a.pause();a.currentTime=0;}catch(e){}}playingEatAudios.clear();}
 function playEatFile(path,fallback){
   if(!S.sound)return;
+  const gen=eatSeGen;
   try{
     let a=eatSeCache[path];
     if(!a){a=new Audio(path);a.preload='auto';eatSeCache[path]=a;}
-    a.currentTime=0;
+    a.currentTime=0;playingEatAudios.add(a);
+    a.onended=()=>playingEatAudios.delete(a);
     const pr=a.play();
-    if(pr&&pr.catch)pr.catch(()=>fallback());
-  }catch(e){fallback();}
+    if(pr&&pr.catch)pr.catch(()=>{playingEatAudios.delete(a);if(S.sound&&gen===eatSeGen)fallback();});
+  }catch(e){if(S.sound&&gen===eatSeGen)fallback();}
+}
+let mangaTimer=null;
+function showManga(text,color){
+  const el=document.getElementById('mangaText');if(!el)return;
+  el.textContent=text;el.style.color=color||'#fff';
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  if(mangaTimer)clearTimeout(mangaTimer);
+  mangaTimer=setTimeout(()=>el.classList.remove('show'),950);
 }
 function synthScream(){tone(rand(850,1050),0,0.34,'sawtooth',0.14,rand(320,430));noise(0,0.2,0.1,1800,1);}
 function synthChew(){for(let i=0;i<4;i++){noise(i*0.16,0.11,0.2,650,0.9);tone(190,i*0.16,0.09,'square',0.07,120);}}
 function synthGulp(){tone(520,0,0.22,'sine',0.16,150);tone(300,0.16,0.18,'sine',0.12,110);}
 function playEatSE(stage){
+  // 音声ファイルが無い間も漫画風の文字でタイミングが伝わるようにする
+  if(stage==='scream')showManga('ぎゃー！','#ff8a80');
+  else if(stage==='chew')showManga('ボリボリ','#ffe082');
+  else if(stage==='gulp')showManga('ゴクン','#82b1ff');
   if(!S.sound)return;
   if(stage==='scream')playEatFile(pick(EAT_SE_FILES.scream),synthScream);
   else if(stage==='chew')playEatFile(EAT_SE_FILES.chew,synthChew);
@@ -631,6 +654,7 @@ function addLimbs(g,halfW,armY,color,legSpread=0.24){
   armL.rotation.z=0.55;armR.rotation.z=-0.55;
   const legL=limb(g,-legSpread,0.34,0,DARK,0.3,0.1),legR=limb(g,legSpread,0.34,0,DARK,0.3,0.1);
   for(const leg of[legL,legR]){const f=box(leg,0.24,0.11,0.36,0x37474f,0,-0.32,0.07,0.06);}
+  for(const l of[armL,armR,legL,legR])l.userData.basePos=l.position.clone();
   return{armL,armR,legL,legR};
 }
 /* ローソク1本：底がy=0 */
@@ -644,7 +668,13 @@ function candleUnit(parent,x,w,h,d,color,wickTop=0.3,wickBot=0.22,baseY=0.34){
 }
 function buildForm(formId){
   const g=new THREE.Group();let face=null,limbs=null,height=1.6,overWick=null;
-  const putFace=(x,y,z,size)=>{face=makeFace(size);face.position.set(x,y,z);g.add(face);return face;};
+  let mouth=null;
+  const putFace=(x,y,z,size)=>{face=makeFace(size);face.position.set(x,y,z);g.add(face);
+    mouth=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,18,12),new THREE.MeshBasicMaterial({color:0x57182b}));
+    mouth.position.set(x,y-size*0.3,z+0.015);mouth.scale.set(0.01,0.01,0.25);mouth.renderOrder=4;g.add(mouth);
+    const tongue=new THREE.Mesh(new THREE.SphereGeometry(size*0.17,14,10),new THREE.MeshBasicMaterial({color:0xff7d9c}));
+    tongue.position.set(0,-size*0.1,0.03);tongue.scale.set(1,0.55,0.4);mouth.add(tongue);
+    return face;};
   if(formId==='egg'){
     const tex=canvasTex(256,256,(c,w,h)=>{c.fillStyle='#fff6e3';c.fillRect(0,0,w,h);for(let i=0;i<26;i++){c.fillStyle=i%2?'rgba(229,57,53,.38)':'rgba(37,99,235,.38)';c.beginPath();c.ellipse(rand(0,w),rand(0,h),rand(7,20),rand(6,15),rand(0,3),0,Math.PI*2);c.fill();}c.strokeStyle='rgba(120,90,40,.5)';c.lineWidth=3;for(let i=0;i<5;i++){c.beginPath();c.moveTo(rand(0,w),rand(0,h));c.lineTo(rand(0,w),rand(0,h));c.stroke();}});
     const egg=new THREE.Mesh(new THREE.SphereGeometry(0.78,32,24),new THREE.MeshToonMaterial({map:tex,gradientMap:gradTex}));
@@ -782,7 +812,7 @@ function buildForm(formId){
     limbs=addLimbs(g,1.55,1.0,TEAL,0.4);height=2.55;
   }
   g.traverse(m=>{if(m.isMesh)m.castShadow=true;});
-  return{group:g,face,limbs,height,overWick};
+  return{group:g,face,limbs,height,overWick,mouth};
 }
 
 /* ========= ペット本体 ========= */
@@ -807,7 +837,7 @@ function squashKick(v){squashV+=v;}
 const particles=[];
 const particleMats={};
 function spawnParticles(pos,kind,n=14,spread=1,targetScene=null){
-  const conf={heart:{c:0xff5d8f,s:0.1},yen:{c:0xffd54a,s:0.09},star:{c:0xffe082,s:0.1},stink:{c:0x8bc34a,s:0.16},splash:{c:0x4fc3f7,s:0.12},shell:{c:0xfff6e3,s:0.16},zzz:{c:0xb3e5fc,s:0.15}}[kind]||{c:0xffffff,s:0.12};
+  const conf={heart:{c:0xff5d8f,s:0.1},yen:{c:0xffd54a,s:0.09},star:{c:0xffe082,s:0.1},stink:{c:0x8bc34a,s:0.16},splash:{c:0x4fc3f7,s:0.12},shell:{c:0xfff6e3,s:0.16},zzz:{c:0xb3e5fc,s:0.15},tear:{c:0x4db8e8,s:0.11}}[kind]||{c:0xffffff,s:0.12};
   for(let i=0;i<n;i++){
     let geo;
     if(kind==='heart')geo=new THREE.SphereGeometry(conf.s,10,8);
@@ -842,6 +872,30 @@ function investorSayHide(){investorBubbleEl.classList.remove('show');}
 
 /* 個人投資家（養分） */
 let investor=null;
+const investorFaceTex={};
+function makeInvestorFace(type){
+  if(!investorFaceTex[type]){
+    investorFaceTex[type]=canvasTex(256,256,(g)=>{
+      g.clearRect(0,0,256,256);g.strokeStyle='#191410';g.fillStyle='#191410';g.lineWidth=10;g.lineCap='round';
+      // スマホを凝視する寄り目（下向き）
+      for(const cx of[86,170]){
+        g.beginPath();g.ellipse(cx,102,24,28,0,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.stroke();
+        g.beginPath();g.ellipse(cx+(cx<128?7:-7),118,10,13,0,0,Math.PI*2);g.fillStyle='#191410';g.fill();
+      }
+      g.beginPath();g.moveTo(56,58);g.lineTo(110,46);g.moveTo(200,58);g.lineTo(146,46);g.stroke();
+      // ニヤニヤの歯見せ笑い
+      g.beginPath();g.moveTo(66,158);g.quadraticCurveTo(128,226,190,158);g.quadraticCurveTo(128,184,66,158);g.closePath();
+      g.fillStyle='#fff';g.fill();g.stroke();
+      g.lineWidth=5;for(let i=1;i<5;i++){const x=66+i*25;g.beginPath();g.moveTo(x,168+Math.sin(i/5*Math.PI)*16);g.lineTo(x,186+Math.sin(i/5*Math.PI)*14);g.stroke();}
+      g.fillStyle='rgba(255,120,150,.55)';
+      g.beginPath();g.ellipse(42,152,24,13,0.3,0,Math.PI*2);g.ellipse(214,152,24,13,-0.3,0,Math.PI*2);g.fill();
+      if(type==='lever'){g.fillStyle='#e8355f';g.font='900 40px sans-serif';g.fillText('¥',206,58);}
+    });
+  }
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(0.6,0.6),
+    new THREE.MeshBasicMaterial({map:investorFaceTex[type],transparent:true,depthWrite:false}));
+  m.renderOrder=3;return m;
+}
 function buildInvestor(type){
   const g=new THREE.Group();
   const suit=type==='lever'?0xb71c1c:(type==='takane'?0x1a3a5c:0x37474f);
@@ -849,10 +903,12 @@ function buildInvestor(type){
   box(g,0.14,0.5,0.05,type==='lever'?0xffd54a:0xe53935,0,0.82,0.2,0.05);
   sph(g,0.3,0xffcc9e,0,1.42,0);
   const hair=sph(g,0.31,0x2b2118,0,1.52,-0.03);hair.scale.set(1,0.72,1);
-  const face=makeFace(0.52);face.position.set(0,1.4,0.29);face.userData.setExpr(type==='lever'?'love':'happy'); // 食べられることに気づかずニヤニヤg.add(face);
+  const face=makeInvestorFace(type);face.position.set(0,1.4,0.3);g.add(face); // スマホを見てニヤニヤ（気づいてない）
   const armL=limb(g,-0.32,1.05,0,suit,0.42,0.08),armR=limb(g,0.32,1.05,0,suit,0.42,0.08);
   armL.rotation.z=0.35;armR.rotation.z=-1.15;armR.rotation.x=-0.7;
-  box(armR,0.2,0.34,0.05,0x111111,0,-0.5,0.12,0.05);
+  const phone=box(armR,0.27,0.46,0.06,0x111111,0,-0.52,0.16,0.05);
+  const pscr=box(armR,0.22,0.4,0.02,type==='panic'?0x42a5f5:0xff5252,0,-0.52,0.2,0.02);
+  pscr.material=new THREE.MeshBasicMaterial({color:type==='panic'?0x42a5f5:0xff5252});
   const legL=limb(g,-0.15,0.44,0,0x263238,0.36,0.09),legR=limb(g,0.15,0.44,0,0x263238,0.36,0.09);
   if(type==='lever'){const lev=box(g,0.16,0.85,0.16,0xffd54a,0.55,0.75,0.2,0.04);lev.rotation.z=-0.5;sph(g,0.17,0xe53935,0.78,1.12,0.2,0.04);}
   g.scale.setScalar(0.92);
@@ -866,19 +922,23 @@ function feedInvestor(type){
     S.leverReady=false;S.leverNextDrawAt=Date.now()+dur(TIME.LEVER_DRAW_MS);}
   if(typeof cancelIdleAction==='function')cancelIdleAction();
   investor=buildInvestor(type);
-  const a=rand(0,Math.PI*2);
-  investor.group.position.set(Math.cos(a)*4.1,0,Math.sin(a)*4.1);
+  // カメラ側から顔とスマホが見える位置・角度で登場する
+  const a=camAz+rand(-0.42,0.42);
+  investor.group.position.set(Math.sin(a)*3.1,0,Math.cos(a)*3.1);
+  investor.group.rotation.y=camAz; // 最初はカメラの方を向く
+  investor.state='arrive';investor.arriveT=0;
   investor.escape=Math.random()<0.18;           // たまに損切りして逃げる
-  investor.escapeAt=rand(1.0,1.9);
+  investor.escapeAt=rand(1.6,2.6);
   investor.chatterT=0;investor.chatterI=0;
   investor.fleeAngle=rand(0,Math.PI*2);
   scene.add(investor.group);
-  investorSay(INVESTOR_LINES[type]);setExpr('hungry',2);
+  investorSay('ここが底だ！');setExpr('hungry',2);
   return true;
 }
 const spitAnims=[];
 function spitPhone(){
-  const g=new THREE.Group();
+  showManga('ペッ！','#ffffff');
+  const g=new THREE.Group();g.scale.setScalar(1.9);
   box(g,0.2,0.36,0.05,0x111111,0,0,0,0.05);
   const scr=box(g,0.16,0.3,0.02,0x82b1ff,0,0,0.035,0.02);scr.material=new THREE.MeshBasicMaterial({color:0x82b1ff});
   const dir=new THREE.Vector3(Math.sin(petYaw),0,Math.cos(petYaw));
@@ -890,22 +950,31 @@ function updateSpit(dt){
   for(let i=spitAnims.length-1;i>=0;i--){const a=spitAnims[i];a.t+=dt;
     a.vy-=7.5*dt;a.g.position.x+=a.vx*dt;a.g.position.y+=a.vy*dt;a.g.position.z+=a.vz*dt;
     a.g.rotation.x+=a.spin*dt;a.g.rotation.z+=a.spin*0.6*dt;
-    if(a.g.position.y<0.1){a.g.position.y=0.1;a.vy*=-0.35;a.vx*=0.6;a.vz*=0.6;}
-    if(a.t>2.4){scene.remove(a.g);disposeGroup(a.g);spitAnims.splice(i,1);}
+    if(a.g.position.y<0.12){a.g.position.y=0.12;
+      if(Math.abs(a.vy)>0.8){a.vy*=-0.35;a.vx*=0.6;a.vz*=0.6;}
+      else{a.vy=0;a.vx*=0.8;a.vz*=0.8;a.spin*=0.7;a.g.rotation.x+=(Math.PI/2-a.g.rotation.x)*Math.min(1,dt*6);} // 地面にしばらく残る
+    }
+    if(a.t>4.6){scene.remove(a.g);disposeGroup(a.g);spitAnims.splice(i,1);}
   }
 }
 function recordEaten(type){
   S.totalEaten=(S.totalEaten||0)+1;
   const today=new Date().toDateString();
-  if(!S.todayEaten||S.todayEaten.date!==today)S.todayEaten={date:today,items:[]};
-  S.todayEaten.items.push({type,hue:Math.floor(rand(0,360)),face:Math.floor(rand(0,3))});
+  if(!S.todayEaten||S.todayEaten.date!==today)S.todayEaten={date:today,items:[],count:0};
+  if(typeof S.todayEaten.count!=='number')S.todayEaten.count=S.todayEaten.items.length;
+  S.todayEaten.count++; // 合計人数は表示する顔の数（最大80）と分けて数える
+  S.todayEaten.items.push({type,hue:Math.floor(rand(0,360)),skin:Math.floor(rand(0,4)),
+    hair:Math.floor(rand(0,5)),hairHue:Math.floor(rand(0,360)),face:Math.floor(rand(0,4))});
   if(S.todayEaten.items.length>80)S.todayEaten.items.shift();
 }
+const eatTimers=[];
+function scheduleEat(fn,ms){const id=setTimeout(()=>{const i=eatTimers.indexOf(id);if(i>=0)eatTimers.splice(i,1);fn();},ms);eatTimers.push(id);return id;}
+function cancelEatTimers(){for(const id of eatTimers)clearTimeout(id);eatTimers.length=0;}
 function finishEating(type){
   S.counts.feeds++;S.stageCounts.feeds++;
   recordEaten(type);
-  playEatSE('chew');setTimeout(()=>playEatSE('gulp'),620);
-  setTimeout(()=>{spitPhone();say('ペッ！…ごちそうさま',2.2);},780);
+  playEatSE('chew');scheduleEat(()=>playEatSE('gulp'),620);
+  scheduleEat(()=>{spitPhone();say('ペッ！…ごちそうさま',2.2);},780);
   let gain=34,moodGain=9;
   if(type==='takane'){S.counts.takane++;S.stageCounts.takane++;S.pol=clamp(S.pol+0.34,-1,1);}
   if(type==='panic'){S.counts.panic++;S.stageCounts.panic++;S.pol=clamp(S.pol-0.34,-1,1);moodGain=5;}
@@ -926,91 +995,113 @@ function finishEating(type){
   if(Math.random()<0.55)S.nextPoopAt=Math.min(S.nextPoopAt,Date.now()+dur(rand(70000,130000)));
   save();updateHUD();
 }
+let mouthOpen=0,regretT=0;
+function toastHide(){toastEl.classList.remove('show');toastTimer=0;}
 function updateInvestor(dt){
   if(!investor)return;
   const g=investor.group;investor.t+=dt;investor.phase+=dt*11;
   const swing=Math.sin(investor.phase)*0.75;
-  investor.legL.rotation.x=swing;investor.legR.rotation.x=-swing;
-  investor.armL.rotation.x=-swing*0.8;
-  // 食べられる瞬間までスマホを見てニヤニヤ言い続ける
-  if(investor.state!=='eaten'&&investor.state!=='escape'){
+  const walking=['walk','flee'].includes(investor.state);
+  investor.legL.rotation.x=walking?swing:0;investor.legR.rotation.x=walking?-swing:0;
+  investor.armL.rotation.x=walking?-swing*0.8:Math.sin(investor.phase*0.5)*0.15;
+  // 食べられる瞬間までスマホを見て「ここが底だ！」を繰り返す（気づかない）
+  if(!['eaten','escape'].includes(investor.state)){
     investor.chatterT-=dt;
     if(investor.chatterT<=0){investor.chatterT=1.15;
-      const lines=INVESTOR_CHATTER[investor.type];
-      investorSay(lines[investor.chatterI++%lines.length]);}
+      if(investor.state==='flee')investorSay(pick(PANIC_FLEE_LINES));
+      else{const lines=INVESTOR_CHATTER[investor.type];
+        investorSay(lines[investor.chatterI++%lines.length]);}}
   }
   const toPet=petPos.clone().sub(g.position);toPet.y=0;const dist=toPet.length();
   const startEaten=()=>{
-    investor.state='eaten';investor.t=0;investorSayHide();
-    playEatSE('scream');setExpr('surprise',0.5);squashKick(2.4);
+    investor.state='eaten';investor.t=0;investorSayHide();toastHide();
+    playEatSE('scream');setExpr('hungry',0.9);squashKick(2.4);mouthOpen=1;
   };
   if(investor.escape&&investor.state==='walk'&&investor.t>investor.escapeAt){
-    investor.state='escape';investor.t=0;
+    investor.state='escape';investor.t=0;toastHide();
     investorSay('損切りだー！！');
-    // パラシュート
-    const chute=cone(g,0.85,0.5,pick([0xffd54a,0xff6b9d,0x4fc3f7]),0,2.35,0,18);
-    chute.rotation.x=Math.PI;
+    const chute=cone(g,0.62,0.42,pick([0xffd54a,0xff6b9d,0x4fc3f7]),0,2.45,0,18);
+    chute.rotation.x=Math.PI;chute.position.y=2.15;
     investor.chute=chute;
     say('あっ！逃げた…！',2.4);setExpr('sad',2.2);
   }
+  if(investor.state==='arrive'){
+    // 最初に1秒ほど立ち止まって、カメラ側を向きスマホを見ながら言う
+    investor.arriveT+=dt;
+    g.position.y=Math.abs(Math.sin(investor.phase*0.45))*0.05;
+    let dy=camAz-g.rotation.y;while(dy>Math.PI)dy-=Math.PI*2;while(dy<-Math.PI)dy+=Math.PI*2;
+    g.rotation.y+=dy*Math.min(1,dt*6);
+    petYawGoal=Math.atan2(g.position.x-petPos.x,g.position.z-petPos.z);
+    if(investor.arriveT>=1.05){investor.state='walk';investor.t=0;toastHide();}
+    return;
+  }
   if(investor.state==='escape'){
-    const dir=g.position.clone().sub(petPos);dir.y=0;dir.normalize();
-    g.position.addScaledVector(dir,dt*2.6);
-    g.position.y+=dt*1.5;
+    // 画面内で見える範囲でパラシュート逃走（端で切れない）
+    const dir=g.position.clone().sub(petPos);dir.y=0;
+    if(dir.lengthSq()<0.01)dir.set(Math.sin(camAz),0,Math.cos(camAz));
+    dir.normalize();
+    g.position.addScaledVector(dir,dt*1.15);
+    const rr=Math.hypot(g.position.x,g.position.z);
+    if(rr>3.15){g.position.x*=3.15/rr;g.position.z*=3.15/rr;}
+    g.position.y+=dt*1.25;
     g.rotation.y=Math.atan2(dir.x,dir.z);
-    g.rotation.z=Math.sin(investor.t*5)*0.22;
-    if(investor.t>2.6||g.position.length()>11){
+    g.rotation.z=Math.sin(investor.t*5)*0.25;
+    if(investor.t>2.4){
       scene.remove(g);disposeGroup(g);investor=null;investorSayHide();
-      // 悔しがる：地団駄＋涙
-      squashKick(-3.4);setExpr('sad',2.6);say('くやしい…養分が逃げた',2.6);
-      spawnParticles(petPos.clone().add(new THREE.Vector3(0,pet.height*0.7,0)),'zzz',6,0.5);
+      // 悔しがる：地団駄＋涙（全身の動き）
+      regretT=1.8;squashKick(-3.4);setExpr('sad',2.6);say('くやしい…養分が逃げた',2.6);
+      spawnParticles(petPos.clone().add(new THREE.Vector3(0.35,pet.height*0.72,0.3)),'tear',10,0.35);
+      spawnParticles(petPos.clone().add(new THREE.Vector3(-0.35,pet.height*0.72,0.3)),'tear',10,0.35);
       toast('養分に損切りされた…（食べた数に入らない）');
     }
     return;
   }
-  if(investor.type==='panic'&&investor.state==='walk'&&dist<2.6){
-    investor.state='flee';investor.t=0;
-    investorSay('うわああ！底だと思ったのに！');
+  if(investor.type==='panic'&&investor.state==='walk'&&dist<2.7){
+    investor.state='flee';investor.t=0;investor.chatterT=0;
+    investorSay('うわあ、暴落だ！');
   }
   if(investor.state==='flee'){
-    // 狼狽売り養分は逃げ回り、ローソク足が追いかけて捕まえる
-    investor.fleeAngle+=dt*1.7;
-    const tx=Math.cos(investor.fleeAngle)*2.9,tz=Math.sin(investor.fleeAngle)*2.4+0.3;
+    // スマホの暴落を見て逃げ回る（食べられることには気づかない）。2秒前後は追いかける
+    investor.fleeAngle+=dt*1.55;
+    const tx=Math.cos(investor.fleeAngle)*2.85,tz=Math.sin(investor.fleeAngle)*2.35+0.35;
     const target=new THREE.Vector3(tx,0,tz);
     const dir=target.sub(g.position);dir.y=0;
-    if(dir.length()>0.05){dir.normalize();g.position.addScaledVector(dir,dt*2.5);
+    if(dir.length()>0.05){dir.normalize();g.position.addScaledVector(dir,dt*2.45);
       g.rotation.y=Math.atan2(dir.x,dir.z);}
-    g.position.y=Math.abs(Math.sin(investor.phase*1.3))*0.12;
-    // ペットが追いかける
+    g.position.y=Math.abs(Math.sin(investor.phase*1.3))*0.13;
     const chase=g.position.clone().sub(petPos);chase.y=0;
-    if(chase.length()>0.9){chase.normalize();petPos.addScaledVector(chase,dt*2.9);
+    if(chase.length()>0.95){chase.normalize();petPos.addScaledVector(chase,dt*2.55);
       petYawGoal=Math.atan2(chase.x,chase.z);hopPhase+=dt*13;}
-    if(investor.t>2.9||dist<0.95)startEaten();
+    if(investor.t>2.35&&(dist<1.25||investor.t>3.4))startEaten();
     return;
   }
   if(investor.state==='walk'){
     const dir=toPet.clone().normalize();
-    const speed=investor.type==='lever'?2.3:1.65;
+    const speed=investor.type==='lever'?2.15:1.55;
     g.position.addScaledVector(dir,dt*speed);
     g.position.y=Math.abs(Math.sin(investor.phase))*0.07;
     g.rotation.y=Math.atan2(dir.x,dir.z);
     petYawGoal=Math.atan2(-dir.x,-dir.z);
-    if(investor.type==='takane'&&dist<2.0){
+    if(investor.type==='takane'&&dist<2.15){
       investor.state='jump';investor.t=0;
-      investorSay('押し目だー！飛び込むぞー！');
+      investor.jumpFrom=g.position.clone();
+      investorSay('ここが底だ！飛び込むぞー！');
+      setExpr('hungry',1.2);mouthOpen=1; // 大きく口を開けて待つ
     }else if(dist<1.25)startEaten();
   }else if(investor.state==='jump'){
-    // 高値づかみ養分は自分からジャンプして口に飛び込む
-    const k=clamp(investor.t/0.62,0,1);
+    // 高い放物線を描いて口へ飛び込む
+    const k=clamp(investor.t/0.78,0,1);
     const mouth=petPos.clone().add(new THREE.Vector3(0,pet.height*0.6,0));
-    g.position.lerp(mouth,0.16);
-    g.position.y+=Math.sin(k*Math.PI)*0.14;
-    g.rotation.x=-k*1.1;
+    g.position.lerpVectors(investor.jumpFrom,mouth,k);
+    g.position.y+=Math.sin(k*Math.PI)*1.65;
+    g.rotation.x=-k*2.2;
+    mouthOpen=1;
     if(k>=1)startEaten();
   }else if(investor.state==='eaten'){
     const k=clamp(investor.t/0.55,0,1);
     g.position.lerp(petPos.clone().add(new THREE.Vector3(0,pet.height*0.55,0)),k*0.35);
     g.scale.setScalar(0.92*(1-k*0.92));g.rotation.y+=dt*14;
+    mouthOpen=Math.max(0,1-k*1.4);
     if(k>=1){const type=investor.type;scene.remove(g);disposeGroup(g);investor=null;finishEating(type);}
   }
 }
@@ -1096,16 +1187,22 @@ let lastEvolved=null;
 function fitCameraToPet(){
   const bb=new THREE.Box3().setFromObject(pet.group);
   const size=bb.getSize(new THREE.Vector3()),center=bb.getCenter(new THREE.Vector3());
-  // HUD（上）と進化カード（下）の間に全身が収まるよう、使える高さの割合で距離を決める
-  const hudH=innerWidth<=420?118:132;
-  const cardH=innerHeight<=620?218:(innerWidth<=420?248:268);
-  const avail=Math.max(0.34,(innerHeight-hudH-cardH)/innerHeight);
+  // HUDと進化カードの実際のサイズを使って、その間に全身が収まるよう配置する
+  const hudEl=document.getElementById('hud');
+  const cardEl=document.getElementById('evoCard');
+  const hudBottom=hudEl?hudEl.getBoundingClientRect().bottom:120;
+  const cardRect=cardEl?cardEl.getBoundingClientRect():null;
+  const cardTop=(cardRect&&cardRect.height>0)?cardRect.top:innerHeight-250;
+  const availTop=hudBottom+8,availBottom=cardTop-8;
+  const availPx=Math.max(120,availBottom-availTop);
+  const avail=availPx/innerHeight;
   const vfov=camera.fov*Math.PI/180,hfov=2*Math.atan(Math.tan(vfov/2)*camera.aspect);
-  const distH=(size.y/2+0.4)/(Math.tan(vfov/2)*avail);
+  const distH=(size.y/2+0.35)/(Math.tan(vfov/2)*avail);
   const distW=(size.x/2+0.5)/Math.tan(hfov/2);
-  camDistGoal=clamp(Math.max(distH,distW,innerHeight<=620?12.5:9.4),9.4,24);camDist=camDistGoal;
-  // カード分だけキャラを画面上寄りに：注視点を下げる
-  const shiftWorld=(cardH-hudH)/2/innerHeight*2*camDist*Math.tan(vfov/2);
+  camDistGoal=clamp(Math.max(distH,distW,9.4),9.4,26);camDist=camDistGoal;
+  // 使える領域の中心にキャラ中心が来るよう注視点をずらす
+  const availCenterY=(availTop+availBottom)/2;
+  const shiftWorld=(innerHeight/2-availCenterY)/innerHeight*2*camDist*Math.tan(vfov/2);
   camTarget.set(petPos.x,center.y-shiftWorld,petPos.z);
   petYawGoal=camAz;petYaw=camAz;petRoot.rotation.y=camAz;
 }
@@ -1126,6 +1223,7 @@ function closeEvoBanner(){
 document.getElementById('evoClose').addEventListener('click',()=>{audio();SE.tap();closeEvoBanner();});
 function evolve(forceRoute=null){
   if(S.form==='egg'||evoAnim)return false;
+  cancelEatTimers();
   cancelIdleAction();
   const stage=FORMS[S.form].stage;
   if(stage>=7){toast('もう伝説だよ');return false;}
@@ -1133,7 +1231,7 @@ function evolve(forceRoute=null){
   if(stage===6&&!forceRoute){
     const next=applyEvolutionAt(Date.now());
     if(!next){toast('伝説にはまだ届かなかった…完全体のまま育てよう');save();updateHUD();return false;}
-    setPetForm(S.form);fitCameraToPet();showEvoBanner(S.form);SE.evolve();save();updateHUD();return true;
+    setPetForm(S.form);showEvoBanner(S.form);fitCameraToPet();SE.evolve();save();updateHUD();return true;
   }
   const route=forceRoute||decideRoute(S);
   const next=EVO_TABLE[route][stage+1];
@@ -1157,7 +1255,7 @@ function updateEvo(dt){
     applyEvolutionAt(Date.now(),evoAnim.route);
     S.hunger=clamp(S.hunger+18,0,100);S.mood=clamp(S.mood+16,0,100);
     setPetForm(S.form);setExpr('happy',3);squashKick(-3);
-    fitCameraToPet();showEvoBanner(S.form);
+    showEvoBanner(S.form);fitCameraToPet();
     spawnParticles(petPos.clone().add(new THREE.Vector3(0,pet.height*0.8,0)),'heart',18);
     save();updateHUD();
   }
@@ -1229,118 +1327,212 @@ function cancelIdleAction(){
   if(!idleAction)return;
   if(idleAction.prop){scene.remove(idleAction.prop);disposeGroup(idleAction.prop);}
   idleAction=null;
-  if(pet){pet.group.rotation.set(0,0,0);}
-  petRoot.rotation.z=0;
+  if(pet){pet.group.rotation.set(0,0,0);
+    if(pet.limbs)for(const l of Object.values(pet.limbs))if(l.userData.basePos)l.position.copy(l.userData.basePos);}
+  petRoot.rotation.z=0;petRoot.position.y=0;
 }
-function startIdleAction(){
+function startIdleAction(forceId=null){
   const stage=FORMS[S.form].stage,night=isNight();
   let pool=IDLE_ACTIONS.filter(a=>stage>=a.minStage&&!!a.night===night&&a.id!==lastIdleId);
-  if(!pool.length)return false;
-  const def=pick(pool);lastIdleId=def.id;
-  idleAction={id:def.id,t:0,dur:def.dur,prop:null,said:false,startPos:petPos.clone(),angle:rand(0,Math.PI*2)};
+  if(!pool.length)pool=IDLE_ACTIONS.filter(a=>stage>=a.minStage&&!!a.night===night); // 候補が1つ/空なら同じ行動も可
+  if(!pool.length&&!forceId)return false;
+  const def=forceId?(IDLE_ACTIONS.find(a=>a.id===forceId)||pool[0]):pick(pool);
+  if(!def)return false;
+  lastIdleId=def.id;
+  idleAction={id:def.id,t:0,dur:def.dur,prop:null,said:false,startPos:petPos.clone(),angle:rand(0,Math.PI*2),phase:0};
+  const a=idleAction;
+  if(def.id==='phoneWalk'){
+    // 実際に島の端まで歩く（カメラ側の端で見えるように）
+    const ang=camAz+rand(-0.7,0.7);
+    a.edge=new THREE.Vector3(Math.sin(ang)*3.95,0,Math.cos(ang)*3.95);
+    a.dur=6.5;
+    const g=new THREE.Group();scene.add(g);
+    box(g,0.3,0.52,0.06,0x111111,0,0,0,0.05);
+    const scr=box(g,0.25,0.45,0.02,0x82b1ff,0,0,0.04,0.02);scr.material=new THREE.MeshBasicMaterial({color:0x82b1ff});
+    a.prop=g;
+  }
   if(def.id==='dumbbell'){
-    const g=new THREE.Group();g.position.copy(petPos).add(new THREE.Vector3(0.85,0,0.35));scene.add(g);
-    cyl(g,0.06,0.06,0.85,DARK,0,0.28,0,10,0.06).rotation.z=Math.PI/2;
-    box(g,0.24,0.56,0.56,0x37474f,-0.48,0.28,0);box(g,0.24,0.56,0.56,0x37474f,0.48,0.28,0);
-    idleAction.prop=g;
+    const g=new THREE.Group();scene.add(g);
+    const bar=cyl(g,0.07,0.07,1.15,DARK,0,0,0,10,0.06);bar.rotation.z=Math.PI/2;
+    box(g,0.3,0.72,0.72,0x37474f,-0.62,0,0);box(g,0.3,0.72,0.72,0x37474f,0.62,0,0);
+    box(g,0.2,0.52,0.52,0x546e7a,-0.42,0,0);box(g,0.2,0.52,0.52,0x546e7a,0.42,0,0);
+    a.prop=g;a.dur=4.6;
   }
   if(def.id==='windowHole'){
+    const bb=new THREE.Box3().setFromObject(pet.group);
+    const w=Math.max(0.95,(bb.max.x-bb.min.x)*0.62);
     const g=new THREE.Group();g.position.copy(petPos);scene.add(g);
-    const hole=new THREE.Mesh(new THREE.CircleGeometry(0.85,28),new THREE.MeshBasicMaterial({color:0x14100d}));
-    hole.rotation.x=-Math.PI/2;hole.position.y=0.03;g.add(hole);
-    const rim3=new THREE.Mesh(new THREE.TorusGeometry(0.85,0.09,10,32),toon(0xffd54a));
-    rim3.rotation.x=Math.PI/2;rim3.position.y=0.05;g.add(rim3);
-    idleAction.prop=g;
+    const hole=new THREE.Mesh(new THREE.CircleGeometry(w,30),new THREE.MeshBasicMaterial({color:0x14100d}));
+    hole.rotation.x=-Math.PI/2;hole.position.y=0.035;g.add(hole);
+    const rim3=new THREE.Mesh(new THREE.TorusGeometry(w,0.11,10,36),toon(0xffd54a));
+    rim3.rotation.x=Math.PI/2;rim3.position.y=0.06;g.add(rim3);
+    // 穴の内壁（落ちた感）
+    const wall=new THREE.Mesh(new THREE.CylinderGeometry(w,w*0.82,1.5,30,1,true),
+      new THREE.MeshBasicMaterial({color:0x2a1d12,side:THREE.BackSide}));
+    wall.position.y=-0.72;g.add(wall);
+    a.prop=g;a.holeR=w;a.dur=5.0;
   }
-  if(def.id==='phoneWalk'){
-    const g=new THREE.Group();scene.add(g);
-    box(g,0.22,0.4,0.05,0x111111,0,0,0,0.05);
-    const scr=box(g,0.18,0.34,0.02,0x82b1ff,0,0,0.035,0.02);scr.material=new THREE.MeshBasicMaterial({color:0x82b1ff});
-    idleAction.prop=g;
-  }
+  if(def.id==='skipSit'&&petPolarity()<0)a.dur=5.2;
+  if(def.id==='board')a.dur=4.0;
+  if(def.id==='gachihold')a.dur=4.8;
   return true;
 }
 function updateIdleAction(dt,t){
   if(!idleAction||!pet)return;
   const a=idleAction;a.t+=dt;const k=clamp(a.t/a.dur,0,1);
   const limbs=pet.limbs;
+  const fwd=new THREE.Vector3(Math.sin(petYaw),0,Math.cos(petYaw));
   if(a.id==='board'){
-    petYawGoal=Math.PI; // 株価ボード（奥）を向く
-    if(limbs){limbs.armL.rotation.set(-1.15,0,0.9);limbs.armR.rotation.set(-1.15,0,-0.9);} // 腕組み
-    if(k>0.72&&!a.said){a.said=true;say('うおっ！動いた！',2);setExpr('surprise',1.4);squashKick(-3.6);}
-    if(k>0.72)petRoot.position.y=Math.abs(Math.sin((k-0.72)/0.28*Math.PI))*0.75;
-  }else if(a.id==='phoneWalk'){
-    const dir=new THREE.Vector3(Math.cos(a.angle),0,Math.sin(a.angle));
-    if(k<0.55){petPos.addScaledVector(dir,dt*1.5);petYawGoal=Math.atan2(dir.x,dir.z);
-      petRoot.position.y=Math.abs(Math.sin(t*9))*0.06;}
-    else{
-      if(!a.said){a.said=true;say('うわっ！落ちるとこだった！',2.2);setExpr('surprise',1.6);squashKick(-3);}
-      petPos.addScaledVector(dir,-dt*2.6);petYawGoal=Math.atan2(-dir.x,-dir.z);
-      petRoot.position.y=Math.abs(Math.sin(t*13))*0.14;
+    // 実際の株価ボード（奥 0,-4.6）の方を向く
+    if(k<0.66){
+      petYawGoal=Math.atan2(0-petPos.x,-4.6-petPos.z);
+      if(limbs){limbs.armL.rotation.set(-1.2,0,1.0);limbs.armR.rotation.set(-1.2,0,-1.0);} // 腕組み
+      pet.group.rotation.x=-0.08;
+    }else{
+      if(!a.said){a.said=true;say('うおっ！動いた！',2);setExpr('surprise',1.6);squashKick(-3.8);}
+      petYawGoal=camAz; // カメラ側を向いて驚いた顔を見せる
+      petRoot.position.y=Math.abs(Math.sin((k-0.66)/0.34*Math.PI))*1.0;
+      if(limbs){limbs.armL.rotation.z=2.7;limbs.armR.rotation.z=-2.7;}
     }
-    if(a.prop){const f=new THREE.Vector3(Math.sin(petYaw),0,Math.cos(petYaw));
-      a.prop.position.copy(petPos).add(new THREE.Vector3(0,pet.height*0.55,0)).addScaledVector(f,0.62);
-      a.prop.rotation.y=petYaw;}
-    petPos.x=clamp(petPos.x,-3.9,3.9);petPos.z=clamp(petPos.z,-3.2,3.9);
+  }else if(a.id==='phoneWalk'){
+    if(a.phase===0){ // スマホを見ながら島の端まで歩く
+      const to=a.edge.clone().sub(petPos);to.y=0;const d=to.length();
+      if(d>0.12){const dir=to.normalize();petPos.addScaledVector(dir,Math.min(d,dt*1.65));
+        petYawGoal=Math.atan2(dir.x,dir.z);
+        petRoot.position.y=Math.abs(Math.sin(t*9))*0.07;
+        pet.group.rotation.x=0.34; // スマホを覗き込む前かがみ
+        if(limbs){limbs.legL.rotation.x=Math.sin(t*9)*0.9;limbs.legR.rotation.x=-Math.sin(t*9)*0.9;
+          limbs.armR.rotation.set(-1.15,0,-0.25);limbs.armL.rotation.x=Math.sin(t*9)*0.6;}
+      }else{a.phase=1;a.phaseT=0;}
+    }else if(a.phase===1){ // 足を踏み出しかけてバランスを崩す
+      a.phaseT+=dt;
+      const dir=a.edge.clone().setY(0).normalize();
+      petPos.copy(a.edge).addScaledVector(dir,Math.sin(Math.min(1,a.phaseT/0.55)*Math.PI)*0.34);
+      pet.group.rotation.x=0.55*Math.sin(Math.min(1,a.phaseT/0.55)*Math.PI);
+      pet.group.rotation.z=Math.sin(a.phaseT*15)*0.24;
+      if(limbs){limbs.armL.rotation.z=2.6+Math.sin(a.phaseT*16)*0.5;limbs.armR.rotation.z=-2.6-Math.sin(a.phaseT*16)*0.5;
+        limbs.legR.rotation.x=-1.2;}
+      if(!a.said){a.said=true;say('うわっ！落ちるとこだった！',2.2);setExpr('surprise',1.8);squashKick(-3);}
+      if(a.phaseT>0.95){a.phase=2;}
+    }else{ // あわてて戻る
+      const back=a.startPos.clone().sub(petPos);back.y=0;const d=back.length();
+      pet.group.rotation.z=0;pet.group.rotation.x=0.1;
+      if(d>0.15){const dir=back.normalize();petPos.addScaledVector(dir,Math.min(d,dt*2.9));
+        petYawGoal=Math.atan2(dir.x,dir.z);
+        petRoot.position.y=Math.abs(Math.sin(t*14))*0.16;
+        if(limbs){limbs.legL.rotation.x=Math.sin(t*14)*1.1;limbs.legR.rotation.x=-Math.sin(t*14)*1.1;}}
+      else a.t=a.dur;
+    }
+    if(a.prop){
+      a.prop.position.copy(petPos).add(new THREE.Vector3(0,pet.height*0.52,0)).addScaledVector(fwd,0.72);
+      a.prop.rotation.y=petYaw;a.prop.rotation.x=-0.35;
+    }
   }else if(a.id==='chartMimic'){
     const ph=k*Math.PI*4;
-    petPos.x=a.startPos.x+Math.sin(ph*0.5)*1.15;
-    petPos.z=a.startPos.z+Math.cos(ph*0.5)*0.35;
-    const up=Math.cos(ph)>0;
-    pet.group.scale.y*=1+Math.sin(ph)*0.22;      // 伸び縮みで上昇・下落を真似
-    petRoot.position.y=Math.max(0,Math.sin(ph))*0.4;
+    petPos.x=a.startPos.x+Math.sin(ph*0.5)*1.35;
+    petPos.z=a.startPos.z+Math.cos(ph*0.5)*0.45;
+    pet.group.scale.y*=1+Math.sin(ph)*0.3;
+    petRoot.position.y=Math.max(0,Math.sin(ph))*0.55;
     petYawGoal=camAz;
-    if(!a.said&&k>0.1){a.said=true;say(up?'上昇トレンド！':'下落トレンド…',2.4);}
+    if(limbs){const up=Math.cos(ph)>0;limbs.armL.rotation.z=up?2.6:0.3;limbs.armR.rotation.z=up?-2.6:-0.3;}
+    if(!a.said&&k>0.1){a.said=true;say('上昇トレンド！…下落トレンド…',2.6);}
   }else if(a.id==='gachihold'){
-    pet.group.rotation.x=-Math.min(1,k*3)*1.25;  // 寝転がる
-    petRoot.position.y=0.12;
-    if(limbs){limbs.armL.rotation.z=2.4;limbs.armR.rotation.z=-2.4;}
+    // 横から見て寝転がっていると分かる姿勢（床に埋まらない高さ）
+    const lie=Math.min(1,k*3.2);
+    petYawGoal=camAz+Math.PI/2; // 横向きで寝転がりが見える
+    pet.group.rotation.x=-lie*1.35;
+    petRoot.position.y=lie*0.52;
+    petPos.z=a.startPos.z+lie*0.55;
+    if(limbs){limbs.armL.rotation.z=2.5;limbs.armR.rotation.z=-2.5;
+      limbs.legL.rotation.x=Math.sin(t*3)*0.25;limbs.legR.rotation.x=-Math.sin(t*3)*0.25;}
     if(a.t>0.7&&Math.floor(a.t/1.1)!==a.chantN){a.chantN=Math.floor(a.t/1.1);say('ガチホ…ガチホ…',1.4);}
     setExpr('sleep',0.4);
   }else if(a.id==='dumbbell'){
     petYawGoal=camAz;
-    if(k<0.62){
-      petRoot.position.x+=Math.sin(t*46)*0.02;    // ブルブル震える
-      if(limbs){limbs.armL.rotation.z=2.5+Math.sin(t*46)*0.14;limbs.armR.rotation.z=-2.5-Math.sin(t*46)*0.14;}
-      if(!a.said&&k>0.15){a.said=true;say('うおお…重い…！',2);}
+    const liftY=k<0.18?0.36:0.36+Math.sin(clamp((k-0.18)/0.44,0,1)*Math.PI*0.62)*1.05;
+    if(a.prop){
+      a.prop.position.copy(petPos).addScaledVector(fwd,0.78);
+      a.prop.position.y=k<0.72?liftY+Math.sin(t*44)*0.035*(k>0.18?1:0):Math.max(0.36,liftY-(k-0.72)*4.2);
+      a.prop.rotation.y=petYaw;
+      a.prop.rotation.z=k>=0.72?Math.sin((k-0.72)*22)*0.12:Math.sin(t*44)*0.03;
+    }
+    if(k<0.72){
+      petRoot.position.x+=Math.sin(t*46)*0.025;
+      pet.group.rotation.x=0.16;
+      if(limbs){ // 両手でバーをつかんで持ち上げる
+        limbs.armL.rotation.set(-0.95-(liftY-0.36)*0.9,0,0.32);
+        limbs.armR.rotation.set(-0.95-(liftY-0.36)*0.9,0,-0.32);}
+      if(!a.said&&k>0.2){a.said=true;say('うおお…重い…！',2);}
       setExpr('sick',0.4);
     }else{
-      if(!a.heta){a.heta=true;say('へたった…筋肉も塩漬け…',2.4);squashKick(2.8);setExpr('sad',2);}
-      pet.group.scale.y*=0.78;
+      if(!a.heta){a.heta=true;say('へたった…筋肉も塩漬け…',2.4);squashKick(2.8);setExpr('sad',2);
+        spawnParticles(petPos.clone().addScaledVector(fwd,0.8).add(new THREE.Vector3(0,0.25,0)),'star',10,0.6);}
+      pet.group.scale.y*=0.74;pet.group.rotation.x=0.3;
+      if(limbs){limbs.armL.rotation.z=0.25;limbs.armR.rotation.z=-0.25;}
     }
   }else if(a.id==='windowHole'){
     petYawGoal=camAz;
-    if(k<0.34)petRoot.position.y=-Math.sin(k/0.34*Math.PI/2)*1.05;       // 穴に落ちる
-    else if(k<0.55){petRoot.position.y=-1.05+Math.sin(t*16)*0.06;
-      if(!a.said){a.said=true;say('窓に落ちたー！',2);setExpr('surprise',1.6);}}
-    else petRoot.position.y=-1.05*(1-(k-0.55)/0.45)+Math.abs(Math.sin(t*11))*0.1; // よじ登る
-    if(limbs){limbs.armL.rotation.x=Math.sin(t*11)*1.2;limbs.armR.rotation.x=-Math.sin(t*11)*1.2;}
+    const depth=pet.height*0.88; // 複数体でもほぼ全身が穴に入る
+    if(k<0.3){petRoot.position.y=-Math.sin(k/0.3*Math.PI/2)*depth;
+      if(limbs){limbs.armL.rotation.z=2.8;limbs.armR.rotation.z=-2.8;}}
+    else if(k<0.52){petRoot.position.y=-depth+Math.sin(t*15)*0.07;
+      if(!a.said){a.said=true;say('窓に落ちたー！',2.2);setExpr('surprise',1.8);}
+      if(limbs){limbs.armL.rotation.set(-2.9,0,0.85);limbs.armR.rotation.set(-2.9,0,-0.85);}} // 縁をつかむ
+    else{ // 手で縁をつかんでよじ登る
+      const kk=(k-0.52)/0.48;
+      petRoot.position.y=-depth*(1-kk)+Math.abs(Math.sin(t*10))*0.09;
+      pet.group.rotation.z=Math.sin(t*10)*0.14;
+      if(limbs){limbs.armL.rotation.set(-2.9+Math.sin(t*10)*0.55,0,0.85);
+        limbs.armR.rotation.set(-2.9-Math.sin(t*10)*0.55,0,-0.85);
+        limbs.legL.rotation.x=Math.sin(t*10)*1.1;limbs.legR.rotation.x=-Math.sin(t*10)*1.1;}
+    }
   }else if(a.id==='wickGroom'){
     petYawGoal=camAz;
-    if(limbs){limbs.armR.rotation.set(-2.7+Math.sin(t*6)*0.35,0,-0.5);limbs.armL.rotation.z=0.9;}
+    if(limbs){
+      // 手が実際に上ヒゲまで届くよう腕の付け根を上げる
+      limbs.armR.position.y=pet.height-0.42;
+      limbs.armR.rotation.set(-0.5+Math.sin(t*7)*0.4,0,-2.75);
+      limbs.armL.rotation.z=0.95;
+    }
+    pet.group.rotation.z=Math.sin(t*7)*0.06;
     setExpr('love',0.4);
     if(!a.said&&k>0.2){a.said=true;say('上ヒゲは身だしなみ♪',2.2);}
-    if(Math.random()<dt*3)spawnParticles(petPos.clone().add(new THREE.Vector3(0,pet.height,0)),'star',2,0.4);
+    if(Math.random()<dt*4)spawnParticles(petPos.clone().add(new THREE.Vector3(0,pet.height+0.15,0)),'star',2,0.4);
   }else if(a.id==='skipSit'){
     if(petPolarity()>=0){
       const ph=k*Math.PI*2;
-      petPos.x=a.startPos.x+Math.sin(ph)*1.3;petPos.z=a.startPos.z+Math.cos(ph)*0.7;
-      petRoot.position.y=Math.abs(Math.sin(t*10))*0.34;
+      petPos.x=a.startPos.x+Math.sin(ph)*1.5;petPos.z=a.startPos.z+Math.cos(ph)*0.8;
+      petRoot.position.y=Math.abs(Math.sin(t*10))*0.45;
       petYawGoal=Math.atan2(Math.cos(ph),-Math.sin(ph)*0.5);
-      if(limbs){limbs.legL.rotation.x=Math.sin(t*10)*1.1;limbs.legR.rotation.x=-Math.sin(t*10)*1.1;}
+      if(limbs){limbs.legL.rotation.x=Math.sin(t*10)*1.25;limbs.legR.rotation.x=-Math.sin(t*10)*1.25;
+        limbs.armL.rotation.z=2.2;limbs.armR.rotation.z=-2.2;}
       if(!a.said){a.said=true;say('スキップ♪今日も上向き♪',2.2);}
     }else{
-      petPos.x+=( -3.1-petPos.x)*Math.min(1,dt*2);petPos.z+=(-1.6-petPos.z)*Math.min(1,dt*2);
-      pet.group.scale.y*=0.74;                    // 膝を抱えて座る
-      pet.group.rotation.x=0.32;
-      if(limbs){limbs.armL.rotation.set(-0.9,0,0.25);limbs.armR.rotation.set(-0.9,0,-0.25);
-        limbs.legL.rotation.x=-1.5;limbs.legR.rotation.x=-1.5;}
-      setExpr('sad',0.4);
-      if(!a.said&&k>0.3){a.said=true;say('隅っこが落ち着く…',2.4);}
+      const corner=new THREE.Vector3(-2.55,0,-1.15);
+      if(a.phase===0){ // 歩いて隅へ行く
+        const to=corner.clone().sub(petPos);to.y=0;const d=to.length();
+        if(d>0.14){const dir=to.normalize();petPos.addScaledVector(dir,Math.min(d,dt*1.7));
+          petYawGoal=Math.atan2(dir.x,dir.z);
+          petRoot.position.y=Math.abs(Math.sin(t*7.5))*0.06;
+          pet.group.rotation.x=0.2;
+          if(limbs){limbs.legL.rotation.x=Math.sin(t*7.5)*0.85;limbs.legR.rotation.x=-Math.sin(t*7.5)*0.85;}}
+        else{a.phase=1;petYawGoal=camAz+0.5;}
+      }else{ // ひざを抱えて座る
+        petYawGoal=camAz+0.5;
+        pet.group.scale.y*=0.72;
+        pet.group.rotation.x=0.42;
+        petRoot.position.y=0;
+        if(limbs){limbs.legL.rotation.x=-1.65;limbs.legR.rotation.x=-1.65;
+          limbs.armL.rotation.set(-1.25,0,0.15);limbs.armR.rotation.set(-1.25,0,-0.15);}
+        setExpr('sad',0.4);
+        if(!a.said){a.said=true;say('隅っこが落ち着く…',2.6);}
+      }
     }
   }else if(a.id==='sleepTalk'){
-    pet.group.rotation.x=0.1;
-    if(!a.said&&k>0.25){a.said=true;say(pick(['ストップ高…むにゃ','強制ロスカット…むにゃ','利確…zzz','養分…もっと…']),2.6);}
+    pet.group.rotation.x=0.12;
+    petRoot.position.y=Math.sin(t*1.8)*0.04;
+    if(a.t>0.8&&Math.floor(a.t/1.6)!==a.chantN){a.chantN=Math.floor(a.t/1.6);
+      say(pick(['ストップ高…むにゃ','強制ロスカット…むにゃ','利確…zzz','養分…もっと…']),2.4);}
     setExpr('sleep',0.4);
   }
   if(a.t>=a.dur)cancelIdleAction();
@@ -1375,15 +1567,15 @@ function updatePet(dt,t){
   }
   const toT=petTarget.clone().sub(petPos);toT.y=0;const dist=toT.length();
   let moving=false;
-  if((aiState==='walk'||aiState==='hop')&&dist>0.12&&!investor&&!evoAnim){
+  if((aiState==='walk'||aiState==='hop')&&dist>0.12&&!investor&&!evoAnim&&!idleAction){
     moving=true;
     const speed=aiState==='hop'?2.0:(petPolarity()<0?0.75:1.15)*(hungry||sick?0.55:1);
     const dir=toT.normalize();petPos.addScaledVector(dir,Math.min(dist,speed*dt));
     petYawGoal=Math.atan2(dir.x,dir.z);
     hopPhase+=dt*(aiState==='hop'?11:8.5);
   }
-  if(aiState==='look')petYawGoal=camAz;
-  if(aiState==='sleep'){petYawGoal=camAz+0.4;}
+  if(!idleAction&&aiState==='look')petYawGoal=camAz;
+  if(!idleAction&&aiState==='sleep'){petYawGoal=camAz+0.4;}
   let dy=petYawGoal-petYaw;while(dy>Math.PI)dy-=Math.PI*2;while(dy<-Math.PI)dy+=Math.PI*2;
   petYaw+=dy*Math.min(1,dt*7);
   if(!evoAnim)petRoot.rotation.y=petYaw;
@@ -1408,6 +1600,24 @@ function updatePet(dt,t){
     pet.limbs.armR.rotation.x=moving?sw*0.9:-Math.sin(t*2.2)*0.2;
     const raise=aiState==='hop'?-2.4:(S.mood>78&&!night?-0.7:0);
     pet.limbs.armL.rotation.z=0.55+raise*0.45;pet.limbs.armR.rotation.z=-0.55-raise*0.45;
+  }
+  /* 口（大きく開けて噛む）・悔しがりの地団駄 */
+  if(pet.mouth){
+    if(investor&&(investor.state==='jump'||investor.state==='eaten'))mouthOpen=Math.max(mouthOpen,0.85);
+    else if(eatTimers.length)mouthOpen=Math.max(mouthOpen,0.35+Math.abs(Math.sin(t*13))*0.55); // 咀嚼
+    else mouthOpen=Math.max(0,mouthOpen-dt*3.2);
+    const mo=clamp(mouthOpen,0,1);
+    pet.mouth.scale.set(0.25+mo*0.95,0.08+mo*1.05,0.3);
+    pet.mouth.visible=mo>0.04;
+  }
+  if(regretT>0){
+    regretT-=dt;
+    petRoot.position.y=Math.abs(Math.sin(t*17))*0.22;
+    pet.group.rotation.z=Math.sin(t*17)*0.1;
+    if(pet.limbs){pet.limbs.legL.rotation.x=Math.sin(t*17)*1.25;pet.limbs.legR.rotation.x=-Math.sin(t*17)*1.25;
+      pet.limbs.armL.rotation.z=2.3+Math.sin(t*17)*0.4;pet.limbs.armR.rotation.z=-2.3-Math.sin(t*17)*0.4;}
+    if(Math.random()<dt*7)spawnParticles(petPos.clone().add(new THREE.Vector3(rand(-0.4,0.4),pet.height*0.72,0.3)),'tear',2,0.3);
+    if(regretT<=0)pet.group.rotation.z=0;
   }
   if(idleAction)updateIdleAction(dt,t);
   /* 表情 */
@@ -1479,10 +1689,11 @@ document.querySelectorAll('.foodBtn').forEach(b=>b.addEventListener('click',()=>
 }));
 $('flushBtn').addEventListener('click',()=>{audio();flushPoops();});
 $('cureBtn').addEventListener('click',()=>{audio();cureSick();});
-$('soundBtn').addEventListener('click',()=>{S.sound=!S.sound;if(S.sound)SE.tap();save();updateHUD();});
+$('soundBtn').addEventListener('click',()=>{S.sound=!S.sound;if(!S.sound)stopEatAudio();else SE.tap();save();updateHUD();});
 $('resetBtn').addEventListener('click',()=>$('confirmModal').classList.add('show'));
 $('confirmNo').addEventListener('click',()=>$('confirmModal').classList.remove('show'));
 function cleanupTransient(){
+  cancelEatTimers();stopEatAudio();
   cancelIdleAction();
   for(const a of spitAnims){scene.remove(a.g);disposeGroup(a.g);}spitAnims.length=0;
   if(hatchTimer){clearTimeout(hatchTimer);hatchTimer=null;}
@@ -1567,14 +1778,43 @@ function showZukanForm(id){
   drawChartSample($('zukanChart'),f);
   document.querySelectorAll('.zItem').forEach(el=>el.classList.toggle('sel',el.dataset.form===id));
 }
+function foodFaceSVG(it){
+  const skins=['#ffcc9e','#f2b183','#d98e5f','#ffe0bd'];
+  const skin=skins[(it.skin||0)%4];
+  const hairCol='hsl('+((it.hairHue||30)%360)+',45%,'+(18+((it.hair||0)%3)*9)+'%)';
+  const hairs=[
+    '<path d="M6 22 Q22 2 38 22 L38 14 Q22 6 6 14 Z" fill="'+hairCol+'"/>',                                   // 七三分け
+    '<path d="M5 24 L10 8 L16 18 L22 5 L28 18 L34 8 L39 24 Q22 14 5 24Z" fill="'+hairCol+'"/>',              // ツンツン
+    '<circle cx="22" cy="15" r="13" fill="'+hairCol+'"/><rect x="9" y="15" width="26" height="7" fill="'+skin+'"/>', // アフロ風
+    '<path d="M7 26 Q6 6 22 6 Q38 6 37 26 L32 26 Q33 13 22 13 Q11 13 12 26Z" fill="'+hairCol+'"/>',          // 長髪
+    '<rect x="8" y="7" width="28" height="9" rx="4" fill="'+hairCol+'"/>',                                      // キャップ風
+  ];
+  const faces=[
+    '<circle cx="16" cy="25" r="2.2" fill="#191410"/><circle cx="28" cy="25" r="2.2" fill="#191410"/><path d="M15 32 Q22 39 29 32" stroke="#191410" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+    '<path d="M12 25 Q16 21 20 25 M24 25 Q28 21 32 25" stroke="#191410" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 31 Q22 40 30 31 Z" fill="#fff" stroke="#191410" stroke-width="1.8"/>',
+    '<circle cx="16" cy="25" r="2.2" fill="#191410"/><circle cx="28" cy="25" r="2.2" fill="#191410"/><ellipse cx="22" cy="34" rx="4" ry="5" fill="#57182b"/>',
+    '<path d="M12 23 L20 26 M32 23 L24 26" stroke="#191410" stroke-width="2.4" stroke-linecap="round"/><path d="M16 35 Q22 31 28 35" stroke="#191410" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+  ];
+  // 種類がアイコン以外でも分かる小物：高値=赤ネクタイ / 狼狽=汗 / レバ=金冠
+  const extras={
+    takane:'<path d="M19 40 L22 44 L25 40 L23.5 37 L20.5 37Z" fill="#e53935"/>',
+    panic:'<path d="M37 18 q4 6 0 9 q-4-3 0-9" fill="#4db8e8"/><path d="M7 20 q-4 6 0 9 q4-3 0-9" fill="#4db8e8"/>',
+    lever:'<path d="M12 8 L16 2 L22 7 L28 2 L32 8 L31 12 L13 12Z" fill="#ffd54a" stroke="#111" stroke-width="1.4"/>',
+  };
+  return '<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="hsl('+(it.hue||40)+',65%,86%)"/>'+
+    '<circle cx="22" cy="25" r="16" fill="'+skin+'"/>'+hairs[(it.hair||0)%5]+faces[(it.face||0)%4]+(extras[it.type]||'')+'</svg>';
+}
 function renderTodayFood(){
   const el=$('zukanFood');
   const today=new Date().toDateString();
-  const items=(S.todayEaten&&S.todayEaten.date===today)?S.todayEaten.items:[];
+  const td=(S.todayEaten&&S.todayEaten.date===today)?S.todayEaten:{items:[],count:0};
+  const items=td.items||[];
+  const count=(typeof td.count==='number')?td.count:items.length;
   const ico={takane:'📈',panic:'📉',lever:'🎰'};
-  el.innerHTML='<div class="zStage">🍚 今日の養分（'+items.length+'人）／累計 '+(S.totalEaten||0)+'人</div>'+
-    (items.length?'<div id="todayFood">'+items.map(it=>
-      '<div class="foodFace" style="background:hsl('+it.hue+',65%,82%)"><i class="l"></i><i class="r"></i><b></b><small>'+(ico[it.type]||'')+'</small></div>').join('')+'</div>'
+  el.innerHTML='<div class="zStage">🍚 今日の養分（'+count+'人）／累計 '+(S.totalEaten||0)+'人</div>'+
+    (count?'<div id="todayFood">'+items.map(it=>
+      '<div class="foodFace">'+foodFaceSVG(it)+'<small>'+(ico[it.type]||'')+'</small></div>').join('')+
+      (count>items.length?'<div style="align-self:center;font-weight:900;font-size:13px">ほか '+(count-items.length)+'人</div>':'')+'</div>'
       :'<p>まだ今日は食べてないよ。</p>');
 }
 function openZukan(){
@@ -1707,13 +1947,28 @@ function animate(){
   if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.classList.remove('show');}
   /* 吹き出し位置 */
   const bp=petPos.clone().add(new THREE.Vector3(0,(pet?pet.height:1.6)+0.85,0)).project(camera);
-  bubbleEl.style.left=clamp((bp.x*0.5+0.5)*innerWidth,92,innerWidth-92)+'px';
+  let petBx=clamp((bp.x*0.5+0.5)*innerWidth,92,innerWidth-92);
+  let petBy=Math.max(138,(-bp.y*0.5+0.5)*innerHeight);
   if(investor){
-    const ip=investor.group.position.clone().add(new THREE.Vector3(0,2.15,0)).project(camera);
-    investorBubbleEl.style.left=clamp((ip.x*0.5+0.5)*innerWidth,84,innerWidth-84)+'px';
-    investorBubbleEl.style.top=Math.max(132,(-ip.y*0.5+0.5)*innerHeight)+'px';
+    const ip=investor.group.position.clone().add(new THREE.Vector3(0,2.2,0)).project(camera);
+    const halfW=Math.max(70,investorBubbleEl.offsetWidth/2+6);
+    let invBx=clamp((ip.x*0.5+0.5)*innerWidth,halfW,Math.max(halfW,innerWidth-halfW));
+    let invBy=Math.max(132,(-ip.y*0.5+0.5)*innerHeight);
+    // 吹き出し同士が重ならないよう、養分側を横と上へ逃がす（顔も隠さない）
+    if(Math.abs(invBx-petBx)<215&&Math.abs(invBy-petBy)<115){
+      const side=invBx<=petBx?-1:1;
+      invBx=clamp(petBx+side*215,halfW,Math.max(halfW,innerWidth-halfW));
+      invBy=Math.max(132,Math.min(invBy,petBy)-70);
+      if(Math.abs(invBx-petBx)<180)petBy=Math.min(innerHeight-200,petBy+64);
+    }
+    // ペットの顔の上に養分吹き出しが乗らないよう、近ければ下へずらす
+    if(Math.abs(invBx-petBx)<150&&invBy>petBy&&invBy<petBy+230)
+      invBx=clamp(invBx+(invBx<=petBx?-120:120),halfW,Math.max(halfW,innerWidth-halfW));
+    investorBubbleEl.style.left=invBx+'px';
+    investorBubbleEl.style.top=invBy+'px';
   }
-  bubbleEl.style.top=Math.max(138,(-bp.y*0.5+0.5)*innerHeight)+'px';
+  bubbleEl.style.left=petBx+'px';
+  bubbleEl.style.top=petBy+'px';
   hudTimer-=dt;if(hudTimer<=0){hudTimer=0.5;updateHUD();}
   updateCamera();
   renderer.render(scene,camera);
@@ -1770,7 +2025,7 @@ function miniReward(score,def){
   const mood=Math.round(3+achieve*(MINI.MOOD_MAX-3));
   S.mood=clamp(S.mood+mood,0,100);
   save();updateHUD();
-  return{exp,mood,capped:want>exp,achieve};
+  return{exp,mood,capped:want>exp,achieve,want};
 }
 function miniExpRemaining(){
   const now=Date.now();
@@ -1853,11 +2108,18 @@ function makeMiniCtx(){
       const f=makeFace(Math.min(0.72,w*0.95));f.position.set(0,0,Math.min(w,0.7)/2+0.03);g.add(f);
       return g;
     },
-    chartCandle:(parent,x,baseY,o,c,hi,lo,scale=0.42,w=0.42)=>{
+    chartCandle:(parent,x,baseY,o,c,hi,lo,scale=0.42,w=0.42,opts={})=>{
       const up=c>=o,col=up?RED:BLUE;
       const g=new THREE.Group();g.position.set(x,baseY,0);parent.add(g);
-      cyl(g,0.035,0.035,(hi-lo)*scale,DARK,0,(hi+lo)/2*scale,0,8,0.15);
-      box(g,w,Math.max(0.12,Math.abs(c-o)*scale),0.5,col,0,(o+c)/2*scale,0);
+      const wick=cyl(g,0.035,0.035,(hi-lo)*scale,DARK,0,(hi+lo)/2*scale,0,8,0.15);
+      const body=box(g,w,Math.max(0.12,Math.abs(c-o)*scale),0.5,col,0,(o+c)/2*scale,0);
+      if(opts.faint){ // 背景の前後の足は薄く
+        for(const m of[wick,body]){m.material=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.45});
+          if(m.userData.outline)m.userData.outline.visible=false;}
+        wick.material.color.setHex(0x8fa3bd);
+      }
+      if(opts.core){const glow=box(g,w*1.5,Math.max(0.3,Math.abs(c-o)*scale+0.34),0.08,0xffd54a,0,(o+c)/2*scale,-0.34,0);
+        glow.material=new THREE.MeshBasicMaterial({color:0xffd54a,transparent:true,opacity:0.3});}
       return g;
     },
     msg:(t)=>{$('miniMsg').textContent=t||'';},
@@ -1904,6 +2166,7 @@ function openMiniMenu(){
 }
 function startMini(id){
   const def=MINI_GAMES.find(g=>g.id===id);if(!def)return false;
+  cancelEatTimers();
   initMiniRenderer();buildMiniScene();
   cancelIdleAction();
   miniCur=def;miniActive=true;
@@ -1927,7 +2190,8 @@ function finishMini(){
   SE.evolve();
   $('miniResultTitle').textContent='⭐ スコア '+score;
   $('miniResultBody').innerHTML='ごきげん +'+reward.mood+'<br>'+
-    (reward.exp>0?'進化EXP +約'+Math.max(1,Math.round(reward.exp/60000))+'分ぶん！':'進化EXPは0（1時間の上限に達してるよ）')+
+    (reward.exp>0?'進化EXP +約'+Math.max(1,Math.round(reward.exp/60000))+'分ぶん！'
+      :(score<=0?'進化EXPは0（スコア0だったよ）':'進化EXPは0（1時間の上限に達してるよ）'))+
     (reward.capped&&reward.exp>0?'<br>※EXPは1時間の上限で頭打ち':'')+
     '<br>ベスト '+st.best+'（'+st.plays+'回プレイ）';
   $('miniResult').classList.add('show');
@@ -1965,7 +2229,8 @@ $('miniPauseBtn').addEventListener('click',()=>{
   if(!miniState)return;miniState.paused=!miniState.paused;
   $('miniGame').classList.toggle('paused',miniState.paused);
   $('miniPauseBtn').textContent=miniState.paused?'▶':'⏸';
-  if(miniState.paused)miniCtx.msg('一時停止中');else miniCtx.msg('');
+  if(miniState.paused)miniCtx.msg('一時停止中');
+  else{miniCtx.msg('');if(miniCur&&miniCur.onResume)miniCur.onResume(miniCtx);}
 });
 $('miniQuitBtn').addEventListener('click',()=>{audio();closeMini();});
 $('miniBackBtn').addEventListener('click',()=>{audio();closeMini();});
@@ -2076,24 +2341,19 @@ const gameQuiz={
   init(ctx){this.q=0;this.total=6;this.lock=false;this.used=new Set();this.review=[];this.ready=false;this.nextQ(ctx);},
   onPlayStart(ctx){ctx.msg('第'+this.q+'問：このパターンは？');},
   expandChart(form){
-    // 前後の流れ＋補間で、実際のチャートに近い本数（12〜16本）にする
+    // 答えとなる部分は元の本数・形のまま（1〜3本パターンはそのまま）。
+    // 前後の流れは薄い背景として足し、答え部分を強調する。
     const src=form.chart,out=[];
     const first=src[0],last=src[src.length-1];
-    // 前置き：パターン直前の流れ（陽の包み/明けの明星は下落から、陰は上昇から）
     const preDir=(form.id==='engulfBull'||form.id==='morningStar'||form.sign==='buy')?-1:1;
-    let y=clamp(first[0]-preDir*2.2,1,9);
-    for(let i=0;i<4;i++){const o=y;y=clamp(y+preDir*rand(0.35,0.65),0.8,9.2);
-      out.push([o,y,Math.max(o,y)+0.28,Math.min(o,y)-0.28]);}
-    // 本体：各足を2本に割って谷・山を読みやすく
-    for(const c of src){
-      const mid=(c[0]+c[1])/2+rand(-0.12,0.12);
-      out.push([c[0],mid,Math.max(c[0],mid)+0.22,Math.min(c[0],mid,c[3]+0.25)]);
-      out.push([mid,c[1],Math.max(mid,c[1],c[2]-0.2),Math.min(mid,c[1])-0.22]);
-    }
-    // 後付け：サイン方向への確認の流れ
+    let y=clamp(first[0]-preDir*2.4,1,9);
+    for(let i=0;i<5;i++){const o=y;y=clamp(y+preDir*rand(0.32,0.6),0.8,9.2);
+      out.push({c:[o,y,Math.max(o,y)+0.26,Math.min(o,y)-0.26],core:false});}
+    // 前置きの終点から本体の始値へ自然につなぐ（本体そのものは変えない）
+    for(const c of src)out.push({c:[...c],core:true});
     const postDir=form.sign==='sell'?-1:1;y=last[1];
-    for(let i=0;i<3;i++){const o=y;y=clamp(y+postDir*rand(0.4,0.75),0.8,9.4);
-      out.push([o,y,Math.max(o,y)+0.28,Math.min(o,y)-0.28]);}
+    for(let i=0;i<4;i++){const o=y;y=clamp(y+postDir*rand(0.38,0.7),0.8,9.4);
+      out.push({c:[o,y,Math.max(o,y)+0.26,Math.min(o,y)-0.26],core:false});}
     return out;
   },
   pickQuestion(){
@@ -2125,21 +2385,37 @@ const gameQuiz={
     this.q++;this.lock=false;this.ready=false;
     const{answer,choices}=this.pickQuestion();this.answer=answer;this.choices=choices;
     if(this.board){ctx.group.remove(this.board);disposeGroup(this.board);}
-    this.board=new THREE.Group();this.board.position.set(0,0.85,0);ctx.group.add(this.board);
-    const data=this.expandChart(answer),n=data.length,step=Math.min(0.52,6.9/n);
-    const scale=0.4;
-    this.candles=data.map((c,i)=>{
-      const jitter=()=>rand(-0.07,0.07);
-      const o=c[0]+jitter(),cl=c[1]+jitter();
-      const hi=Math.max(o,cl,c[2]+jitter()*0.5),lo=Math.min(o,cl,c[3]+jitter()*0.5);
-      const g=ctx.chartCandle(this.board,(i-(n-1)/2)*step,0,o,cl,hi,lo,scale,Math.min(0.4,step*0.62));
+    this.board=new THREE.Group();this.board.position.set(0,0.95,-3.4);ctx.group.add(this.board);
+    const data=this.expandChart(answer),n=data.length;
+    const step=Math.min(0.48,5.9/n); // 背景ボード（幅7.6）の中に全体が収まる
+    // 値幅をボードの高さに正規化（形・本数はそのまま）
+    let vMin=1e9,vMax=-1e9;
+    for(const d of data){vMin=Math.min(vMin,d.c[3]);vMax=Math.max(vMax,d.c[2]);}
+    if(answer.neck!=null){vMin=Math.min(vMin,answer.neck);vMax=Math.max(vMax,answer.neck);}
+    const scale=3.05/Math.max(1.2,vMax-vMin);
+    this.coreCount=data.filter(d=>d.core).length;
+    const coreIdx=data.map((d,i)=>d.core?i:-1).filter(i=>i>=0);
+    this.candles=data.map((d,i)=>{
+      const c=d.c;
+      // 本体は形を変えない。背景だけ少し揺らす
+      const j=d.core?0:rand(-0.06,0.06);
+      const o=c[0]+j-vMin,cl=c[1]+j-vMin;
+      const hi=Math.max(o,cl,c[2]-vMin),lo=Math.min(o,cl,c[3]-vMin);
+      const g=ctx.chartCandle(this.board,(i-(n-1)/2)*step,0,o,cl,hi,lo,scale,
+        Math.min(d.core?0.46:0.36,step*(d.core?0.78:0.6)),{faint:!d.core,core:d.core});
       g.scale.y=0.01;g.userData.delay=i*0.09;
       return g;
     });
+    // 答え部分の下にブラケット
+    if(coreIdx.length){
+      const x1=(coreIdx[0]-(n-1)/2)*step,x2=(coreIdx[coreIdx.length-1]-(n-1)/2)*step;
+      const br=box(this.board,Math.max(0.5,x2-x1+step*0.9),0.09,0.1,0xffd54a,(x1+x2)/2,-0.3,0.42,0.02);
+      br.material=new THREE.MeshBasicMaterial({color:0xffd54a});
+    }
     this.readyAt=n*0.09+0.4;
     this.neckLine=null;
     if(answer.neck!=null){
-      this.neckLine=box(this.board,n*step+0.5,0.07,0.12,0xffd54a,0,answer.neck*scale,0.42,0.02);
+      this.neckLine=box(this.board,Math.min(7.2,n*step+0.5),0.07,0.12,0xffd54a,0,(answer.neck-vMin)*scale,0.42,0.02);
       this.neckLine.material=new THREE.MeshBasicMaterial({color:0xffd54a});
       this.neckLine.visible=false;
     }
@@ -2242,7 +2518,13 @@ const gameUpDown={
     }
     this.reactT=1.25;
     ctx.clearControls();
-    setTimeout(()=>{if(miniCur===this&&miniState&&!miniState.finished&&!miniState.paused){this.lock=false;this.buttons(ctx);ctx.msg('次の足は上？下？');}},1250);
+    this.resumePending=false;
+    setTimeout(()=>{if(miniCur!==this||!miniState||miniState.finished)return;
+      if(miniState.paused){this.resumePending=true;return;} // 一時停止中なら再開時に選択肢を戻す
+      this.lock=false;this.buttons(ctx);ctx.msg('次の足は上？下？');},1250);
+  },
+  onResume(ctx){
+    if(this.resumePending){this.resumePending=false;this.lock=false;this.buttons(ctx);ctx.msg('次の足は上？下？');}
   },
   update(dt,t,ctx){
     if(this.qBox)this.qBox.rotation.y+=dt*2.4;
@@ -2280,33 +2562,35 @@ const gameUpDown={
 };
 /* ---- 4. 損切りタイミング ---- */
 const gameStopLoss={
-  id:'stoploss',icon:'✂️',name:'損切りタイミング',duration:40,par:120,
+  id:'stoploss',icon:'✂️',name:'損切りタイミング',duration:42,par:120,
   desc:'偽の反発に騙されず、退場ラインの前に損切りせよ',
   init(ctx){this.round=0;this.newRound(ctx);},
   onPlayStart(ctx){ctx.msg('第'+this.round+'ラウンド：下落がはっきりしたら損切り！');},
   newRound(ctx){
-    this.round++;this.p=0;this.done=false;this.autoT=0;this.drawnIdx=-1;
-    this.speed=rand(0.075,0.105);
-    // 下落パス生成：偽反発つき。多くは退場ラインを実際に突破する
+    this.round++;this.p=0;this.done=false;this.autoT=0;this.drawnIdx=-1;this.revealed=false;
+    this.speed=rand(0.08,0.105);
+    // 展開：退場まで落ちる／本物に反発して戻る／だらだら下げる
+    const roll=Math.random();
+    this.kind=roll<0.55?'crash':(roll<0.82?'rebound':'slow');
     this.path=[];let y=8.6;this.startY=y;
     const rebounds=new Set();
-    while(rebounds.size<3)rebounds.add(Math.floor(rand(12,44)));
-    const crash=Math.random()<0.78; // 退場まで落ちる展開
+    while(rebounds.size<3)rebounds.add(Math.floor(rand(10,40)));
     for(let i=0;i<=60;i++){
       this.path.push(y);
-      if(rebounds.has(i))y+=rand(0.8,1.5);            // 偽の反発
-      else y-=rand(0.1,0.3)*(crash?1.25:0.8);
-      y=clamp(y,0.4,9.4);
+      if(this.kind==='rebound'&&i>=38)y+=rand(0.22,0.42);        // 本物の反発
+      else if(rebounds.has(i))y+=rand(0.7,1.3);                    // 偽の反発
+      else y-=rand(0.1,0.3)*(this.kind==='crash'?1.3:(this.kind==='slow'?0.72:1.0));
+      y=clamp(y,0.4,9.6);
     }
-    if(crash&&this.path[60]>1.0){ // 終盤に加速下落して退場ラインを割る
-      for(let i=46;i<=60;i++)this.path[i]=Math.min(this.path[i],this.path[45]-(i-45)*0.42);
+    if(this.kind==='crash'&&this.path[60]>1.0){
+      for(let i=44;i<=60;i++)this.path[i]=Math.min(this.path[i],this.path[43]-(i-43)*0.45);
     }
+    if(this.kind==='rebound')this.path[60]=Math.max(this.path[60],this.startY*0.96);
     this.exitY=1.15;
-    // 下落がはっきりした時点（開始から25%以上下落し、直近高値からも離れた点）
-    this.clearIdx=this.path.findIndex(v=>v<=this.startY*0.72);
-    if(this.clearIdx<0)this.clearIdx=40;
+    this.clearIdx=this.path.findIndex(v=>v<=this.startY*0.74); // 下落がはっきりした時点
+    if(this.clearIdx<0)this.clearIdx=42;
     if(this.board){ctx.group.remove(this.board);disposeGroup(this.board);}
-    this.board=new THREE.Group();this.board.position.set(0,0.3,0);ctx.group.add(this.board);
+    this.board=new THREE.Group();this.board.position.set(0,0.55,-2.0);ctx.group.add(this.board);
     const exit=box(this.board,7.4,0.12,0.3,0xe53935,0,this.exitY*0.42,0.3,0.02);
     exit.material=new THREE.MeshBasicMaterial({color:0xe53935});
     this.marker=ctx.candle(-3.5,this.path[0]*0.42,0.55,0.95,BLUE);
@@ -2314,38 +2598,62 @@ const gameStopLoss={
     this.prevPt=null;
     if(this.inv){ctx.group.remove(this.inv.group);disposeGroup(this.inv.group);}
     this.inv=buildInvestor('panic');this.inv.group.scale.setScalar(0.8);
-    this.inv.group.position.set(3.35,0,1.3);this.inv.group.rotation.y=-0.6;ctx.group.add(this.inv.group);
+    this.inv.group.position.set(2.95,0,0.6);this.inv.group.rotation.y=-0.6;ctx.group.add(this.inv.group);
     ctx.msg('第'+this.round+'ラウンド：下落がはっきりしたら損切り！');
-    ctx.sub('赤い線＝退場ライン。早すぎても遅すぎてもダメ。');
+    ctx.sub('赤い線＝退場ライン。下落がはっきりした直後が最高点、遅れるほど減点。');
     ctx.controls([{label:'✂️ 損切り！',bg:'#ffcdd2',onClick:()=>this.cut(ctx)}]);
   },
   scoreAt(idx){
-    // 経過時間ではなく実際の値動きで採点
+    // 実際の値動きで採点：下落がはっきりした直後が30点、遅れるほど少しずつ減点
     const y=this.path[idx];
-    const drop=(this.startY-y)/this.startY;              // 開始からの下落率
-    const distExit=y-this.exitY;                          // 退場ラインまでの距離
-    if(idx<this.clearIdx-14||drop<0.1)return{pts:2,msg:'まだ始まってない！早すぎ損切り +2'};
-    if(idx<this.clearIdx)return{pts:14,msg:'下落は見えてきた。まあまあの損切り +14'};
-    if(distExit>0.35&&drop<0.78)return{pts:30,msg:'完璧な損切り！傷が浅い！+30'};
-    if(distExit>0)return{pts:15,msg:'遅い！退場ラインすれすれ +15'};
-    return{pts:4,msg:'ほぼ退場…+4'};
+    const drop=(this.startY-y)/this.startY;
+    if(y<=this.exitY)return{pts:0,msg:'退場ライン突破…0点'};
+    if(idx<this.clearIdx-16||drop<0.08)return{pts:2,msg:'まだ始まってない！早すぎ損切り +2'};
+    if(idx<this.clearIdx){
+      const pts=Math.round(6+14*(idx-(this.clearIdx-16))/16);
+      return{pts,msg:'下落は見えてきた。早めの損切り +'+pts};
+    }
+    const late=idx-this.clearIdx;
+    let pts=Math.round(30-late*1.15-Math.max(0,drop-0.34)*34);
+    pts=clamp(pts,3,30);
+    const wound=drop<0.34?'傷が浅い！':drop<0.55?'まだ助かる傷！':drop<0.77?'かなり痛い傷…':'重傷…ほぼ退場';
+    return{pts,msg:(pts>=28?'完璧な損切り！':pts>=20?'いい損切り！':pts>=12?'遅めの損切り':'遅すぎる損切り')+wound+' +'+pts};
+  },
+  revealFuture(ctx,fromIdx){
+    // 持ち続けた場合の結果が分かるよう、残りの値動きを薄く表示する
+    if(this.revealed)return;this.revealed=true;
+    let prev=new THREE.Vector3(-3.5+(fromIdx/60)*7,this.path[fromIdx]*0.42,0.18);
+    for(let i=fromIdx+1;i<=60;i++){
+      const pt=new THREE.Vector3(-3.5+(i/60)*7,this.path[i]*0.42,0.18);
+      const len=prev.distanceTo(pt);
+      const seg=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,len,6),
+        new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.45}));
+      seg.position.copy(prev).lerp(pt,0.5);
+      seg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),pt.clone().sub(prev).normalize());
+      this.board.add(seg);prev=pt;
+    }
+    const endY=this.path[60];
+    const outcome=this.kind==='rebound'?'本物の反発だった！持ってたら戻ってた…'
+      :(endY<=this.exitY?'持ってたら退場してた。切って正解！':'持ってたらさらに下がってた。');
+    ctx.sub('白い線＝持ち続けた場合。'+outcome);
   },
   cut(ctx){
     if(this.done)return;this.done=true;
     const idx=Math.min(60,Math.floor(this.p*60));
     const{pts,msg}=this.scoreAt(idx);
     ctx.addScore(pts);
-    if(pts>=30){SE.cure();ctx.particles(new THREE.Vector3(0,3.2,0.6),'star',18);}
+    if(pts>=26){SE.cure();ctx.particles(new THREE.Vector3(0,3.2,0.6),'star',18);}
     else SE.tap();
     ctx.msg(msg);
-    this.autoT=2.2;
+    this.revealFuture(ctx,idx);
+    this.autoT=2.8;
     ctx.controls([{label:'次のラウンドへ',onClick:()=>this.newRound(ctx)}]);
   },
   update(dt,t,ctx){
     if(this.inv){this.inv.armL.rotation.x=Math.sin(t*9)*0.8;this.inv.armR.rotation.x=-Math.sin(t*9)*0.8;
       if(!this.done)this.inv.group.position.y=Math.abs(Math.sin(t*9))*0.08;}
     if(this.done){
-      if(this.autoT>0){this.autoT-=dt;if(this.autoT<=0)this.newRound(ctx);} // 結果を見せたら自動で次へ
+      if(this.autoT>0){this.autoT-=dt;if(this.autoT<=0)this.newRound(ctx);}
       return;
     }
     this.p+=dt*this.speed;
@@ -2353,7 +2661,6 @@ const gameStopLoss={
     const x=-3.5+this.p*7,y=this.path[idx];
     this.marker.position.x=x;this.marker.position.y=y*0.42;
     this.marker.rotation.z=Math.sin(t*6)*0.1;
-    // 太い線＋ローソク足で描く（点の列にしない）
     while(this.drawnIdx<idx){
       this.drawnIdx++;
       const i=this.drawnIdx,px=-3.5+(i/60)*7,py=this.path[i]*0.42;
@@ -2374,11 +2681,13 @@ const gameStopLoss={
     }
     if(y<=this.exitY||this.p>=1){
       this.done=true;
-      ctx.msg(y<=this.exitY?'退場…！ラインを突破した 0点':'時間切れ…損切りできなかった 0点');
-      SE.sick();
-      if(this.inv)this.inv.group.rotation.z=1.35;
-      ctx.particles(new THREE.Vector3(x,1,0.6),'stink',16);
-      this.autoT=2.4;
+      const exited=y<=this.exitY;
+      ctx.msg(exited?'退場…！ラインを突破した 0点'
+        :(this.kind==='rebound'?'持ち切った！反発して戻った +26':'時間切れ…損切りできなかった 0点'));
+      if(!exited&&this.kind==='rebound'){ctx.addScore(26);SE.cure();}
+      else{SE.sick();if(this.inv)this.inv.group.rotation.z=1.35;
+        ctx.particles(new THREE.Vector3(x,1,0.6),'stink',16);}
+      this.autoT=2.8;
       ctx.controls([{label:'次のラウンドへ',onClick:()=>this.newRound(ctx)}]);
     }
   },
@@ -2415,7 +2724,14 @@ window.CANDLEPET={
   quizChoose:(id)=>gameQuiz.answerQ(miniCtx,FORMS[id]),
   reset:()=>restartEgg(false),
   idle:()=>idleAction?idleAction.id:null,
-  startIdle:()=>startIdleAction(),
+  startIdle:(id)=>startIdleAction(id||null),
+  cancelIdle:()=>cancelIdleAction(),
+  investor:()=>investor?{state:investor.state,pos:investor.group.position.toArray(),rotY:investor.group.rotation.y}:null,
+  eatTimers:()=>eatTimers.length,
+  todayFood:()=>JSON.parse(JSON.stringify(S.todayEaten)),
+  addEaten:(type,n)=>{for(let i=0;i<(n||1);i++)recordEaten(type||'takane');save();},
+  mouthOpen:()=>mouthOpen,
+  forceEscape:()=>{if(investor){investor.escape=true;investor.escapeAt=0;}},
   investorState:()=>investor?investor.state:null,
   games:()=>({catch:gameCatch,quiz:gameQuiz,updown:gameUpDown,stoploss:gameStopLoss}),
   miniCtx:()=>miniCtx,

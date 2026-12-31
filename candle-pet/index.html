@@ -462,13 +462,44 @@ function playEatFile(path,fallback){
     if(pr&&pr.catch)pr.catch(()=>{playingEatAudios.delete(a);if(S.sound&&gen===eatSeGen)fallback();});
   }catch(e){if(S.sound&&gen===eatSeGen)fallback();}
 }
-let mangaTimer=null;
+let mangaTimer=null,mangaUntil=0;
 function showManga(text,color){
   const el=document.getElementById('mangaText');if(!el)return;
   el.textContent=text;el.style.color=color||'#fff';
   el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  mangaUntil=performance.now()+950;
+  layoutManga();
   if(mangaTimer)clearTimeout(mangaTimer);
   mangaTimer=setTimeout(()=>el.classList.remove('show'),950);
+}
+/* 漫画文字（ペッ！等）を吹き出し・HUD・ボタンと重ならない場所へ置く */
+function layoutManga(){
+  const el=document.getElementById('mangaText');
+  if(!el||!el.classList.contains('show'))return;
+  const W=innerWidth,H=innerHeight;
+  const hud=document.getElementById('hud'),act=document.getElementById('actions');
+  const topLim=(hud?hud.getBoundingClientRect().bottom:110)+44;
+  const botLim=(act?act.getBoundingClientRect().top:H-80)-44;
+  const mw=Math.min(el.offsetWidth||200,W*0.92),mh=el.offsetHeight||70;
+  const avoid=[];
+  for(const id of['bubble','investorBubble','toast']){
+    const b=document.getElementById(id);
+    if(b&&b.classList.contains('show')){const r=b.getBoundingClientRect();
+      if(r.width>0)avoid.push({x1:r.left-10,y1:r.top-10,x2:r.right+10,y2:r.bottom+10});}
+  }
+  const candidates=[
+    [W*0.5,H*0.34],[W*0.26,H*0.42],[W*0.74,H*0.42],
+    [W*0.5,H*0.52],[W*0.26,H*0.6],[W*0.74,H*0.6],[W*0.5,H*0.24],
+  ];
+  let placed=null;
+  for(const[cx,cy]of candidates){
+    const x=clamp(cx,mw/2+6,Math.max(mw/2+6,W-mw/2-6));
+    const y=clamp(cy,topLim,Math.max(topLim,botLim));
+    const rect={x1:x-mw/2,y1:y-mh/2,x2:x+mw/2,y2:y+mh/2};
+    if(!avoid.some(a=>rect.x1<a.x2&&rect.x2>a.x1&&rect.y1<a.y2&&rect.y2>a.y1)){placed=[x,y];break;}
+    if(!placed)placed=[x,y];
+  }
+  el.style.left=placed[0]+'px';el.style.top=placed[1]+'px';
 }
 function synthScream(){tone(rand(850,1050),0,0.34,'sawtooth',0.14,rand(320,430));noise(0,0.2,0.1,1800,1);}
 function synthChew(){for(let i=0;i<4;i++){noise(i*0.16,0.11,0.2,650,0.9);tone(190,i*0.16,0.09,'square',0.07,120);}}
@@ -657,6 +688,16 @@ function addLimbs(g,halfW,armY,color,legSpread=0.24){
   for(const l of[armL,armR,legL,legR])l.userData.basePos=l.position.clone();
   return{armL,armR,legL,legR};
 }
+/* 角度を最短方向で混ぜる（斜め横向きの演出用） */
+function angleLerp(a,b,k){let d=b-a;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;return a+d*k;}
+/* 腕の付け根は体につけたまま、手が目標（同じ親の中の座標）に届くよう伸ばして向ける */
+function aimArm(arm,target,baseLen=0.42){
+  const base=arm.userData.basePos||arm.position;
+  arm.position.copy(base);
+  const dir=target.clone().sub(base);const len=Math.max(0.05,dir.length());
+  arm.scale.set(1,len/baseLen,1);
+  arm.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),dir.normalize());
+}
 /* ローソク1本：底がy=0 */
 function candleUnit(parent,x,w,h,d,color,wickTop=0.3,wickBot=0.22,baseY=0.34){
   const g=new THREE.Group();g.position.set(x,0,0);parent.add(g);
@@ -673,7 +714,19 @@ function buildForm(formId){
     mouth=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,18,12),new THREE.MeshBasicMaterial({color:0x57182b}));
     mouth.position.set(x,y-size*0.3,z+0.015);mouth.scale.set(0.01,0.01,0.25);mouth.renderOrder=4;g.add(mouth);
     const tongue=new THREE.Mesh(new THREE.SphereGeometry(size*0.17,14,10),new THREE.MeshBasicMaterial({color:0xff7d9c}));
-    tongue.position.set(0,-size*0.1,0.03);tongue.scale.set(1,0.55,0.4);mouth.add(tongue);
+    tongue.position.set(0,-size*0.13,size*0.14);tongue.scale.set(1.05,0.55,0.5);tongue.renderOrder=5;mouth.add(tongue);
+    // 漫画らしく歯が見える口：上の歯並び＋両端のキバ（口の前面に付ける）
+    const toothMat=new THREE.MeshBasicMaterial({color:0xffffff});
+    for(let i=0;i<4;i++){
+      const th=new THREE.Mesh(new THREE.BoxGeometry(size*0.11,size*0.15,size*0.05),toothMat);
+      th.position.set(-size*0.165+i*size*0.11,size*0.17,size*0.24);th.renderOrder=6;mouth.add(th);
+    }
+    for(const sx of[-1,1]){
+      const fang=new THREE.Mesh(new THREE.ConeGeometry(size*0.07,size*0.24,8),toothMat);
+      fang.position.set(sx*size*0.24,size*0.1,size*0.24);fang.rotation.x=Math.PI;fang.renderOrder=6;mouth.add(fang);
+      const fang2=new THREE.Mesh(new THREE.ConeGeometry(size*0.055,size*0.17,8),toothMat);
+      fang2.position.set(sx*size*0.2,-size*0.19,size*0.24);fang2.renderOrder=6;mouth.add(fang2);
+    }
     return face;};
   if(formId==='egg'){
     const tex=canvasTex(256,256,(c,w,h)=>{c.fillStyle='#fff6e3';c.fillRect(0,0,w,h);for(let i=0;i<26;i++){c.fillStyle=i%2?'rgba(229,57,53,.38)':'rgba(37,99,235,.38)';c.beginPath();c.ellipse(rand(0,w),rand(0,h),rand(7,20),rand(6,15),rand(0,3),0,Math.PI*2);c.fill();}c.strokeStyle='rgba(120,90,40,.5)';c.lineWidth=3;for(let i=0;i<5;i++){c.beginPath();c.moveTo(rand(0,w),rand(0,h));c.lineTo(rand(0,w),rand(0,h));c.stroke();}});
@@ -812,7 +865,11 @@ function buildForm(formId){
     limbs=addLimbs(g,1.55,1.0,TEAL,0.4);height=2.55;
   }
   g.traverse(m=>{if(m.isMesh)m.castShadow=true;});
-  return{group:g,face,limbs,height,overWick,mouth};
+  // 上ヒゲの先端位置（グループ内座標）。ヒゲ整えで手が届く先に使う
+  let wickPos=null;
+  if(overWick){g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(overWick);
+    wickPos=new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y,(bb.min.z+bb.max.z)/2);}
+  return{group:g,face,limbs,height,overWick,mouth,wickPos};
 }
 
 /* ========= ペット本体 ========= */
@@ -902,8 +959,8 @@ function buildInvestor(type){
   box(g,0.52,0.72,0.36,suit,0,0.78,0);
   box(g,0.14,0.5,0.05,type==='lever'?0xffd54a:0xe53935,0,0.82,0.2,0.05);
   sph(g,0.3,0xffcc9e,0,1.42,0);
-  const hair=sph(g,0.31,0x2b2118,0,1.52,-0.03);hair.scale.set(1,0.72,1);
-  const face=makeInvestorFace(type);face.position.set(0,1.4,0.3);g.add(face); // スマホを見てニヤニヤ（気づいてない）
+  const hair=sph(g,0.31,0x2b2118,0,1.58,-0.05);hair.scale.set(1,0.6,1);
+  const face=makeInvestorFace(type);face.position.set(0,1.38,0.32);g.add(face); // スマホを見てニヤニヤ（気づいてない）
   const armL=limb(g,-0.32,1.05,0,suit,0.42,0.08),armR=limb(g,0.32,1.05,0,suit,0.42,0.08);
   armL.rotation.z=0.35;armR.rotation.z=-1.15;armR.rotation.x=-0.7;
   const phone=box(armR,0.27,0.46,0.06,0x111111,0,-0.52,0.16,0.05);
@@ -922,13 +979,30 @@ function feedInvestor(type){
     S.leverReady=false;S.leverNextDrawAt=Date.now()+dur(TIME.LEVER_DRAW_MS);}
   if(typeof cancelIdleAction==='function')cancelIdleAction();
   investor=buildInvestor(type);
-  // カメラ側から顔とスマホが見える位置・角度で登場する
-  const a=camAz+rand(-0.42,0.42);
-  investor.group.position.set(Math.sin(a)*3.1,0,Math.cos(a)*3.1);
+  // 斜め横の配置：養分は横から来て、養分のニヤニヤとローソク足の口の両方が
+  // カメラから重ならずに見えるようにする（背中を見せない）
+  const right=new THREE.Vector3(Math.cos(camAz),0,-Math.sin(camAz));   // 画面右方向
+  const toCam=new THREE.Vector3(Math.sin(camAz),0,Math.cos(camAz));    // カメラ方向
+  let bestSide=1,bestScore=1e9;
+  for(const side of[1,-1]){
+    const st=new THREE.Vector3(clamp(petPos.x,-1.15,1.15),0,clamp(petPos.z,-1.15,1.15)).addScaledVector(right,side*1.6).addScaledVector(toCam,0.55);
+    const score=Math.hypot(st.x,st.z)+(Math.random()<0.5?0:0.35);      // 島からはみ出さない側を優先
+    if(score<bestScore){bestScore=score;bestSide=side;}
+  }
+  investor.side=bestSide;investor.right=right;investor.toCam=toCam;
+  // ペットが島の端にいても両方が画面内に収まるよう、定位置は中央寄りに取る
+  const petSpot=petPos.clone();const pr=Math.hypot(petSpot.x,petSpot.z);
+  if(pr>1.15){petSpot.x*=1.15/pr;petSpot.z*=1.15/pr;}
+  investor.petSpot=petSpot;
+  investor.staging=petSpot.clone().addScaledVector(right,bestSide*1.6).addScaledVector(toCam,0.55);
+  investor.group.position.copy(petSpot).addScaledVector(right,bestSide*3.05).addScaledVector(toCam,1.15);
+  const sr=Math.hypot(investor.group.position.x,investor.group.position.z);
+  if(sr>3.55){investor.group.position.x*=3.55/sr;investor.group.position.z*=3.55/sr;}
+  investor.group.position.y=0;
   investor.group.rotation.y=camAz; // 最初はカメラの方を向く
   investor.state='arrive';investor.arriveT=0;
-  investor.escape=Math.random()<0.18;           // たまに損切りして逃げる
-  investor.escapeAt=rand(1.6,2.6);
+  investor.escape=Math.random()<0.18;           // たまに損切りして逃げる（18%）
+  investor.escapeAt=rand(0.65,1.0);             // 歩き始めてすぐ判定＝食べられる前に必ず逃げる
   investor.chatterT=0;investor.chatterI=0;
   investor.fleeAngle=rand(0,Math.PI*2);
   scene.add(investor.group);
@@ -941,18 +1015,34 @@ function spitPhone(){
   const g=new THREE.Group();g.scale.setScalar(1.9);
   box(g,0.2,0.36,0.05,0x111111,0,0,0,0.05);
   const scr=box(g,0.16,0.3,0.02,0x82b1ff,0,0,0.035,0.02);scr.material=new THREE.MeshBasicMaterial({color:0x82b1ff});
-  const dir=new THREE.Vector3(Math.sin(petYaw),0,Math.cos(petYaw));
-  g.position.copy(petPos).add(new THREE.Vector3(0,pet.height*0.62,0)).addScaledVector(dir,0.5);
+  const right=new THREE.Vector3(Math.cos(camAz),0,-Math.sin(camAz));
+  const toCam=new THREE.Vector3(Math.sin(camAz),0,Math.cos(camAz));
+  const from=petPos.clone().add(new THREE.Vector3(0,pet.height*0.62,0)).addScaledVector(toCam,0.45);
+  // 下のボタン近くではなく、島の見やすい場所（横寄り・半径2.7以内）に落とす
+  let to=null;
+  for(const side of[1,-1,1,-1]){
+    const cand=petPos.clone().addScaledVector(right,side*rand(1.2,1.7)).addScaledVector(toCam,rand(0.35,0.8));
+    cand.y=0.14;
+    if(Math.hypot(cand.x,cand.z)<=2.75){to=cand;break;}
+    if(!to)to=cand;
+  }
+  const tr=Math.hypot(to.x,to.z);if(tr>2.75){to.x*=2.75/tr;to.z*=2.75/tr;}
+  g.position.copy(from);
   scene.add(g);
-  spitAnims.push({g,vx:dir.x*rand(1.6,2.4),vy:2.6,vz:dir.z*rand(1.6,2.4),t:0,spin:rand(-9,9)});
+  spitAnims.push({g,from,to,t:0,dur:0.78,spin:rand(-9,9),landed:false});
 }
 function updateSpit(dt){
   for(let i=spitAnims.length-1;i>=0;i--){const a=spitAnims[i];a.t+=dt;
-    a.vy-=7.5*dt;a.g.position.x+=a.vx*dt;a.g.position.y+=a.vy*dt;a.g.position.z+=a.vz*dt;
-    a.g.rotation.x+=a.spin*dt;a.g.rotation.z+=a.spin*0.6*dt;
-    if(a.g.position.y<0.12){a.g.position.y=0.12;
-      if(Math.abs(a.vy)>0.8){a.vy*=-0.35;a.vx*=0.6;a.vz*=0.6;}
-      else{a.vy=0;a.vx*=0.8;a.vz*=0.8;a.spin*=0.7;a.g.rotation.x+=(Math.PI/2-a.g.rotation.x)*Math.min(1,dt*6);} // 地面にしばらく残る
+    const k=clamp(a.t/a.dur,0,1);
+    a.g.position.lerpVectors(a.from,a.to,k);
+    a.g.position.y+=Math.sin(k*Math.PI)*0.85;   // 放物線で飛んで見やすい場所へ
+    if(k<1){a.g.rotation.x+=a.spin*dt;a.g.rotation.z+=a.spin*0.6*dt;}
+    else{ // 着地して少し跳ねてから、地面にしばらく残る
+      const lt=a.t-a.dur;
+      a.g.position.y=a.to.y+Math.abs(Math.sin(Math.min(1,lt/0.45)*Math.PI))*0.16*(1-Math.min(1,lt/0.45));
+      a.g.rotation.x+=( -Math.PI/2.25-a.g.rotation.x)*Math.min(1,dt*7);
+      a.g.rotation.z+=(0.35-a.g.rotation.z)*Math.min(1,dt*7);
+      a.g.rotation.y=camAz;
     }
     if(a.t>4.6){scene.remove(a.g);disposeGroup(a.g);spitAnims.splice(i,1);}
   }
@@ -1013,41 +1103,61 @@ function updateInvestor(dt){
         investorSay(lines[investor.chatterI++%lines.length]);}}
   }
   const toPet=petPos.clone().sub(g.position);toPet.y=0;const dist=toPet.length();
+  // ペットは養分の方を向きつつ、顔と口がカメラからも見える斜め向きにする
+  const faceInvestor=(blend=0.5)=>{
+    const yawTo=Math.atan2(g.position.x-petPos.x,g.position.z-petPos.z);
+    petYawGoal=angleLerp(yawTo,camAz,blend);
+  };
   const startEaten=()=>{
     investor.state='eaten';investor.t=0;investorSayHide();toastHide();
     playEatSE('scream');setExpr('hungry',0.9);squashKick(2.4);mouthOpen=1;
   };
+  // 脱出が決まった養分は、3種類とも食べられる前に逃げる
+  // （歩き始めてすぐ判定し、脱出予定ならジャンプ・逃げ回り・捕食へ進ませない）
   if(investor.escape&&investor.state==='walk'&&investor.t>investor.escapeAt){
     investor.state='escape';investor.t=0;toastHide();
     investorSay('損切りだー！！');
-    const chute=cone(g,0.62,0.42,pick([0xffd54a,0xff6b9d,0x4fc3f7]),0,2.45,0,18);
-    chute.rotation.x=Math.PI;chute.position.y=2.15;
+    const chute=cone(g,0.58,0.4,pick([0xffd54a,0xff6b9d,0x4fc3f7]),0,2.45,0,18);
+    chute.rotation.x=Math.PI;chute.position.y=2.12;
     investor.chute=chute;
+    // 画面内で見える逃走先（横へ流れて少し上がるだけ。HUDには入らない高さ）
+    const right=investor.right||new THREE.Vector3(Math.cos(camAz),0,-Math.sin(camAz));
+    const toCam=investor.toCam||new THREE.Vector3(Math.sin(camAz),0,Math.cos(camAz));
+    investor.escapeFrom=g.position.clone();
+    investor.escapeTo=g.position.clone()
+      .addScaledVector(right,(investor.side||1)*0.85).addScaledVector(toCam,0.2);
+    // カメラ座標で横方向を制限し、パラシュートごと画面内に収める
+    const rel=investor.escapeTo.clone().sub(investor.petSpot||petPos);
+    const rComp=clamp(rel.dot(right),-1.95,1.95),cComp=clamp(rel.dot(toCam),-0.4,0.85);
+    investor.escapeTo=(investor.petSpot||petPos).clone()
+      .addScaledVector(right,rComp).addScaledVector(toCam,cComp);
+    investor.escapeTo.y=0;
+    // パラシュートごと画面内に収まるよう、逃走中だけ少し引く
+    if(innerWidth<innerHeight){camDistGoal=16.8;camDist=Math.max(camDist,15.8);}
     say('あっ！逃げた…！',2.4);setExpr('sad',2.2);
   }
   if(investor.state==='arrive'){
     // 最初に1秒ほど立ち止まって、カメラ側を向きスマホを見ながら言う
     investor.arriveT+=dt;
     g.position.y=Math.abs(Math.sin(investor.phase*0.45))*0.05;
-    let dy=camAz-g.rotation.y;while(dy>Math.PI)dy-=Math.PI*2;while(dy<-Math.PI)dy+=Math.PI*2;
-    g.rotation.y+=dy*Math.min(1,dt*6);
-    petYawGoal=Math.atan2(g.position.x-petPos.x,g.position.z-petPos.z);
+    g.rotation.y=angleLerp(g.rotation.y,camAz,Math.min(1,dt*6));
+    if(investor.petSpot){const toSpot=investor.petSpot.clone().sub(petPos);toSpot.y=0;
+      if(toSpot.length()>0.05)petPos.addScaledVector(toSpot.normalize(),Math.min(toSpot.length(),dt*2.4));}
+    faceInvestor(0.55);
     if(investor.arriveT>=1.05){investor.state='walk';investor.t=0;toastHide();}
     return;
   }
   if(investor.state==='escape'){
-    // 画面内で見える範囲でパラシュート逃走（端で切れない）
-    const dir=g.position.clone().sub(petPos);dir.y=0;
-    if(dir.lengthSq()<0.01)dir.set(Math.sin(camAz),0,Math.cos(camAz));
-    dir.normalize();
-    g.position.addScaledVector(dir,dt*1.15);
-    const rr=Math.hypot(g.position.x,g.position.z);
-    if(rr>3.15){g.position.x*=3.15/rr;g.position.z*=3.15/rr;}
-    g.position.y+=dt*1.25;
-    g.rotation.y=Math.atan2(dir.x,dir.z);
-    g.rotation.z=Math.sin(investor.t*5)*0.25;
-    if(investor.t>2.4){
+    // パラシュートで横へ流れて逃げる。高さは抑えて吹き出しごと画面内に収める
+    const k=clamp(investor.t/2.3,0,1);
+    const e=1-Math.pow(1-k,2);
+    g.position.lerpVectors(investor.escapeFrom,investor.escapeTo,e);
+    g.position.y=Math.sin(Math.min(1,k*1.15)*Math.PI)*1.05+0.25*Math.sin(k*Math.PI);
+    g.rotation.y=angleLerp(g.rotation.y,camAz+(investor.side||1)*0.45,Math.min(1,dt*5));
+    g.rotation.z=Math.sin(investor.t*5)*0.22;
+    if(investor.t>2.35){
       scene.remove(g);disposeGroup(g);investor=null;investorSayHide();
+      camDistGoal=innerWidth<innerHeight?13.6:12.4;
       // 悔しがる：地団駄＋涙（全身の動き）
       regretT=1.8;squashKick(-3.4);setExpr('sad',2.6);say('くやしい…養分が逃げた',2.6);
       spawnParticles(petPos.clone().add(new THREE.Vector3(0.35,pet.height*0.72,0.3)),'tear',10,0.35);
@@ -1056,51 +1166,75 @@ function updateInvestor(dt){
     }
     return;
   }
-  if(investor.type==='panic'&&investor.state==='walk'&&dist<2.7){
-    investor.state='flee';investor.t=0;investor.chatterT=0;
-    investorSay('うわあ、暴落だ！');
-  }
   if(investor.state==='flee'){
     // スマホの暴落を見て逃げ回る（食べられることには気づかない）。2秒前後は追いかける
-    investor.fleeAngle+=dt*1.55;
-    const tx=Math.cos(investor.fleeAngle)*2.85,tz=Math.sin(investor.fleeAngle)*2.35+0.35;
-    const target=new THREE.Vector3(tx,0,tz);
-    const dir=target.sub(g.position);dir.y=0;
-    if(dir.length()>0.05){dir.normalize();g.position.addScaledVector(dir,dt*2.45);
-      g.rotation.y=Math.atan2(dir.x,dir.z);}
+    // ペットの周りを横に回る楕円軌道で、顔が斜め横から見える向きを保つ
+    investor.fleeAngle+=dt*1.7;
+    const right=investor.right,toCam=investor.toCam;
+    const center=petPos.clone().addScaledVector(toCam,0.35);
+    const target=center.clone()
+      .addScaledVector(right,Math.cos(investor.fleeAngle)*1.95)
+      .addScaledVector(toCam,Math.sin(investor.fleeAngle)*0.95);
+    const dir=target.clone().sub(g.position);dir.y=0;
+    if(dir.length()>0.05){const dn=dir.clone().normalize();
+      g.position.addScaledVector(dn,Math.min(dir.length(),dt*2.6));
+      const travelYaw=Math.atan2(dn.x,dn.z);
+      g.rotation.y=angleLerp(travelYaw,camAz,0.42);}   // 横顔〜斜め前でニヤニヤが見える
     g.position.y=Math.abs(Math.sin(investor.phase*1.3))*0.13;
     const chase=g.position.clone().sub(petPos);chase.y=0;
-    if(chase.length()>0.95){chase.normalize();petPos.addScaledVector(chase,dt*2.55);
-      petYawGoal=Math.atan2(chase.x,chase.z);hopPhase+=dt*13;}
-    if(investor.t>2.35&&(dist<1.25||investor.t>3.4))startEaten();
+    if(chase.length()>1.15){const cn=chase.clone().normalize();
+      petPos.addScaledVector(cn,dt*2.35);hopPhase+=dt*13;}
+    faceInvestor(0.5);
+    if(investor.t>2.35&&(dist<1.7||investor.t>3.4))startEaten();
     return;
   }
   if(investor.state==='walk'){
-    const dir=toPet.clone().normalize();
-    const speed=investor.type==='lever'?2.15:1.55;
-    g.position.addScaledVector(dir,dt*speed);
+    // 斜め横の定位置まで歩く（進行方向とカメラの中間の向き＝顔が見える）
+    const toStage=investor.staging.clone().sub(g.position);toStage.y=0;
+    const stageDist=toStage.length();
+    const dir=stageDist>0.01?toStage.clone().normalize():toPet.clone().normalize();
+    const speed=investor.type==='lever'?1.9:1.5;
+    g.position.addScaledVector(dir,Math.min(stageDist,dt*speed));
     g.position.y=Math.abs(Math.sin(investor.phase))*0.07;
-    g.rotation.y=Math.atan2(dir.x,dir.z);
-    petYawGoal=Math.atan2(-dir.x,-dir.z);
-    if(investor.type==='takane'&&dist<2.15){
-      investor.state='jump';investor.t=0;
-      investor.jumpFrom=g.position.clone();
-      investorSay('ここが底だ！飛び込むぞー！');
-      setExpr('hungry',1.2);mouthOpen=1; // 大きく口を開けて待つ
-    }else if(dist<1.25)startEaten();
+    const travelYaw=Math.atan2(dir.x,dir.z);
+    g.rotation.y=angleLerp(travelYaw,camAz,0.45);
+    if(investor.petSpot){const toSpot=investor.petSpot.clone().sub(petPos);toSpot.y=0;
+      if(toSpot.length()>0.05)petPos.addScaledVector(toSpot.normalize(),Math.min(toSpot.length(),dt*2.4));}
+    faceInvestor(0.5);
+    if(stageDist<=0.12&&!investor.escape){
+      if(investor.type==='takane'){
+        investor.state='jump';investor.t=0;
+        investor.jumpFrom=g.position.clone();
+        investorSay('ここが底だ！飛び込むぞー！');
+        setExpr('hungry',1.2);mouthOpen=1; // 大きく口を開けて待つ
+      }else if(investor.type==='panic'){
+        investor.state='flee';investor.t=0;investor.chatterT=0;
+        investor.fleeAngle=Math.atan2(0.2,(investor.side||1)*1.6);
+        investorSay('うわあ、暴落だ！');
+      }else{
+        investor.state='waitEat';investor.t=0;mouthOpen=1;
+      }
+    }
+  }else if(investor.state==='waitEat'){
+    // レバ養分は定位置で一瞬立ち止まってから食べられる（顔が見える）
+    g.rotation.y=angleLerp(g.rotation.y,camAz,Math.min(1,dt*6));
+    faceInvestor(0.5);mouthOpen=1;
+    if(investor.t>0.4)startEaten();
   }else if(investor.state==='jump'){
-    // 高い放物線を描いて口へ飛び込む
-    const k=clamp(investor.t/0.78,0,1);
+    // 高い放物線を描いて口へ飛び込む（顔はカメラ側を向いたまま）
+    const k=clamp(investor.t/0.82,0,1);
     const mouth=petPos.clone().add(new THREE.Vector3(0,pet.height*0.6,0));
     g.position.lerpVectors(investor.jumpFrom,mouth,k);
-    g.position.y+=Math.sin(k*Math.PI)*1.65;
-    g.rotation.x=-k*2.2;
+    g.position.y+=Math.sin(k*Math.PI)*1.55;
+    g.rotation.y=angleLerp(g.rotation.y,camAz+(investor.side||1)*0.4,Math.min(1,dt*7));
+    g.rotation.z=Math.sin(k*Math.PI)*(investor.side||1)*-0.55;
+    faceInvestor(0.45);
     mouthOpen=1;
     if(k>=1)startEaten();
   }else if(investor.state==='eaten'){
     const k=clamp(investor.t/0.55,0,1);
     g.position.lerp(petPos.clone().add(new THREE.Vector3(0,pet.height*0.55,0)),k*0.35);
-    g.scale.setScalar(0.92*(1-k*0.92));g.rotation.y+=dt*14;
+    g.scale.setScalar(0.92*(1-k*0.92));g.rotation.y+=dt*10;
     mouthOpen=Math.max(0,1-k*1.4);
     if(k>=1){const type=investor.type;scene.remove(g);disposeGroup(g);investor=null;finishEating(type);}
   }
@@ -1328,8 +1462,11 @@ function cancelIdleAction(){
   if(idleAction.prop){scene.remove(idleAction.prop);disposeGroup(idleAction.prop);}
   idleAction=null;
   if(pet){pet.group.rotation.set(0,0,0);
-    if(pet.limbs)for(const l of Object.values(pet.limbs))if(l.userData.basePos)l.position.copy(l.userData.basePos);}
+    if(pet.limbs)for(const l of Object.values(pet.limbs)){
+      if(l.userData.basePos)l.position.copy(l.userData.basePos);
+      l.scale.set(1,1,1);l.quaternion.identity();}}
   petRoot.rotation.z=0;petRoot.position.y=0;
+  camTarget.set(0,1.25,0);camDistGoal=innerWidth<innerHeight?13.6:12.4;
 }
 function startIdleAction(forceId=null){
   const stage=FORMS[S.form].stage,night=isNight();
@@ -1342,10 +1479,22 @@ function startIdleAction(forceId=null){
   idleAction={id:def.id,t:0,dur:def.dur,prop:null,said:false,startPos:petPos.clone(),angle:rand(0,Math.PI*2),phase:0};
   const a=idleAction;
   if(def.id==='phoneWalk'){
-    // 実際に島の端まで歩く（カメラ側の端で見えるように）
-    const ang=camAz+rand(-0.7,0.7);
-    a.edge=new THREE.Vector3(Math.sin(ang)*3.95,0,Math.cos(ang)*3.95);
-    a.dur=6.5;
+    // 実際に島の端まで歩く。縦画面でも切れず足元がボタンに重ならないよう、
+    // 横寄りの端を選び、行動中だけカメラを引いて全身を画面内に収める
+    // 家（-3.55,-0.9）と重ならない側の端を選ぶ
+    let bestEdge=null,bestDist=-1;
+    for(const side of[1,-1]){
+      const ang=camAz+side*rand(1.25,1.42);
+      const e=new THREE.Vector3(Math.sin(ang)*3.8,0,Math.cos(ang)*3.8);
+      const d=Math.hypot(e.x+3.55,e.z+0.9);
+      if(d>bestDist){bestDist=d;bestEdge=e;}
+    }
+    a.edge=bestEdge;
+    a.dur=7.5;
+    // 端まで行っても画面内に収まるよう、注視点を端側へ寄せてカメラを引く（即時反映）
+    camDistGoal=innerWidth<innerHeight?24.0:16.5;
+    camDist=camDistGoal;
+    camTarget.set(a.edge.x*0.55,1.0,a.edge.z*0.55);
     const g=new THREE.Group();scene.add(g);
     box(g,0.3,0.52,0.06,0x111111,0,0,0,0.05);
     const scr=box(g,0.25,0.45,0.02,0x82b1ff,0,0,0.04,0.02);scr.material=new THREE.MeshBasicMaterial({color:0x82b1ff});
@@ -1449,26 +1598,31 @@ function updateIdleAction(dt,t){
     setExpr('sleep',0.4);
   }else if(a.id==='dumbbell'){
     petYawGoal=camAz;
-    const liftY=k<0.18?0.36:0.36+Math.sin(clamp((k-0.18)/0.44,0,1)*Math.PI*0.62)*1.05;
+    // バーは体の正面・胸の高さまで。両手がバーの握り位置（±0.32）に届くよう腕を伸ばす
+    const liftY=k<0.18?0.34:0.34+Math.sin(clamp((k-0.18)/0.44,0,1)*Math.PI*0.6)*0.82;
+    const tremble=k>0.18&&k<0.72?Math.sin(t*44)*0.03:0;
     if(a.prop){
-      a.prop.position.copy(petPos).addScaledVector(fwd,0.78);
-      a.prop.position.y=k<0.72?liftY+Math.sin(t*44)*0.035*(k>0.18?1:0):Math.max(0.36,liftY-(k-0.72)*4.2);
+      a.prop.scale.setScalar(0.88);
+      a.prop.position.copy(petPos).addScaledVector(fwd,0.58);
+      a.prop.position.y=k<0.72?liftY+tremble:Math.max(0.32,liftY-(k-0.72)*3.6);
       a.prop.rotation.y=petYaw;
-      a.prop.rotation.z=k>=0.72?Math.sin((k-0.72)*22)*0.12:Math.sin(t*44)*0.03;
+      a.prop.rotation.z=k>=0.72?Math.sin((k-0.72)*22)*0.12:Math.sin(t*44)*0.025;
     }
     if(k<0.72){
-      petRoot.position.x+=Math.sin(t*46)*0.025;
-      pet.group.rotation.x=0.16;
-      if(limbs){ // 両手でバーをつかんで持ち上げる
-        limbs.armL.rotation.set(-0.95-(liftY-0.36)*0.9,0,0.32);
-        limbs.armR.rotation.set(-0.95-(liftY-0.36)*0.9,0,-0.32);}
+      petRoot.position.x+=Math.sin(t*46)*0.02;
+      pet.group.rotation.x=0.14;
+      if(limbs){ // 両手でバーを握って持ち上げている
+        const barY=(liftY+tremble)/0.88*0.88; // プロップ拡縮込みでも握り位置は同じ高さ
+        aimArm(limbs.armL,new THREE.Vector3(-0.32,barY,0.58));
+        aimArm(limbs.armR,new THREE.Vector3(0.32,barY,0.58));}
       if(!a.said&&k>0.2){a.said=true;say('うおお…重い…！',2);}
       setExpr('sick',0.4);
     }else{
       if(!a.heta){a.heta=true;say('へたった…筋肉も塩漬け…',2.4);squashKick(2.8);setExpr('sad',2);
-        spawnParticles(petPos.clone().addScaledVector(fwd,0.8).add(new THREE.Vector3(0,0.25,0)),'star',10,0.6);}
+        spawnParticles(petPos.clone().addScaledVector(fwd,0.6).add(new THREE.Vector3(0,0.25,0)),'star',10,0.6);}
       pet.group.scale.y*=0.74;pet.group.rotation.x=0.3;
-      if(limbs){limbs.armL.rotation.z=0.25;limbs.armR.rotation.z=-0.25;}
+      if(limbs){for(const arm of[limbs.armL,limbs.armR]){arm.scale.set(1,1,1);arm.quaternion.identity();}
+        limbs.armL.rotation.z=0.25;limbs.armR.rotation.z=-0.25;}
     }
   }else if(a.id==='windowHole'){
     petYawGoal=camAz;
@@ -1488,10 +1642,14 @@ function updateIdleAction(dt,t){
     }
   }else if(a.id==='wickGroom'){
     petYawGoal=camAz;
-    if(limbs){
-      // 手が実際に上ヒゲまで届くよう腕の付け根を上げる
-      limbs.armR.position.y=pet.height-0.42;
-      limbs.armR.rotation.set(-0.5+Math.sin(t*7)*0.4,0,-2.75);
+    if(limbs&&pet.wickPos){
+      // 腕の付け根は体につけたまま伸ばし、手が上ヒゲの先まで実際に届く
+      const target=pet.wickPos.clone();
+      target.x+=Math.sin(t*7)*0.13;                 // こすって整える動き
+      target.y-=0.06+Math.abs(Math.sin(t*7))*0.08;
+      target.z+=0.62;                                 // 体の前面より手前で見えるように
+      aimArm(limbs.armR,target);
+      limbs.armL.scale.set(1,1,1);limbs.armL.quaternion.identity();
       limbs.armL.rotation.z=0.95;
     }
     pet.group.rotation.z=Math.sin(t*7)*0.06;
@@ -1945,30 +2103,62 @@ function animate(){
   if(boardTimer<=0){boardTimer=2.2;boardPrice=clamp(boardPrice+rand(-320,340),28000,52000);boardHist.push(boardPrice);boardHist.shift();drawBoard(nightFactor>0.6);}
   if(bubbleTimer>0){bubbleTimer-=dt;if(bubbleTimer<=0)bubbleEl.classList.remove('show');}
   if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.classList.remove('show');}
-  /* 吹き出し位置 */
-  const bp=petPos.clone().add(new THREE.Vector3(0,(pet?pet.height:1.6)+0.85,0)).project(camera);
-  let petBx=clamp((bp.x*0.5+0.5)*innerWidth,92,innerWidth-92);
-  let petBy=Math.max(138,(-bp.y*0.5+0.5)*innerHeight);
-  if(investor){
-    const ip=investor.group.position.clone().add(new THREE.Vector3(0,2.2,0)).project(camera);
-    const halfW=Math.max(70,investorBubbleEl.offsetWidth/2+6);
-    let invBx=clamp((ip.x*0.5+0.5)*innerWidth,halfW,Math.max(halfW,innerWidth-halfW));
-    let invBy=Math.max(132,(-ip.y*0.5+0.5)*innerHeight);
-    // 吹き出し同士が重ならないよう、養分側を横と上へ逃がす（顔も隠さない）
-    if(Math.abs(invBx-petBx)<215&&Math.abs(invBy-petBy)<115){
-      const side=invBx<=petBx?-1:1;
-      invBx=clamp(petBx+side*215,halfW,Math.max(halfW,innerWidth-halfW));
-      invBy=Math.max(132,Math.min(invBy,petBy)-70);
-      if(Math.abs(invBx-petBx)<180)petBy=Math.min(innerHeight-200,petBy+64);
+  /* 吹き出し位置：HUD・下ボタン・お互い・キャラの顔と重ならないように配置する */
+  {
+    const W=innerWidth,H=innerHeight;
+    const hudEl=document.getElementById('hud'),actEl=document.getElementById('actions');
+    const hudBottom=hudEl?hudEl.getBoundingClientRect().bottom:110;
+    const actTop=actEl?actEl.getBoundingClientRect().top:H-80;
+    const project=(v3)=>{const p=v3.clone().project(camera);
+      return{x:(p.x*0.5+0.5)*W,y:(-p.y*0.5+0.5)*H};};
+    const placeBubble=(el,anchor,facePt,sideHint)=>{
+      const bw=el.offsetWidth||150,bh=el.offsetHeight||44;
+      let x=clamp(anchor.x,bw/2+6,Math.max(bw/2+6,W-bw/2-6));
+      // transform:translate(-50%,-100%) なので top は吹き出しの下端
+      let y=clamp(anchor.y,hudBottom+bh+8,Math.max(hudBottom+bh+8,actTop-8));
+      // 顔の上に乗る場合は横へ逃がす
+      if(facePt&&Math.abs(x-facePt.x)<bw/2+34&&y>facePt.y-58&&y-bh<facePt.y+44){
+        const side=sideHint||(x<=facePt.x?-1:1);
+        x=clamp(facePt.x+side*(bw/2+52),bw/2+6,Math.max(bw/2+6,W-bw/2-6));
+        if(Math.abs(x-facePt.x)<bw/2+34) // 横に逃げ切れない小画面では顔の上へ
+          y=clamp(facePt.y-64,hudBottom+bh+8,Math.max(hudBottom+bh+8,actTop-8));
+      }
+      el.style.left=x+'px';el.style.top=y+'px';
+      return{x,y,bw,bh,x1:x-bw/2,x2:x+bw/2,y1:y-bh,y2:y};
+    };
+    const petHead=petPos.clone().add(new THREE.Vector3(0,(pet?pet.height:1.6)+0.8,0));
+    const petFace=project(petPos.clone().add(new THREE.Vector3(0,(pet?pet.height:1.6)*0.68,0)));
+    const petRect=placeBubble(bubbleEl,project(petHead),petFace,investor?(investor.side||1)*-1:0);
+    if(investor){
+      const invHead=investor.group.position.clone().add(new THREE.Vector3(0,2.15,0));
+      const invFace=project(investor.group.position.clone().add(new THREE.Vector3(0,1.35,0)));
+      let invRect=placeBubble(investorBubbleEl,project(invHead),invFace,investor.side||1);
+      // 吹き出し同士が重なったら養分側を反対側・上へ逃がす
+      const overlaps=(a,b)=>a.x1<b.x2+6&&a.x2>b.x1-6&&a.y1<b.y2+6&&a.y2>b.y1-6;
+      if(bubbleEl.classList.contains('show')&&overlaps(invRect,petRect)){
+        const bw=invRect.bw,bh=invRect.bh;
+        const side=(investor.side||1);
+        const tries=[
+          {x:invFace.x+side*(bw/2+58),y:invRect.y},
+          {x:invFace.x-side*(bw/2+58),y:invRect.y},
+          {x:invRect.x,y:petRect.y1-10},
+          {x:invFace.x+side*(bw/2+58),y:petRect.y1-10},
+          {x:invFace.x-side*(bw/2+58),y:petRect.y1-10},
+        ];
+        for(const tr of tries){
+          const x=clamp(tr.x,bw/2+6,Math.max(bw/2+6,W-bw/2-6));
+          const y=clamp(tr.y,hudBottom+bh+8,Math.max(hudBottom+bh+8,actTop-8));
+          const cand={x,y,bw,bh,x1:x-bw/2,x2:x+bw/2,y1:y-bh,y2:y};
+          const faceHit=(f)=>Math.abs(x-f.x)<bw/2+30&&y>f.y-54&&y-bh<f.y+40;
+          if(!overlaps(cand,petRect)&&!faceHit(petFace)&&!faceHit(invFace)){
+            investorBubbleEl.style.left=x+'px';investorBubbleEl.style.top=y+'px';
+            invRect=cand;break;
+          }
+        }
+      }
     }
-    // ペットの顔の上に養分吹き出しが乗らないよう、近ければ下へずらす
-    if(Math.abs(invBx-petBx)<150&&invBy>petBy&&invBy<petBy+230)
-      invBx=clamp(invBx+(invBx<=petBx?-120:120),halfW,Math.max(halfW,innerWidth-halfW));
-    investorBubbleEl.style.left=invBx+'px';
-    investorBubbleEl.style.top=invBy+'px';
+    if(performance.now()<mangaUntil)layoutManga();
   }
-  bubbleEl.style.left=petBx+'px';
-  bubbleEl.style.top=petBy+'px';
   hudTimer-=dt;if(hudTimer<=0){hudTimer=0.5;updateHUD();}
   updateCamera();
   renderer.render(scene,camera);
@@ -2068,7 +2258,8 @@ function buildMiniScene(){
   box(bg,7.6,4.4,0.22,0x263238,0,3.1,0,0.015);
   const face=new THREE.Mesh(new THREE.PlaneGeometry(7.25,4.05),new THREE.MeshBasicMaterial({color:0x10233c}));
   face.position.set(0,3.1,0.13);bg.add(face);
-  for(let i=0;i<6;i++){const t=candleTreeMini(-6.4+i*2.55,-4.4,0.9,i%2===0);miniScene.add(t);}
+  // 装飾は背景ボードの左右だけに置き、チャートに重ねない
+  [-6.6,-5.35,-4.35,4.35,5.35,6.6].forEach((x,i)=>{const t=candleTreeMini(x,-4.7,0.9,i%2===0);miniScene.add(t);});
   fitMiniCamera();
   return miniScene;
 }
@@ -2359,6 +2550,7 @@ const gameQuiz={
   pickQuestion(){
     // 伝説は通常名に統合（出題プールから除外）。同じラウンドで重複させない
     const pool=CHARACTERS.filter(c=>c.stage>=2&&c.stage<=6);
+    if(this.forceId&&FORMS[this.forceId]){const a=FORMS[this.forceId];this.forceId=null;return this.makeChoices(a,pool);}
     if(this.review.length&&this.q>=3){
       const rid=this.review.shift();
       const answer=FORMS[rid];
@@ -2385,14 +2577,20 @@ const gameQuiz={
     this.q++;this.lock=false;this.ready=false;
     const{answer,choices}=this.pickQuestion();this.answer=answer;this.choices=choices;
     if(this.board){ctx.group.remove(this.board);disposeGroup(this.board);}
-    this.board=new THREE.Group();this.board.position.set(0,0.95,-3.4);ctx.group.add(this.board);
+    // 背景ボード面（中心y3.1・高さ4.05・幅7.25、z=-5.27）のすぐ手前に置き、
+    // ヒゲ・ブラケット含めチャート全体が面の内側に収まるよう逆算する
+    this.board=new THREE.Group();this.board.position.set(0,1.42,-5.02);ctx.group.add(this.board);
     const data=this.expandChart(answer),n=data.length;
-    const step=Math.min(0.48,5.9/n); // 背景ボード（幅7.6）の中に全体が収まる
+    const step=Math.min(0.62,6.35/n);
     // 値幅をボードの高さに正規化（形・本数はそのまま）
     let vMin=1e9,vMax=-1e9;
     for(const d of data){vMin=Math.min(vMin,d.c[3]);vMax=Math.max(vMax,d.c[2]);}
     if(answer.neck!=null){vMin=Math.min(vMin,answer.neck);vMax=Math.max(vMax,answer.neck);}
-    const scale=3.05/Math.max(1.2,vMax-vMin);
+    const scale=3.18/Math.max(1.2,vMax-vMin);
+    // 検証用：チャート全体の範囲（ワールド座標）とボード面の範囲
+    const chartW=(n-1)*step+Math.min(0.5,step*0.85);
+    this.chartBounds={minX:-chartW/2,maxX:chartW/2,minY:1.42-0.29,maxY:1.42+3.18,
+      face:{minX:-3.625,maxX:3.625,minY:3.1-4.05/2,maxY:3.1+4.05/2}};
     this.coreCount=data.filter(d=>d.core).length;
     const coreIdx=data.map((d,i)=>d.core?i:-1).filter(i=>i>=0);
     this.candles=data.map((d,i)=>{
@@ -2409,13 +2607,13 @@ const gameQuiz={
     // 答え部分の下にブラケット
     if(coreIdx.length){
       const x1=(coreIdx[0]-(n-1)/2)*step,x2=(coreIdx[coreIdx.length-1]-(n-1)/2)*step;
-      const br=box(this.board,Math.max(0.5,x2-x1+step*0.9),0.09,0.1,0xffd54a,(x1+x2)/2,-0.3,0.42,0.02);
+      const br=box(this.board,Math.max(0.5,x2-x1+step*0.9),0.09,0.1,0xffd54a,(x1+x2)/2,-0.24,0.42,0.02);
       br.material=new THREE.MeshBasicMaterial({color:0xffd54a});
     }
     this.readyAt=n*0.09+0.4;
     this.neckLine=null;
     if(answer.neck!=null){
-      this.neckLine=box(this.board,Math.min(7.2,n*step+0.5),0.07,0.12,0xffd54a,0,(answer.neck-vMin)*scale,0.42,0.02);
+      this.neckLine=box(this.board,Math.min(6.9,n*step+0.5),0.07,0.12,0xffd54a,0,(answer.neck-vMin)*scale,0.42,0.02);
       this.neckLine.material=new THREE.MeshBasicMaterial({color:0xffd54a});
       this.neckLine.visible=false;
     }
@@ -2566,41 +2764,52 @@ const gameStopLoss={
   desc:'偽の反発に騙されず、退場ラインの前に損切りせよ',
   init(ctx){this.round=0;this.newRound(ctx);},
   onPlayStart(ctx){ctx.msg('第'+this.round+'ラウンド：下落がはっきりしたら損切り！');},
-  newRound(ctx){
-    this.round++;this.p=0;this.done=false;this.autoT=0;this.drawnIdx=-1;this.revealed=false;
-    this.speed=rand(0.08,0.105);
+  genPath(){
+    const speed=rand(0.08,0.105);
     // 展開：退場まで落ちる／本物に反発して戻る／だらだら下げる
     const roll=Math.random();
-    this.kind=roll<0.55?'crash':(roll<0.82?'rebound':'slow');
-    this.path=[];let y=8.6;this.startY=y;
+    const kind=roll<0.55?'crash':(roll<0.82?'rebound':'slow');
+    const path=[];let y=8.6;const startY=y;
     const rebounds=new Set();
     while(rebounds.size<3)rebounds.add(Math.floor(rand(10,40)));
     for(let i=0;i<=60;i++){
-      this.path.push(y);
-      if(this.kind==='rebound'&&i>=38)y+=rand(0.22,0.42);        // 本物の反発
+      path.push(y);
+      if(kind==='rebound'&&i>=38)y+=rand(0.22,0.42);        // 本物の反発
       else if(rebounds.has(i))y+=rand(0.7,1.3);                    // 偽の反発
-      else y-=rand(0.1,0.3)*(this.kind==='crash'?1.3:(this.kind==='slow'?0.72:1.0));
+      else y-=rand(0.1,0.3)*(kind==='crash'?1.3:(kind==='slow'?0.72:1.0));
       y=clamp(y,0.4,9.6);
     }
-    if(this.kind==='crash'&&this.path[60]>1.0){
-      for(let i=44;i<=60;i++)this.path[i]=Math.min(this.path[i],this.path[43]-(i-43)*0.45);
+    if(kind==='crash'&&path[60]>1.0){
+      for(let i=44;i<=60;i++)path[i]=Math.min(path[i],path[43]-(i-43)*0.45);
     }
-    if(this.kind==='rebound')this.path[60]=Math.max(this.path[60],this.startY*0.96);
-    this.exitY=1.15;
-    this.clearIdx=this.path.findIndex(v=>v<=this.startY*0.74); // 下落がはっきりした時点
-    if(this.clearIdx<0)this.clearIdx=42;
+    if(kind==='rebound')path[60]=Math.max(path[60],startY*0.96);
+    let clearIdx=path.findIndex(v=>v<=startY*0.74); // 下落がはっきりした時点
+    if(clearIdx<0)clearIdx=42;
+    return{speed,kind,path,startY,exitY:1.15,clearIdx};
+  },
+  newRound(ctx){
+    this.round++;this.p=0;this.done=false;this.autoT=0;this.drawnIdx=-1;this.revealed=false;
+    Object.assign(this,this.genPath());
     if(this.board){ctx.group.remove(this.board);disposeGroup(this.board);}
     this.board=new THREE.Group();this.board.position.set(0,0.55,-2.0);ctx.group.add(this.board);
-    const exit=box(this.board,7.4,0.12,0.3,0xe53935,0,this.exitY*0.42,0.3,0.02);
+    const exit=box(this.board,6.1,0.12,0.3,0xe53935,0,this.exitY*0.42,0.3,0.02);
     exit.material=new THREE.MeshBasicMaterial({color:0xe53935});
-    this.marker=ctx.candle(-3.5,this.path[0]*0.42,0.55,0.95,BLUE);
+    // いつが損切りのタイミングか分かるよう、下落がはっきりした時点からの
+    // 「損切りゾーン」を帯で表示する（入ると光って知らせる）
+    const zoneX0=-2.9+(this.clearIdx/60)*5.8,zoneX1=-2.9+((this.clearIdx+16)/60)*5.8;
+    this.zoneBand=box(this.board,Math.max(0.3,zoneX1-zoneX0),4.15,0.06,0x69f0ae,(zoneX0+zoneX1)/2,2.05,-0.12,0);
+    this.zoneBand.material=new THREE.MeshBasicMaterial({color:0x69f0ae,transparent:true,opacity:0.1,depthWrite:false});
+    this.zoneLine=box(this.board,0.09,4.15,0.08,0x69f0ae,zoneX0,2.05,0.02,0);
+    this.zoneLine.material=new THREE.MeshBasicMaterial({color:0x69f0ae,transparent:true,opacity:0.55});
+    this.zonePhase='before';
+    this.marker=ctx.candle(-2.9,this.path[0]*0.42,0.55,0.95,BLUE);
     this.marker.position.z=0.55;
     this.prevPt=null;
     if(this.inv){ctx.group.remove(this.inv.group);disposeGroup(this.inv.group);}
     this.inv=buildInvestor('panic');this.inv.group.scale.setScalar(0.8);
-    this.inv.group.position.set(2.95,0,0.6);this.inv.group.rotation.y=-0.6;ctx.group.add(this.inv.group);
+    this.inv.group.position.set(2.72,0,0.95);this.inv.group.rotation.y=-0.6;ctx.group.add(this.inv.group);
     ctx.msg('第'+this.round+'ラウンド：下落がはっきりしたら損切り！');
-    ctx.sub('赤い線＝退場ライン。下落がはっきりした直後が最高点、遅れるほど減点。');
+    ctx.sub('赤い線＝退場ライン。緑の帯＝損切りゾーン。下落がはっきりしたら早めに切ろう。');
     ctx.controls([{label:'✂️ 損切り！',bg:'#ffcdd2',onClick:()=>this.cut(ctx)}]);
   },
   scoreAt(idx){
@@ -2610,11 +2819,13 @@ const gameStopLoss={
     if(y<=this.exitY)return{pts:0,msg:'退場ライン突破…0点'};
     if(idx<this.clearIdx-16||drop<0.08)return{pts:2,msg:'まだ始まってない！早すぎ損切り +2'};
     if(idx<this.clearIdx){
-      const pts=Math.round(6+14*(idx-(this.clearIdx-16))/16);
+      const pts=Math.round(10+17*(idx-(this.clearIdx-16))/16);
       return{pts,msg:'下落は見えてきた。早めの損切り +'+pts};
     }
+    // 下落がはっきりしてから少しの間は満点、その後は少しずつ減点
+    // （30点は約1秒、20点以上は約3秒取れる幅）
     const late=idx-this.clearIdx;
-    let pts=Math.round(30-late*1.15-Math.max(0,drop-0.34)*34);
+    let pts=late<=5?30:Math.round(30-(late-5)*0.85-Math.max(0,drop-0.5)*18);
     pts=clamp(pts,3,30);
     const wound=drop<0.34?'傷が浅い！':drop<0.55?'まだ助かる傷！':drop<0.77?'かなり痛い傷…':'重傷…ほぼ退場';
     return{pts,msg:(pts>=28?'完璧な損切り！':pts>=20?'いい損切り！':pts>=12?'遅めの損切り':'遅すぎる損切り')+wound+' +'+pts};
@@ -2622,9 +2833,9 @@ const gameStopLoss={
   revealFuture(ctx,fromIdx){
     // 持ち続けた場合の結果が分かるよう、残りの値動きを薄く表示する
     if(this.revealed)return;this.revealed=true;
-    let prev=new THREE.Vector3(-3.5+(fromIdx/60)*7,this.path[fromIdx]*0.42,0.18);
+    let prev=new THREE.Vector3(-2.9+(fromIdx/60)*5.8,this.path[fromIdx]*0.42,0.18);
     for(let i=fromIdx+1;i<=60;i++){
-      const pt=new THREE.Vector3(-3.5+(i/60)*7,this.path[i]*0.42,0.18);
+      const pt=new THREE.Vector3(-2.9+(i/60)*5.8,this.path[i]*0.42,0.18);
       const len=prev.distanceTo(pt);
       const seg=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,len,6),
         new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.45}));
@@ -2658,12 +2869,26 @@ const gameStopLoss={
     }
     this.p+=dt*this.speed;
     const idx=Math.min(60,Math.floor(this.p*60));
-    const x=-3.5+this.p*7,y=this.path[idx];
+    // 損切りゾーンに入ったら帯を光らせ、案内も切り替える
+    const lateNow=idx-this.clearIdx;
+    const phase=lateNow<0?'before':(lateNow<=16?'zone':'late');
+    if(this.zoneBand){
+      if(phase==='zone'){this.zoneBand.material.opacity=0.3+Math.sin(t*7)*0.1;
+        this.zoneBand.material.color.setHex(0x69f0ae);this.zoneLine.material.opacity=0.95;}
+      else if(phase==='late'){this.zoneBand.material.opacity=0.13;
+        this.zoneBand.material.color.setHex(0xffb74d);this.zoneLine.material.opacity=0.5;}
+      else{this.zoneBand.material.opacity=0.1;this.zoneLine.material.opacity=0.55;}
+    }
+    if(phase!==this.zonePhase){this.zonePhase=phase;
+      if(phase==='zone')ctx.sub('いま！下落がはっきりした。早めに損切り！');
+      else if(phase==='late')ctx.sub('遅れてる…でも退場ラインの前に切ろう！');
+    }
+    const x=-2.9+this.p*5.8,y=this.path[idx];
     this.marker.position.x=x;this.marker.position.y=y*0.42;
     this.marker.rotation.z=Math.sin(t*6)*0.1;
     while(this.drawnIdx<idx){
       this.drawnIdx++;
-      const i=this.drawnIdx,px=-3.5+(i/60)*7,py=this.path[i]*0.42;
+      const i=this.drawnIdx,px=-2.9+(i/60)*5.8,py=this.path[i]*0.42;
       if(this.prevPt){
         const a=this.prevPt,b=new THREE.Vector3(px,py,0.25);
         const len=a.distanceTo(b);
@@ -2721,9 +2946,35 @@ window.CANDLEPET={
   miniExpRemaining:()=>miniExpRemaining(),
   miniReward:(score,id)=>miniReward(score,MINI_GAMES.find(g=>g.id===id)||miniCur),
   quizAnswer:()=>gameQuiz.answer?gameQuiz.answer.id:null,
+  quizForce:(id)=>{gameQuiz.forceId=id;if(miniCtx)gameQuiz.nextQ(miniCtx);return gameQuiz.answer?gameQuiz.answer.id:null;},
+  quizBounds:()=>gameQuiz.chartBounds||null,
+  quizCoreCount:()=>gameQuiz.coreCount||0,
+  stoplossStats:(trials)=>{
+    const bak={path:gameStopLoss.path,kind:gameStopLoss.kind,clearIdx:gameStopLoss.clearIdx,
+      startY:gameStopLoss.startY,exitY:gameStopLoss.exitY,speed:gameStopLoss.speed};
+    let t30=0,t20=0,n=trials||300,exitCount=0,shallow77=0;
+    for(let i=0;i<n;i++){
+      Object.assign(gameStopLoss,gameStopLoss.genPath());
+      const secPerIdx=1/(gameStopLoss.speed*60);
+      let c30=0,c20=0;
+      for(let idx=gameStopLoss.clearIdx;idx<=60;idx++){
+        const pts=gameStopLoss.scoreAt(idx).pts;
+        if(pts>=30)c30++;if(pts>=20)c20++;
+      }
+      t30+=c30*secPerIdx;t20+=c20*secPerIdx;
+      if(gameStopLoss.path[60]<=gameStopLoss.exitY)exitCount++;
+      // 77%下落時点の表示チェック
+      const idx77=gameStopLoss.path.findIndex(v=>(gameStopLoss.startY-v)/gameStopLoss.startY>=0.77);
+      if(idx77>=0&&gameStopLoss.scoreAt(idx77).msg.includes('傷が浅い'))shallow77++;
+    }
+    Object.assign(gameStopLoss,bak);
+    return{trials:n,avgSec30:t30/n,avgSec20:t20/n,exitRate:exitCount/n,shallow77};
+  },
   quizChoose:(id)=>gameQuiz.answerQ(miniCtx,FORMS[id]),
   reset:()=>restartEgg(false),
   idle:()=>idleAction?idleAction.id:null,
+  idleInfo:()=>idleAction?{id:idleAction.id,t:idleAction.t,dur:idleAction.dur,phase:idleAction.phase||0}:null,
+  investorInfo:()=>investor?{state:investor.state,t:investor.t,escape:investor.escape,type:investor.type}:null,
   startIdle:(id)=>startIdleAction(id||null),
   cancelIdle:()=>cancelIdleAction(),
   investor:()=>investor?{state:investor.state,pos:investor.group.position.toArray(),rotY:investor.group.rotation.y}:null,
@@ -2732,6 +2983,7 @@ window.CANDLEPET={
   addEaten:(type,n)=>{for(let i=0;i<(n||1);i++)recordEaten(type||'takane');save();},
   mouthOpen:()=>mouthOpen,
   forceEscape:()=>{if(investor){investor.escape=true;investor.escapeAt=0;}},
+  setEscape:(v)=>{if(investor)investor.escape=!!v;return investor?investor.escape:null;},
   investorState:()=>investor?investor.state:null,
   games:()=>({catch:gameCatch,quiz:gameQuiz,updown:gameUpDown,stoploss:gameStopLoss}),
   miniCtx:()=>miniCtx,

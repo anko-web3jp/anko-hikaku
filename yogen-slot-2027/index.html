@@ -4,120 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027年 投資の未来予言スロット｜毛根女子</title>
-<meta name="description" content="3つのリールを止めて、2027年のあなたの投資の未来を占うお正月スロット。結果はXでシェア！">
+<meta name="description" content="お正月のおみくじ。引くと3つの言葉がつながって、2027年のあなたの投資の未来を予言します。結果はXでシェア！">
 <meta name="theme-color" content="#7A1218">
-<link rel="icon" type="image/png" href="img/favicon.v2.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.v2.png">
-
-<!-- OGP / Twitter Card（2027年版） -->
+<link rel="icon" type="image/png" href="img/favicon.v3.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.v3.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="投資の未来予言スロット">
 <meta property="og:title" content="2027年 投資の未来予言スロット">
-<meta property="og:description" content="3つのリールを止めて、2027年のあなたの投資の未来を占おう！未年のひつじが案内するお正月スロット。">
+<meta property="og:description" content="お正月のおみくじ。引いて、つながった予言を見て、シェア。">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://anko-web3jp.github.io/anko-hikaku/yogen-slot-2027/">
-<meta property="og:image" content="https://anko-web3jp.github.io/anko-hikaku/yogen-slot-2027/img/og-2027.v2.jpg">
+<meta property="og:image" content="https://anko-web3jp.github.io/anko-hikaku/yogen-slot-2027/img/og-2027.v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027年 投資の未来予言スロット">
-<meta name="twitter:description" content="3つのリールを止めて、2027年のあなたの投資の未来を占おう！未年のひつじが案内するお正月スロット。">
-<meta name="twitter:image" content="https://anko-web3jp.github.io/anko-hikaku/yogen-slot-2027/img/og-2027.v2.jpg">
+<meta name="twitter:description" content="お正月のおみくじ。引いて、つながった予言を見て、シェア。">
+<meta name="twitter:image" content="https://anko-web3jp.github.io/anko-hikaku/yogen-slot-2027/img/og-2027.v3.jpg">
 <meta name="twitter:creator" content="@moukon_genius">
-
-<link rel="stylesheet" href="assets/style.v1.css">
+<link rel="stylesheet" href="assets/style.v2.css">
 </head>
-<body>
-<div class="page">
-
-  <header class="hero">
-    <p class="kinga"><span>謹賀新年</span></p>
-    <h1>
-      <span class="y">2027年</span>
-      <span class="t1">投資の未来予言</span>
-      <span class="t2">スロット</span>
-    </h1>
-    <p class="lead">3つのリールを止めて、今年の運命を占おう！</p>
+<body data-screen="start">
+<div class="app" id="app">
+  <header class="top">
+    <h1 class="logo">2027年 投資の未来予言</h1>
+    <button type="button" class="sound-btn" id="soundBtn" aria-label="音のオンオフ" aria-pressed="false">
+      <svg id="soundIconOff" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path stroke="#b81d22" stroke-width="2.4" stroke-linecap="round" d="M16 9l6 6M22 9l-6 6"/></svg>
+      <svg id="soundIconOn" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" hidden><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+    </button>
   </header>
 
-  <main class="cabinet-wrap">
-    <!-- 3Dステージ（WebGL不可時は2D版に自動切替） -->
-    <section class="stage" id="stage" aria-label="予言スロット">
-      <div class="stage-gl" id="stageGl"></div>
+  <main class="main" id="main">
+    <div class="gl" id="gl" aria-hidden="true"></div>
+    <img class="chara-dom" id="charaDom" src="img/chara-peek.v2.webp" width="320" height="411" alt="腕組みする毛根女子">
+    <div class="aura" id="aura" aria-hidden="true"></div>
 
-      <div class="loader" id="loader" aria-hidden="true">
-        <div class="loader-candles">
-          <span class="candle up"></span><span class="candle down"></span><span class="candle up"></span><span class="candle down"></span><span class="candle up"></span>
-        </div>
-        <p>予言を準備中…</p>
-      </div>
-
-      <div class="reach-veil" id="reachVeil" hidden></div>
-      <p class="reach-label" id="reachLabel" hidden>リーチ！</p>
-      <p class="slam" id="slam" hidden></p>
-
-      <div class="bubble" id="bubble"><span id="speech">あけおめ！2027年の運勢、占ってやるよ</span></div>
-
-      <button type="button" class="icon-btn sound-btn" id="soundBtn" aria-label="音のオンオフ" aria-pressed="false">
-        <svg id="soundIconOff" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path stroke="#b81d22" stroke-width="2.4" stroke-linecap="round" d="M16 9l6 6M22 9l-6 6"/></svg>
-        <svg id="soundIconOn" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" hidden><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
-      </button>
-      <button type="button" class="icon-btn zukan-btn" id="zukanBtn" aria-label="今年の運勢図鑑を開く">
-        <span aria-hidden="true">図鑑</span>
-      </button>
-
-      <!-- 2Dフォールバック -->
-      <div class="fallback2d" id="fallback2d" hidden>
-        <div class="fb-host">
-          <img class="fb-chara" src="img/chara-peek.v1.webp" width="320" height="411" alt="腕組みで占う毛根女子のキャラ">
-          <p class="fb-title">◆ 2027 投資の未来予言 ◆</p>
-        </div>
-        <div class="reels2d" id="reels2d"></div>
-      </div>
-    </section>
-
-    <div class="stop-row" id="stopRow">
-      <button type="button" class="stop-btn" id="stop0" disabled>ストップ</button>
-      <button type="button" class="stop-btn" id="stop1" disabled>ストップ</button>
-      <button type="button" class="stop-btn" id="stop2" disabled>ストップ</button>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-candles"><span class="candle up"></span><span class="candle down"></span><span class="candle up"></span><span class="candle down"></span><span class="candle up"></span></div>
     </div>
 
-    <p class="hint" id="hint">3つの言葉がつながって、今年の運命を予言する</p>
-
-    <button type="button" class="spin" id="spin">回す</button>
+    <section class="draw" id="draw" hidden aria-live="polite">
+      <p class="counter" id="counter">1 / 3</p>
+      <div class="plate-wrap" id="plateWrap">
+        <div class="plate" id="plate"><span class="plate-word" id="plateWord"></span></div>
+      </div>
+      <div class="doon" id="doon" hidden>
+        <div class="doon-lines" id="doonLines"></div>
+      </div>
+    </section>
 
     <section class="result" id="result" hidden aria-live="polite">
-      <p class="today-badge" id="todayBadge" hidden>本日の予言</p>
-      <div class="stamp" id="rank" aria-hidden="true"></div>
-      <p class="r-label" id="rLabel">2027年のあなたの投資</p>
-      <p class="r-sentence" id="rSentence"></p>
+      <div class="r-top">
+        <div class="stamp" id="rank"></div>
+        <p class="today-badge" id="todayBadge" hidden>本日の予言</p>
+      </div>
+      <div class="r-sentence" id="rSentence"></div>
+      <div class="r-stars" id="rStars"></div>
       <div class="r-host">
-        <img class="r-face" id="rFace" src="img/chara-peek.v1.webp" width="320" height="411" alt="">
+        <img class="r-face" id="rFace" src="img/chara-peek.v2.webp" width="320" height="411" alt="">
         <p class="r-comment" id="rComment"></p>
       </div>
-      <div class="save-row">
-        <button type="button" class="save-btn" id="saveBtn" disabled>結果画像を保存</button>
-        <button type="button" class="share-img-btn" id="shareImgBtn" hidden>画像で共有</button>
+      <div class="r-btns">
+        <button type="button" class="btn save" id="saveBtn" disabled>結果画像を保存</button>
+        <a class="btn share-quote" id="shareQuoteBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Xで引用してシェア</a>
+        <a class="btn share-plain" id="shareBtn" href="#" target="_blank" rel="noopener noreferrer"><span id="shareBtnLabel">Xでシェア</span></a>
+        <button type="button" class="btn again" id="againBtn">もう一回引く</button>
       </div>
-      <a class="share" id="shareQuoteBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        <span>Xでシェア（毛根女子のポストを引用）</span>
-      </a>
-      <a class="share share-sub" id="shareBtn" href="#" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        <span id="shareBtnLabel">Xでシェア</span>
-      </a>
-      <p class="save-hint">保存した画像を添付するとさらに目立つよ</p>
     </section>
+
+    <div class="crack" id="crack" aria-hidden="true"></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
   </main>
 
-  <footer class="foot">
-    <p>※ネタです。当たっても外れても、投資は自己責任で！</p>
-    <p>作：<a href="https://x.com/moukon_genius" target="_blank" rel="noopener noreferrer">毛根女子 @moukon_genius</a></p>
-  </footer>
-</div>
+  <div class="start-ctl" id="startCtl">
+    <button type="button" class="draw-btn" id="drawBtn">引く</button>
+  </div>
 
-<div class="confetti" id="confetti" aria-hidden="true"></div>
+  <footer class="foot">※ネタです。投資は自己責任で！　作：毛根女子</footer>
+</div>
 
 <div class="overlay" id="saveOverlay" hidden>
   <div class="sheet" role="dialog" aria-label="結果画像">
@@ -127,27 +91,18 @@
   </div>
 </div>
 
-<div class="overlay" id="zukanOverlay" hidden>
-  <div class="sheet zukan-sheet" role="dialog" aria-label="今年の運勢図鑑">
-    <p class="sheet-msg">今年の運勢図鑑</p>
-    <p class="zukan-rate" id="zukanRate">コンプ率 0%</p>
-    <div class="zukan-grid" id="zukanGrid"></div>
-    <p class="zukan-note">結果のランクと特別演出を集めよう。記録はこの端末だけに保存されます。</p>
-    <button type="button" class="sheet-close" id="zukanClose">閉じる</button>
-  </div>
-</div>
-
 <div class="debug" id="debugPanel" hidden>
   <p>デバッグ強制発生</p>
-  <button type="button" data-force="jackpot">激アツ</button>
+  <button type="button" data-force="jackpot">大吉</button>
+  <button type="button" data-force="good">吉</button>
+  <button type="button" data-force="none">末吉</button>
   <button type="button" data-force="bad">大凶</button>
   <button type="button" data-force="absurd">ぶっ飛び</button>
-  <button type="button" data-force="normal">普通</button>
-  <button type="button" data-force="premium">プレミア</button>
-  <button type="button" data-force="reach">リーチ</button>
+  <button type="button" data-force="promote">昇格</button>
+  <button type="button" data-force="confirm">確定</button>
 </div>
 
 <noscript><p style="text-align:center;color:#fff">JavaScriptをオンにしてね！</p></noscript>
-<script src="assets/app.v2.js"></script>
+<script src="assets/app.v3.js"></script>
 </body>
 </html>

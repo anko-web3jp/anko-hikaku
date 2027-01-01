@@ -521,6 +521,44 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
  #hallPlaque{padding:8px 10px}
  .hallChip{min-height:42px}
 }
+
+/* 自慢タイム・資産ルーム・シェア共通 */
+.shareBtn{white-space:nowrap;word-break:keep-all;color:#fff!important;background:#111!important}
+#assetsBtn{background:linear-gradient(#ffe082,#ffb300);color:#17202e}
+#jimanOverlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(8,10,20,.55);cursor:pointer;overflow:hidden}
+#jimanOverlay.show{display:flex}
+#jimanLines{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.20) 0 4deg,transparent 4deg 11deg);animation:jimanSpin 7s linear infinite;pointer-events:none}
+#jimanOverlay.gold #jimanLines{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,193,7,.5) 0 4deg,transparent 4deg 11deg)}
+#jimanOverlay.rainbow #jimanLines{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,82,82,.45) 0 3deg,rgba(255,213,74,.45) 3deg 6deg,rgba(105,240,174,.4) 6deg 9deg,rgba(64,196,255,.4) 9deg 12deg,transparent 12deg 15deg)}
+@keyframes jimanSpin{to{transform:rotate(360deg)}}
+#jimanCard{position:relative;text-align:center;padding:18px 16px 14px;width:min(420px,92vw);animation:pop .45s cubic-bezier(.2,1.8,.4,1)}
+#jimanIcon{font-size:clamp(84px,26vw,132px);line-height:1.15;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.4))}
+#jimanText{font-size:clamp(24px,7vw,36px);font-weight:900;line-height:1.3;color:#fff;text-shadow:3px 3px 0 #111,-1px -1px 0 #111;word-break:keep-all}
+#jimanPrice{margin-top:6px;font-size:17px;font-weight:900;color:#ffe082;text-shadow:2px 2px 0 #111}
+#jimanNari{display:none;margin-top:4px;font-size:clamp(28px,8vw,42px);font-weight:900;letter-spacing:.18em;background:linear-gradient(90deg,#ff5252,#ffd54a,#69f0ae,#40c4ff,#e040fb);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 #111)}
+#jimanOverlay.rainbow #jimanNari{display:block}
+#jimanShare{margin-top:14px;min-height:52px;padding:8px 22px;font-size:17px;font-weight:900;border:3px solid #111;border-radius:14px;cursor:pointer}
+#jimanHint{margin-top:8px;font-size:12px;font-weight:800;color:#dbe7f5;text-shadow:1px 1px 0 #000}
+.jimanConfetti{position:absolute;top:-4vh;width:10px;height:16px;border:2px solid rgba(0,0,0,.35);pointer-events:none;animation:jimanFall linear forwards}
+@keyframes jimanFall{to{transform:translateY(112vh) rotate(720deg)}}
+#assetsModal .modalCard{width:min(620px,100%);height:min(94%,820px);display:flex;flex-direction:column;overflow:hidden;padding:14px}
+#assetsHead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#assetsHead h2{margin:0}
+#assetsSummary{font-size:14px;font-weight:900;color:#ffe082;text-shadow:1px 1px 0 #000;white-space:nowrap}
+#assetsComp{display:none;margin-top:8px;padding:10px;text-align:center;font-size:19px;font-weight:900;color:#17202e;background:linear-gradient(90deg,#ffd54a,#fff176,#ffd54a);border:3px solid #111;border-radius:14px}
+#assetsComp.show{display:block}
+#assetsComp button{margin-top:8px;min-height:48px;padding:6px 18px;font-size:16px;font-weight:900;border:3px solid #111;border-radius:12px;cursor:pointer}
+#assetsList{overflow-y:auto;min-height:0;flex:1;padding-right:2px;margin-top:6px}
+.assetCat{font-size:15px;font-weight:900;color:#ffd54a;margin:14px 0 6px;text-shadow:1px 1px 0 #000}
+.assetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.assetItem{background:#fff8e1;color:#17202e;border:3px solid #111;border-radius:14px;padding:8px 6px;text-align:center}
+.assetItem .aIco{font-size:44px;line-height:1.2}
+.assetItem .aName{font-size:12.5px;font-weight:900;line-height:1.3}
+.assetItem .aPrice{font-size:12.5px;font-weight:900;color:#b26a00;white-space:nowrap}
+.assetItem.locked{background:#37474f;color:#b0bec5}
+.assetItem.locked .aIco{filter:grayscale(1) brightness(.25)}
+.assetItem.locked .aPrice{color:#ffe082}
+@media (max-width:380px){.assetGrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.assetItem .aIco{font-size:38px}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
@@ -537,6 +575,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <div id="cond"></div>
   </div>
   <div class="iconBtns">
+    <button class="iconBtn panel" id="assetsBtn">💰 資産ルーム</button>
     <button class="iconBtn panel" id="soundBtn">🔊 音</button>
     <button class="iconBtn panel" id="resetBtn">↺ 最初から</button>
   </div>
@@ -551,6 +590,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <div id="retireBody"></div>
   <div id="retirePos"></div>
   <div id="retireBtns">
+    <button id="retireShare" class="shareBtn">𝕏 でシェア</button>
     <button id="retireZukan">📖 図鑑を見る</button>
     <button id="retireTrade">💇 ポジションを見る</button>
     <button id="retireNewEgg">🥚 新しい卵から始める</button>
@@ -563,6 +603,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <div class="hallStats" id="ceremonyStats"></div>
   <div id="ceremonyPos"></div>
   <div id="ceremonyBtns">
+    <button id="ceremonyShare" class="shareBtn">𝕏 でシェア</button>
     <button id="ceremonyLater">あとで飾る</button>
     <button id="ceremonyDecorate">🏆 殿堂に飾る</button>
   </div>
@@ -582,7 +623,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <button class="actBtn" id="shopBtn">🛒 店<small>買う</small></button>
   <button class="actBtn" id="zukanBtn">📖 図鑑<small>記録</small></button>
 </div>
-<div id="evoBanner"><div id="evoCard" class="panel"><div id="evoText"></div><div id="evoSub"></div><div><span id="evoSign"></span></div><div id="evoMeaning"></div><div id="evoBtns"><button id="evoShare">𝕏 でシェア</button><button id="evoClose">閉じる</button></div></div></div>
+<div id="evoBanner"><div id="evoCard" class="panel"><div id="evoText"></div><div id="evoSub"></div><div><span id="evoSign"></span></div><div id="evoMeaning"></div><div id="evoBtns"><button id="evoShare" class="shareBtn">𝕏 でシェア</button><button id="evoClose">閉じる</button></div></div></div>
 <div class="modal" id="zukanModal"><div class="modalCard panel">
   <h2>📖 ローソク足図鑑</h2>
   <div id="zukanScroll">
@@ -594,7 +635,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <div id="zukanFood"></div>
   </div>
   <div class="scrollHint" id="zukanScrollHint">▼ 下に続きがあるよ</div>
-  <div class="rowBtns" id="zukanFooter"><button id="zukanHall">🏆 殿堂</button><button id="zukanShare">𝕏 でシェア</button><button class="sub" id="zukanClose">閉じる</button></div>
+  <div class="rowBtns" id="zukanFooter"><button id="zukanHall">🏆 殿堂</button><button id="zukanShare" class="shareBtn">𝕏 でシェア</button><button class="sub" id="zukanClose">閉じる</button></div>
 </div></div>
 <div class="modal" id="hallModal"><div class="modalCard panel">
   <div id="hallHead"><h2>🏆 ローソク足殿堂</h2><span id="hallCount"></span></div>
@@ -610,6 +651,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   </div>
   <div class="scrollHint" id="hallScrollHint">▼ 下に続きがあるよ</div>
   <div class="rowBtns" id="hallFooter">
+    <button id="hallShare" class="shareBtn">𝕏 でシェア</button>
     <button id="hallTrade">💇 ポジションを見る</button>
     <button id="hallOverview" class="sub">全体を見る</button>
     <button id="hallClose" class="sub">閉じる</button>
@@ -622,6 +664,19 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <div id="shopTabs"></div>
   <div id="shopList"></div>
   <div class="rowBtns"><button class="sub" id="shopClose">閉じる</button></div>
+</div></div>
+
+<div class="modal" id="assetsModal"><div class="modalCard panel">
+  <div id="assetsHead"><h2>💰 資産ルーム</h2><span id="assetsSummary"></span></div>
+  <div id="assetsComp">🏆 成り上がりコンプ！<br><button id="assetsShare" class="shareBtn">𝕏 で自慢する</button></div>
+  <div id="assetsList"></div>
+  <div class="rowBtns"><button class="sub" id="assetsClose">閉じる</button></div>
+</div></div>
+<div id="jimanOverlay"><div id="jimanLines"></div><div id="jimanCard">
+  <div id="jimanIcon">🎁</div><div id="jimanText"></div><div id="jimanNari">成り上がり</div>
+  <div id="jimanPrice"></div>
+  <button id="jimanShare" class="shareBtn">𝕏 で自慢する</button>
+  <div id="jimanHint">タップで閉じる</div>
 </div></div>
 <div class="modal" id="miniMenuModal"><div class="modalCard panel">
   <h2>🎮 ミニゲーム</h2><p id="miniMenuNote">遊ぶとお金（円）がもらえるよ。養分はショップで買おう。</p>
@@ -1762,6 +1817,7 @@ const SE={
  sick(){tone(392,0,0.35,'triangle',0.12,311);tone(311,0.3,0.45,'triangle',0.12,233);},
  evolve(){[392,523,659,784,1046,1318].forEach((f,i)=>tone(f,i*0.13,0.5,'triangle',0.17));noise(0.2,1.2,0.06,5000,0.4);tone(1568,0.85,0.8,'sine',0.14);},
  coin(){[1568,2093,2637].forEach((f,i)=>tone(f,i*0.09,0.28,'triangle',0.16));noise(0.02,0.18,0.08,6500,1.2);tone(3136,0.28,0.42,'sine',0.12);},
+ rev(){tone(85,0,0.34,'sawtooth',0.16,190);tone(85,0.4,0.4,'sawtooth',0.18,230);noise(0,0.3,0.1,700,0.6);noise(0.4,0.36,0.12,800,0.6);},
  fanfare(){[523,659,784,1046,784,1046,1318].forEach((f,i)=>tone(f,i*0.16,0.55,'triangle',0.17));noise(0.1,1.4,0.05,6000,0.4);tone(1568,1.15,0.9,'sine',0.14);},
 };
 
@@ -1880,7 +1936,7 @@ function cone(parent,r,h,color,x,y,z,seg=20){return addMesh(parent,new THREE.Con
 function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
 
 /* 顔テクスチャ */
-const FACE_EXPRS=['normal','happy','sad','sleep','sick','hungry','surprise','love','whiteeye'];
+const FACE_EXPRS=['normal','happy','sad','sleep','sick','hungry','surprise','love','whiteeye','doya'];
 const faceTex={};
 for(const ex of FACE_EXPRS){
   faceTex[ex]=canvasTex(256,256,(g)=>{
@@ -1896,6 +1952,13 @@ for(const ex of FACE_EXPRS){
     else if(ex==='surprise'){eye(82,102,20,29);eye(174,102,20,29);brow(54,50,106,40);brow(202,50,150,40);g.beginPath();g.ellipse(128,176,22,28,0,0,Math.PI*2);g.fill();}
     else if(ex==='whiteeye'){for(const cx of[82,174]){g.beginPath();g.ellipse(cx,104,30,36,0,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.stroke();g.beginPath();g.ellipse(cx,76,7,9,0,0,Math.PI*2);g.fillStyle='#191410';g.fill();}brow(52,44,112,36);brow(204,44,144,36);g.beginPath();g.ellipse(128,182,24,30,0,0,Math.PI*2);g.fill();}
     else if(ex==='love'){g.fillStyle='#e8355f';for(const cx of[82,174]){g.beginPath();g.moveTo(cx,132);g.bezierCurveTo(cx-42,92,cx-18,58,cx,84);g.bezierCurveTo(cx+18,58,cx+42,92,cx,132);g.fill();}g.strokeStyle='#191410';g.beginPath();g.arc(128,154,38,0.05*Math.PI,0.95*Math.PI);g.closePath();g.fillStyle='#191410';g.fill();}
+    else if(ex==='doya'){ // ドヤ顔：目を細めて鼻の穴全開
+      for(const cx of[82,174]){g.beginPath();g.arc(cx,116,26,Math.PI*1.08,Math.PI*1.92);g.stroke();}
+      brow(54,66,108,58);brow(202,66,148,58);
+      g.fillStyle='#191410';g.beginPath();g.ellipse(112,148,11,15,0.3,0,Math.PI*2);g.fill();
+      g.beginPath();g.ellipse(144,148,11,15,-0.3,0,Math.PI*2);g.fill();
+      g.beginPath();g.moveTo(84,196);g.quadraticCurveTo(140,222,182,186);g.stroke();
+      g.fillStyle='#ffd54a';g.font='900 34px sans-serif';g.fillText('✦',196,64);g.fillText('✦',24,84);}
     g.fillStyle='rgba(255,120,150,.5)';g.beginPath();g.ellipse(40,156,24,13,0,0,Math.PI*2);g.ellipse(216,156,24,13,0,0,Math.PI*2);g.fill();
   });
 }
@@ -2282,7 +2345,7 @@ function squashKick(v){squashV+=v;}
 const particles=[];
 const particleMats={};
 function spawnParticles(pos,kind,n=14,spread=1,targetScene=null){
-  const conf={heart:{c:0xff5d8f,s:0.1},yen:{c:0xffd54a,s:0.09},star:{c:0xffe082,s:0.1},stink:{c:0x8bc34a,s:0.16},splash:{c:0x4fc3f7,s:0.12},shell:{c:0xfff6e3,s:0.16},zzz:{c:0xb3e5fc,s:0.15},tear:{c:0x4db8e8,s:0.11}}[kind]||{c:0xffffff,s:0.12};
+  const conf={heart:{c:0xff5d8f,s:0.1},yen:{c:0xffd54a,s:0.09},star:{c:0xffe082,s:0.1},stink:{c:0x8bc34a,s:0.16},splash:{c:0x4fc3f7,s:0.12},shell:{c:0xfff6e3,s:0.16},zzz:{c:0xb3e5fc,s:0.15},tear:{c:0x4db8e8,s:0.11},smoke:{c:0xcfd8dc,s:0.1}}[kind]||{c:0xffffff,s:0.12};
   for(let i=0;i<n;i++){
     let geo;
     if(kind==='heart')geo=new THREE.SphereGeometry(conf.s,10,8);
@@ -2298,11 +2361,11 @@ function spawnParticles(pos,kind,n=14,spread=1,targetScene=null){
 }
 function updateParticles(dt){
   for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.t+=dt;
-    p.vy-=(p.kind==='stink'||p.kind==='zzz'?-0.7:5.2)*dt;
+    p.vy-=(p.kind==='stink'||p.kind==='zzz'||p.kind==='smoke'?-0.7:5.2)*dt;
     p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;
     p.m.rotation.x+=p.spin*dt;p.m.rotation.y+=p.spin*0.7*dt;
     const k=1-p.t/p.life;p.m.material.opacity=Math.max(0,k*0.95);
-    if(p.kind==='stink')p.m.scale.setScalar(1+p.t*1.4);
+    if(p.kind==='stink'||p.kind==='smoke')p.m.scale.setScalar(1+p.t*1.6);
     if(p.t>=p.life){(p.scene||scene).remove(p.m);p.m.geometry.dispose();p.m.material.dispose();particles.splice(i,1);}
   }
 }
@@ -2834,12 +2897,43 @@ function showAway(){
   awaySummary=null;
 }
 document.getElementById('awayClose').addEventListener('click',()=>{audio();document.getElementById('awayModal').classList.remove('show');setTimeout(()=>maybeShowHallFlow(),350);});
+/* ========= Xシェア共通（段階6） =========
+   share/share.json の quotePostUrl が入っていれば最後の行はそのポストURL（引用表示）、
+   空ならゲームURL固定。location.href は使わない（?v=等を共有しないため）。 */
+const GAME_URL='https://anko-web3jp.github.io/anko-hikaku/candle-pet/';
+let quotePostUrl='';
+(function loadShareConfig(){
+  const d=new Date();
+  const v=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  fetch('share/share.json?v='+v).then(r=>r.ok?r.json():null).then(j=>{
+    if(j&&typeof j.quotePostUrl==='string')quotePostUrl=j.quotePostUrl.trim();
+  }).catch(()=>{});
+})();
+function shareUrlFor(text){
+  const last=quotePostUrl||GAME_URL;
+  return 'https://x.com/intent/post?text='+encodeURIComponent(text+'\n'+last);
+}
+function openShare(text){
+  const url=shareUrlFor(text);
+  window.open(url,'_blank','noopener');
+  return url;
+}
 function shareX(formId){
   const name=FORMS[formId||S.form].name;
   const text=formId==='egg'?'ローソク足の卵、育ててるんだけどw #ローソク足っち':`うちのローソク足、${name}に進化したんだけどw #ローソク足っち`;
-  const url='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(location.href);
-  window.open(url,'_blank','noopener');
-  return url;
+  return openShare(text);
+}
+function hallShareText(){
+  const pend=S.hallPending;
+  const rec=(hallSel&&S.hall&&S.hall[hallSel])||(pend?S.hall&&S.hall[pend.form]:null);
+  const formId=rec?rec.form:(pend?pend.form:S.form);
+  const days=rec?rec.days:Math.max(1,Math.round((Date.now()-(S.bornAt||Date.now()))/86400000));
+  const best=rec?rec.bestProfit:(S.petBestTradeProfit||0);
+  return 'うちのローソク足っち、'+days+'日育てて『'+FORMS[formId].name+'』で殿堂入りした‼️ 最高利益 '+fmtYen(best)+' #ローソク足っち';
+}
+function retireShareText(){
+  const days=Math.max(1,Math.round((Date.now()-(S.bornAt||Date.now()))/86400000));
+  return 'うちのローソク足っち、世話サボったら上場廃止になった…（'+days+'日で退場） #ローソク足っち';
 }
 /* ========= 空の見た目（端末の時計だけ。ゲームのルールには影響しない） ========= */
 function isNightVisual(now=new Date()){const h=now.getHours();return h>=19||h<5;}
@@ -3362,6 +3456,63 @@ function updatePet(dt,t){
     setExpr('happy',0.5);
     return;
   }
+  if(drive.active&&driveAnim()){ // 乗り物に乗ってドライブ中
+    const v=driveAnim(),seat=DRIVE_SEAT[v.id]||DRIVE_SEAT.kei;
+    const off=new THREE.Vector3(0,seat.y,seat.z).applyEuler(v.g.rotation);
+    petPos.copy(v.g.position).add(off);petTarget.copy(petPos);
+    petYaw=v.g.rotation.y+0.9;petYawGoal=petYaw; // 顔が少し見える角度で乗る
+    petRoot.rotation.y=petYaw;
+    petRoot.rotation.z=drive.gag==='drift'?Math.sin(t*3.2)*0.12:0;
+    petRoot.position.copy(petPos);
+    petRoot.position.y+=Math.abs(Math.sin(t*9))*0.03;
+    pet.group.scale.setScalar(seat.scale);
+    pet.group.rotation.x=drive.gag==='pedal'?0.22:0.06;
+    if(pet.limbs){
+      if(v.id==='mamachari'){ // 必死に立ちこぎ
+        pet.limbs.legL.rotation.x=Math.sin(t*11)*1.1;
+        pet.limbs.legR.rotation.x=-Math.sin(t*11)*1.1;
+        pet.limbs.armL.rotation.x=-0.9;pet.limbs.armR.rotation.x=-0.9;
+        pet.limbs.armL.rotation.z=0.35;pet.limbs.armR.rotation.z=-0.35;
+      }else{
+        pet.limbs.legL.rotation.x=-0.7;pet.limbs.legR.rotation.x=-0.7;
+        pet.limbs.armL.rotation.x=-0.85;pet.limbs.armL.rotation.z=0.3;
+        if(drive.gag==='wave'){ // 窓から手を振る
+          pet.limbs.armR.rotation.z=-2.7+Math.sin(t*9)*0.45;
+          pet.limbs.armR.rotation.x=0;
+        }else if(drive.gag==='wine'){
+          pet.limbs.armR.rotation.z=-1.5;pet.limbs.armR.rotation.x=-0.4;
+        }else{
+          pet.limbs.armR.rotation.x=-0.85;pet.limbs.armR.rotation.z=-0.3;
+        }
+      }
+    }
+    const wg=ensureWineGlass();
+    if(wg)wg.visible=(drive.gag==='wine');
+    if(pet.mouth)pet.mouth.visible=false;
+    if(exprTimer<=0)setExpr('doya',0.6);
+    exprTimer-=dt;
+    return;
+  }
+  if(towerPose.active){ // タワマン最上階ベランダで成金ポーズ
+    petPos.set(0,3.28,-2.28);petTarget.copy(petPos);
+    petYaw=camAz;petYawGoal=camAz;
+    petRoot.rotation.y=camAz;petRoot.rotation.z=0;
+    petRoot.position.copy(petPos);
+    pet.group.scale.setScalar(0.55);
+    pet.group.rotation.x=0;
+    if(pet.limbs){
+      pet.limbs.armL.rotation.z=0.9;pet.limbs.armL.rotation.x=0;
+      pet.limbs.armR.rotation.z=-1.55;pet.limbs.armR.rotation.x=-0.35;
+      pet.limbs.legL.rotation.x=0.15;pet.limbs.legR.rotation.x=-0.15;
+    }
+    const wg=ensureWineGlass();
+    if(wg)wg.visible=true;
+    if(pet.mouth)pet.mouth.visible=false;
+    if(exprTimer<=0)setExpr('doya',0.6);
+    exprTimer-=dt;
+    return;
+  }
+  if(petWineGlass)petWineGlass.visible=false;
   syncDangerLook();
   const dStage=dangerStage();
   const sick=S.sick,hungry=S.hunger<26,overeat=Date.now()<S.overeatUntil;
@@ -3443,6 +3594,11 @@ function updatePet(dt,t){
     if(regretT<=0)pet.group.rotation.z=dStage>=3?0.07:dStage===2?0.05:dStage===1?0.025:0;
   }
   if(idleAction)updateIdleAction(dt,t);
+  if(doyaT>0&&pet.limbs&&!moving){ // 腕を上げて時計・装着品を見せつける
+    pet.limbs.armR.rotation.z=-2.65;
+    pet.limbs.armR.rotation.x=-0.25+Math.sin(t*7)*0.12;
+    petRoot.rotation.y=camAz;
+  }
   /* 表情 */
   exprTimer-=dt;blinkTimer-=dt;
   if(exprTimer<=0){
@@ -4238,6 +4394,7 @@ function buyItem(id){
     updateHUD();
     return{ok:false,reason:'money',item:it,money:S.money,short:it.price-S.money};
   }
+  const firstBuy=it.cat!=='food'&&!S.inventory.owned[id];
   S.money-=it.price;
   if(it.cat==='food')S.inventory.food[it.food]=(S.inventory.food[it.food]||0)+1;
   else S.inventory.owned[id]=true;
@@ -4249,13 +4406,95 @@ function buyItem(id){
   SE.cure();
   spawnParticles(petPos.clone().add(new THREE.Vector3(0,(pet?pet.height:1.6)*0.85,0)),'yen',18);
   squashKick(-2.6);setExpr('love',1.8);
+  if(firstBuy)showJiman(it);
   return{ok:true,item:it,money:S.money};
 }
+
+/* ========= 自慢タイム（段階4） ========= */
+let jimanItem=null,jimanTimer=null;
+function showJiman(it){
+  jimanItem=it;
+  const ov=$('jimanOverlay');
+  ov.className='show'+(it.price>=100000000?' rainbow':it.price>=1000000?' gold':'');
+  $('jimanIcon').textContent=it.icon;
+  $('jimanText').textContent='見て見て‼️ '+it.name+'買った‼️';
+  $('jimanPrice').textContent=fmtYen(it.price)+' ‼️';
+  for(const c of ov.querySelectorAll('.jimanConfetti'))c.remove();
+  const cols=['#ff5252','#ffd54a','#69f0ae','#40c4ff','#e040fb','#fff176'];
+  const n=it.price>=100000000?70:it.price>=1000000?46:26;
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');c.className='jimanConfetti';
+    c.style.left=(Math.random()*100)+'vw';
+    c.style.background=cols[i%cols.length];
+    c.style.animationDuration=(1.4+Math.random()*1.3)+'s';
+    c.style.animationDelay=(Math.random()*0.5)+'s';
+    ov.appendChild(c);
+  }
+  SE.fanfare();setExpr('doya',2.6);
+  clearTimeout(jimanTimer);
+  jimanTimer=setTimeout(closeJiman,2800);
+}
+function closeJiman(){
+  const ov=$('jimanOverlay');
+  if(!ov.classList.contains('show'))return;
+  ov.classList.remove('show');
+  clearTimeout(jimanTimer);
+  const it=jimanItem;jimanItem=null;
+  if(it&&DRIVE_IDS.includes(it.id))startDrive(true); // 買った直後は真ん中に乗って登場
+  else if(it)say(it.line,3);
+}
+$('jimanOverlay').addEventListener('click',()=>{audio();closeJiman();});
+$('jimanShare').addEventListener('click',e=>{
+  e.stopPropagation();audio();SE.tap();
+  if(!jimanItem)return;
+  const it=jimanItem;
+  const verb=DRIVE_IDS.includes(it.id)?'買って乗り回してるんだけどw'
+    :it.cat==='fashion'?'買って身につけてるんだけどw':'買ったんだけどw';
+  openShare('うちのローソク足っち、'+it.name+verb+' #ローソク足っち');
+});
+
+/* ========= 資産ルーム（段階5） ========= */
+function collectionItems(){return SHOP_ITEMS.filter(it=>it.cat!=='food');}
+function openAssets(){
+  const items=collectionItems();
+  const owned=items.filter(it=>S.inventory.owned[it.id]);
+  $('assetsSummary').textContent='コレクション '+owned.length+'/'+items.length+'　総資産 '+fmtYen(assetsValue());
+  $('assetsComp').classList.toggle('show',owned.length===items.length);
+  const list=$('assetsList');list.innerHTML='';
+  for(const cat of SHOP_CATS){
+    const catItems=items.filter(it=>it.cat===cat.id);
+    if(!catItems.length)continue;
+    const h=document.createElement('div');h.className='assetCat';
+    h.textContent=cat.label+'（'+catItems.filter(it=>S.inventory.owned[it.id]).length+'/'+catItems.length+'）';
+    list.appendChild(h);
+    const grid=document.createElement('div');grid.className='assetGrid';
+    for(const it of catItems){
+      const has=!!S.inventory.owned[it.id];
+      const d=document.createElement('div');
+      d.className='assetItem'+(has?'':' locked');
+      d.innerHTML='<div class="aIco">'+it.icon+'</div><div class="aName">'+it.name+'</div>'+
+        '<div class="aPrice">'+fmtYen(it.price)+'</div>';
+      grid.appendChild(d);
+    }
+    list.appendChild(grid);
+  }
+  $('assetsModal').classList.add('show');
+}
+$('assetsBtn').addEventListener('click',()=>{audio();SE.tap();openAssets();});
+$('assetsClose').addEventListener('click',()=>{audio();SE.tap();$('assetsModal').classList.remove('show');});
+$('assetsShare').addEventListener('click',()=>{
+  audio();SE.tap();
+  openShare('ローソク足っちで全部買い揃えて成り上がりコンプした‼️ 総資産 '+fmtYen(assetsValue())+' #ローソク足っち');
+});
+$('ceremonyShare').addEventListener('click',()=>{audio();SE.tap();openShare(hallShareText());});
+$('hallShare').addEventListener('click',()=>{audio();SE.tap();openShare(hallShareText());});
+$('retireShare').addEventListener('click',()=>{audio();SE.tap();openShare(retireShareText());});
+
 /* ---- ショップUI ---- */
 let shopCat='food';
 function renderShop(msg){
   $('shopMoney').textContent='💰 '+fmtYen(S.money);
-  $('shopAssets').textContent='持ち物 '+ownedItems().length+'種／総資産 '+fmtYenShort(assetsValue());
+  $('shopAssets').textContent='持ち物 '+ownedItems().length+'種／総資産 '+fmtYen(assetsValue());
   if(msg!==undefined)$('shopMsg').textContent=msg;
   const tabs=$('shopTabs');tabs.innerHTML='';
   for(const c of SHOP_CATS){
@@ -4272,11 +4511,11 @@ function renderShop(msg){
     const cant=!owned&&S.money<it.price;
     row.innerHTML='<div class="sIco">'+it.icon+'</div><div class="sBody">'+
       '<div class="sName">'+it.name+'</div>'+
-      '<div class="sDesc">'+(it.cat==='food'?'手持ち '+stock+'人｜':'')+it.desc+(it.price>=1000000?'（'+fmtYen(it.price)+'）':'')+'</div>'+
+      '<div class="sDesc">'+(it.cat==='food'?'手持ち '+stock+'人｜':'')+it.desc+'</div>'+
       '<div class="sPlace"><span>置く場所：</span><span>'+it.place+'</span></div></div>';
     const btn=document.createElement('button');
     btn.className='sBuy'+(owned?' owned':cant?' cant':'');
-    btn.innerHTML=owned?'所持中 ✓':fmtYenShort(it.price)+'<small>'+(it.cat==='food'?'買う（1人）':'買う')+'</small>';
+    btn.innerHTML=owned?'所持中 ✓':fmtYen(it.price)+'<small>'+(it.cat==='food'?'買う（1人）':'買う')+'</small>';
     if(owned)btn.disabled=true;
     btn.addEventListener('click',()=>{
       audio();
@@ -4307,7 +4546,7 @@ $('shopClose').addEventListener('click',()=>{audio();SE.tap();closeShop();});
 function applyFashion(){
   if(!pet)return;
   if(pet.fashionParts)for(const p of pet.fashionParts){if(p.parent)p.parent.remove(p);disposeGroup(p);}
-  pet.fashionParts=[];
+  pet.fashionParts=[];pet.fashionSparkles=[];
   const owned=ownedItems().filter(it=>it.cat==='fashion');
   if(!owned.length)return;
   const bb=new THREE.Box3().setFromObject(pet.group);
@@ -4331,21 +4570,35 @@ function applyFashion(){
       g.position.set(faceX,faceY+0.2,faceZ+0.16);
       add(pet.group,g);
     }else if(shape==='necklace'){
-      const tor=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.06,12,36),toon(col));
+      const tor=new THREE.Mesh(new THREE.TorusGeometry(0.38,0.1,12,36),toon(col));
       tor.castShadow=true;g.add(tor);
-      const coin=cyl(g,0.17,0.17,0.07,col,0,-0.44,0.12,24,0.03);coin.rotation.x=Math.PI/2;
-      const yen=box(g,0.16,0.2,0.04,0xb71c1c,0,-0.44,0.18,0.02);
-      g.position.set(faceX,H*0.47,faceZ*0.95);g.rotation.x=0.9;
-      g.scale.setScalar(clamp(halfW/0.75,0.8,1.5));
+      const torO=new THREE.Mesh(tor.geometry,outlineMat);torO.scale.setScalar(1.07);g.add(torO);
+      const coin=cyl(g,0.24,0.24,0.09,col,0,-0.52,0.14,24,0.03);coin.rotation.x=Math.PI/2;
+      const yen=box(g,0.22,0.28,0.05,0xb71c1c,0,-0.52,0.22,0.02);
+      for(let i=0;i<5;i++){const a=-0.9+i*0.45;
+        const sp=new THREE.Mesh(new THREE.OctahedronGeometry(0.07),
+          new THREE.MeshBasicMaterial({color:0xfff9c4}));
+        sp.position.set(Math.sin(a)*0.38,-Math.cos(a)*0.38,0.12);sp.userData.sparkle=i*1.3;g.add(sp);
+        (pet.fashionSparkles=pet.fashionSparkles||[]).push(sp);}
+      g.position.set(faceX,faceY-0.58,faceZ*0.98);g.rotation.x=0.55;
+      g.scale.setScalar(clamp(halfW/0.75,0.85,1.5));
       add(pet.group,g);
     }else if(shape==='watch'||shape==='ring'){
       const isWatch=shape==='watch';
-      const tor=new THREE.Mesh(new THREE.TorusGeometry(isWatch?0.2:0.15,isWatch?0.07:0.05,10,28),toon(isWatch?col:0xffc107));
+      const tor=new THREE.Mesh(new THREE.TorusGeometry(isWatch?0.4:0.3,isWatch?0.14:0.1,10,28),toon(isWatch?col:0xffc107));
       tor.rotation.x=Math.PI/2;tor.castShadow=true;g.add(tor);
-      if(isWatch){const face=cyl(g,0.15,0.15,0.07,col,0,0.1,0.08,24,0.03);
-        const dial=cyl(g,0.11,0.11,0.08,0xffffff,0,0.11,0.08,24,0.01);}
-      else{const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.15),new THREE.MeshBasicMaterial({color:col}));
-        gem.position.set(0,0.14,0.08);g.add(gem);}
+      const torO=new THREE.Mesh(tor.geometry,outlineMat);torO.rotation.x=Math.PI/2;torO.scale.setScalar(1.06);g.add(torO);
+      if(isWatch){const face=cyl(g,0.3,0.3,0.14,col,0,0.2,0.16,24,0.03);
+        const dial=cyl(g,0.22,0.22,0.16,0xffffff,0,0.22,0.16,24,0.01);
+        const hand1=box(g,0.05,0.05,0.18,0x14100d,0,0.32,0.2,0);hand1.rotation.y=0.7;
+        const hand2=box(g,0.05,0.05,0.13,0xe53935,0.05,0.32,0.16,0);hand2.rotation.y=-1.1;
+        const sp=new THREE.Mesh(new THREE.OctahedronGeometry(0.13),
+          new THREE.MeshBasicMaterial({color:0xfff9c4}));
+        sp.position.set(0.24,0.42,0.3);sp.userData.sparkle=0.6;g.add(sp);
+        (pet.fashionSparkles=pet.fashionSparkles||[]).push(sp);}
+      else{const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.3),new THREE.MeshBasicMaterial({color:col}));
+        gem.position.set(0,0.28,0.16);gem.userData.sparkle=2.1;g.add(gem);
+        (pet.fashionSparkles=pet.fashionSparkles||[]).push(gem);}
       g.position.set(0,-0.34,0);
       const limb=isWatch?(pet.limbs&&pet.limbs.armR):(pet.limbs&&pet.limbs.armL);
       if(limb)add(limb,g);
@@ -4372,8 +4625,8 @@ function applyFashion(){
       add(pet.group,g);
     }else if(shape==='belt'){
       const w=clamp(halfW*1.35,0.8,1.7);
-      box(g,w,0.3,0.16,0x4e342e,0,0,0,0.025);
-      const plate=cyl(g,0.24,0.24,0.1,col,0,0,0.08,28,0.03);plate.rotation.x=Math.PI/2;
+      box(g,w,0.42,0.2,0x4e342e,0,0,0,0.025);
+      const plate=cyl(g,0.34,0.34,0.12,col,0,0,0.1,28,0.03);plate.rotation.x=Math.PI/2;
       sph(g,0.11,0xe53935,0,0,0.16,0.01);
       for(const sx of[-1,1])sph(g,0.07,col,sx*w*0.34,0,0.1,0.01);
       g.position.set(faceX,H*0.27,faceZ*0.9+0.05);
@@ -4384,7 +4637,7 @@ function applyFashion(){
         cone(g,0.13,0.42,col,Math.cos(a)*0.38,0.34,Math.sin(a)*0.38,8);
         sph(g,0.07,[0xe53935,0x42a5f5,0x66bb6a][i%3],Math.cos(a)*0.44,0,Math.sin(a)*0.44,0.01);}
       sph(g,0.13,0xe53935,0,0.05,0.46,0.01);
-      g.position.set(faceX,H+0.24,0);g.rotation.z=0.08;g.scale.setScalar(0.82);
+      g.position.set(faceX,H+0.3,0);g.rotation.z=0.08;g.scale.setScalar(1.05);
       add(pet.group,g);
     }else if(shape==='hat'){
       cyl(g,0.58,0.58,0.07,col,0,0,0,28,0.03);
@@ -4394,8 +4647,8 @@ function applyFashion(){
       add(pet.group,g);
     }else if(shape==='shoes'){
       for(const sx of[-1,1]){
-        box(g,0.3,0.16,0.52,col,sx*0.3,0.09,0.34,0.04);
-        sph(g,0.15,col,sx*0.3,0.1,0.58,0.03);
+        box(g,0.42,0.22,0.68,col,sx*0.34,0.12,0.4,0.04);
+        sph(g,0.21,col,sx*0.34,0.13,0.72,0.03);
       }
       add(pet.group,g);
     }
@@ -4405,7 +4658,7 @@ function applyFashion(){
 
 /* ---- 家具・不動産・ネタ・乗り物の3D ---- */
 const shopGroup=new THREE.Group();scene.add(shopGroup);
-let vehicleAnims=[],moonFlag=null;
+let vehicleAnims=[],moonFlag=null,windowSparkles=[];
 const FURN_SLOTS=[ // キャラの周り（中央・手前中央）は空ける
  [2.85,1.8,-0.55],[-2.95,1.5,0.55],[3.3,0.1,-0.9],[-3.3,0.0,0.9],
  [-2.15,-3.15,0.35],[3.35,-1.05,-1.0],[-2.7,2.8,0.15],[2.7,2.85,-0.15],
@@ -4609,6 +4862,10 @@ function buildEstate(it){
     cup.material=new THREE.MeshBasicMaterial({color:0x8e24aa,transparent:true,opacity:0.85});
     cyl(glass,0.1,0.12,0.03,0xffffff,0,-0.13,0,12,0);
     const sign=signProp(0xffc107,'最上階',0.8);sign.position.set(-1.05,0,0.9);g.add(sign);
+    for(let i=0;i<7;i++){const sp=new THREE.Mesh(new THREE.OctahedronGeometry(0.13),
+      new THREE.MeshBasicMaterial({color:0xffffff}));
+      sp.position.set(-0.55+(i%4)*0.37,1.1+Math.floor(i/4)*2.2+(i%3)*0.7,0.82);
+      sp.userData.sparkle=i*0.9;g.add(sp);windowSparkles.push(sp);}
   }else if(shape==='castle'){
     box(g,1.9,2.7,1.5,col,0,1.35,0);
     for(let i=0;i<5;i++)box(g,0.3,0.42,0.3,col,-0.8+i*0.4,2.9,0.62);
@@ -4654,16 +4911,26 @@ function buildNeta(it){
     cyl(g,0.04,0.05,0.5,0x6d4c2f,0,0.25,-0.08,8);
     const sign=signProp(col,texts[it.id]||'？',0.8);sign.position.set(0,0,0.45);g.add(sign);
   }else if(shape==='islandsign'){
-    for(const sx of[-1,1])cyl(g,0.07,0.09,1.55,0x6d4c2f,sx*1.05,0.78,0,10);
-    const tex=canvasTex(640,190,(c,cw,ch)=>{
-      c.fillStyle='#ffd54a';c.fillRect(0,0,cw,ch);
-      c.strokeStyle='#14100d';c.lineWidth=16;c.strokeRect(8,8,cw-16,ch-16);
-      c.fillStyle='#17202e';c.font='900 52px sans-serif';c.textAlign='center';
-      c.fillText('この島はぼくのもの！',cw/2,ch/2+22);
+    // 大きな所有旗（島の中央奥）＋レッドカーペット。金フチは rebuildShopVisuals で rim を金に
+    cyl(g,0.07,0.1,3.4,0x8d6e63,-2.15,1.7,-1.35,10);
+    sph(g,0.16,0xffc107,-2.15,3.48,-1.35,0.02);
+    const tex=canvasTex(720,300,(c,cw,ch)=>{
+      c.fillStyle='#e53935';c.fillRect(0,0,cw,ch);
+      c.strokeStyle='#ffd54a';c.lineWidth=22;c.strokeRect(11,11,cw-22,ch-22);
+      c.fillStyle='#fff';c.font='900 92px sans-serif';c.textAlign='center';
+      c.fillText('ローソク足っち',cw/2,138);
+      c.fillStyle='#ffd54a';c.font='900 96px sans-serif';
+      c.fillText('所有',cw/2,256);
     });
-    const banner=new THREE.Mesh(new THREE.BoxGeometry(2.5,0.74,0.09),
-      [toon(col),toon(col),toon(col),toon(col),new THREE.MeshBasicMaterial({map:tex}),toon(col)]);
-    banner.position.y=1.42;banner.castShadow=true;g.add(banner);
+    const flag=new THREE.Mesh(new THREE.BoxGeometry(2.15,0.9,0.06),
+      [toon(0xe53935),toon(0xe53935),toon(0xe53935),toon(0xe53935),
+       new THREE.MeshBasicMaterial({map:tex}),toon(0xe53935)]);
+    flag.position.set(-1.05,2.92,-1.35);flag.castShadow=true;g.add(flag);
+    const carpet=box(g,1.5,0.07,3.6,0xc62828,0,0.045,1.55,0.01);
+    box(g,1.7,0.04,3.8,0xffd54a,0,0.02,1.55,0.01);
+    for(let i=0;i<4;i++)for(const sx of[-1,1]){
+      cyl(g,0.045,0.045,0.55,0xffc107,sx*0.95,0.28,0.15+i*0.95,8,0.02);
+      sph(g,0.09,0xffc107,sx*0.95,0.6,0.15+i*0.95,0.01);}
   }else if(shape==='moonflag'){
     const sign=signProp(col,texts.moonland,0.85);g.add(sign);
     cyl(g,0.035,0.035,0.9,0xb0bec5,0.62,0.45,0.2,8);
@@ -4681,7 +4948,7 @@ function wheel(parent,x,y,z,r=0.24){
   return w;
 }
 function miniRider(parent,x,y,z,scale=0.55){
-  const r=new THREE.Group();r.position.set(x,y,z);r.scale.setScalar(scale);parent.add(r);
+  const r=new THREE.Group();r.position.set(x,y,z);r.scale.setScalar(scale);r.userData.rider=true;parent.add(r);
   box(r,0.62,0.85,0.55,RED,0,0.43,0);
   cyl(r,0.04,0.04,0.3,DARK,0,1.0,0,6,0.1);
   const f=makeFace(0.52);f.position.set(0,0.5,0.3);f.userData.setExpr('happy');r.add(f);
@@ -4782,8 +5049,10 @@ const VEHICLE_MOTION={
 function rebuildShopVisuals(){
   for(const c of shopGroup.children.slice()){shopGroup.remove(c);disposeGroup(c);}
   vehicleAnims=[];
-  if(moonFlag){if(moonFlag.parent)moonFlag.parent.remove(moonFlag);disposeGroup(moonFlag);moonFlag=null;}
+  if(moonFlag){scene.remove(moonFlag);disposeGroup(moonFlag);moonFlag=null;}
   const owned=ownedItems();
+  windowSparkles=[];
+  rim.material=toon(S.inventory.owned.islandbuy?0xffc107:0x5d8a4a); // 島ごと買う＝金フチ
   // 家具
   for(const it of owned.filter(x=>x.cat==='furniture')){
     const slot=FURN_SLOTS[it.slot%FURN_SLOTS.length];
@@ -4797,13 +5066,17 @@ function rebuildShopVisuals(){
   const estates=owned.filter(x=>x.cat==='estate').sort((a,b)=>(b.rank||0)-(a.rank||0));
   if(estates.length){
     const g=buildEstate(estates[0]);
-    g.position.set(2.45,0,-3.02);g.rotation.y=-0.32;
+    if(estates[0].id==='towerman'){
+      g.position.set(0,0,-3.05);g.rotation.y=0;g.scale.setScalar(0.8); // 中央奥・上まで画面内
+    }else{
+      g.position.set(2.45,0,-3.02);g.rotation.y=-0.32;
+    }
     shopGroup.add(g);
   }
   // ネタ小物：島の奥の縁に並ぶ。島ごと買う看板だけ正面
   for(const it of owned.filter(x=>x.cat==='neta')){
     const g=buildNeta(it);
-    if(it.id==='islandbuy'){g.position.set(0,0,3.72);g.rotation.y=0;g.scale.setScalar(0.88);}
+    if(it.id==='islandbuy'){g.position.set(0,0,0);g.rotation.y=0;}
     else{
       const a=Math.PI+(it.slot/11)*Math.PI; // 奥側の半円
       g.position.set(Math.cos(a)*4.12,0,Math.sin(a)*4.12);
@@ -4812,16 +5085,25 @@ function rebuildShopVisuals(){
     }
     shopGroup.add(g);
     if(it.id==='moonland'){
+      // 空の見える位置に小さな月＋旗（昼でも見える）
       moonFlag=new THREE.Group();
-      cyl(moonFlag,0.035,0.035,1.5,0xffffff,0,0.75,0,8,0);
-      box(moonFlag,0.95,0.58,0.05,0xe53935,0.5,1.22,0,0.01);
-      moonFlag.position.set(0.35,1.25,0.9);
-      moonBall.add(moonFlag);
+      const moon=sph(moonFlag,0.85,0xf4f1de,0,0,0,0.02);
+      moon.material=new THREE.MeshBasicMaterial({color:0xf4f1de});
+      for(const cr of[[-0.3,0.25,0.72,0.16],[0.28,-0.18,0.76,0.12],[0.05,0.45,0.7,0.1]]){
+        const c=sph(moonFlag,cr[3],0xd8d2ba,cr[0],cr[1],cr[2],0);
+        c.material=new THREE.MeshBasicMaterial({color:0xd8d2ba});}
+      cyl(moonFlag,0.04,0.04,1.15,0xffffff,0.15,0.95,0.35,8,0);
+      box(moonFlag,0.78,0.46,0.05,0xe53935,0.56,1.32,0.35,0.01);
+      sph(moonFlag,0.09,0xffd54a,0.15,1.56,0.35,0);
+      moonFlag.position.set(-4.4,2.9,-4);moonFlag.scale.setScalar(0.75);
+      scene.add(moonFlag);
     }
   }
   // 乗り物＋周回道路
   const vehicles=owned.filter(x=>x.cat==='vehicle');
-  if(vehicles.some(v=>VEHICLE_MOTION[v.id]&&VEHICLE_MOTION[v.id].y===0)){
+  const ground0=vehicles.filter(v=>DRIVE_IDS.includes(v.id)).sort((a,b)=>b.price-a.price);
+  driveVehicleId=ground0.length?ground0[0].id:null;
+  if(vehicles.some(v=>v.id!==driveVehicleId&&VEHICLE_MOTION[v.id]&&VEHICLE_MOTION[v.id].y===0)){
     const road=new THREE.Mesh(new THREE.TorusGeometry(5.6,0.42,10,72),toon(0x546e7a));
     road.rotation.x=Math.PI/2;road.scale.set(1,1,0.32);road.position.y=-0.06;
     road.receiveShadow=true;shopGroup.add(road);
@@ -4831,16 +5113,124 @@ function rebuildShopVisuals(){
     for(let i=0;i<6;i++){const a=i/6*Math.PI*2+0.3;
       cyl(shopGroup,0.14,0.2,2.2,0x8a7355,Math.cos(a)*5.6,-1.25,Math.sin(a)*5.6,10);}
   }
+  if(driveVehicleId){
+    // 手前側の楕円コース（看板に隠れない・画面からはみ出さない）
+    const course=new THREE.Mesh(new THREE.TorusGeometry(1,0.075,8,72),toon(0x546e7a));
+    course.rotation.x=Math.PI/2;
+    course.scale.set(DRIVE_COURSE.rx,DRIVE_COURSE.rz,0.5);
+    course.position.set(0,0.05,DRIVE_COURSE.cz);
+    course.receiveShadow=true;shopGroup.add(course);
+    for(let i=0;i<16;i++){const a=i/16*Math.PI*2;
+      const dash=box(shopGroup,0.13,0.04,0.4,0xffffff,
+        Math.cos(a)*DRIVE_COURSE.rx,0.1,DRIVE_COURSE.cz+Math.sin(a)*DRIVE_COURSE.rz,0);
+      dash.rotation.y=Math.atan2(-Math.sin(a)*DRIVE_COURSE.rx,Math.cos(a)*DRIVE_COURSE.rz);}
+  }
   vehicles.forEach((it,i)=>{
     const built=buildVehicle(it);
     shopGroup.add(built.group);
     const mo=VEHICLE_MOTION[it.id]||{r:5.9,y:0,speed:0.4,dir:1};
-    vehicleAnims.push({g:built.group,rotor:built.rotor,angle:i*1.37+0.6,...mo,id:it.id});
+    const isDrive=it.id===driveVehicleId;
+    if(isDrive){ // ミニキャラは消して本物のキャラが乗る
+      const riders=[];built.group.traverse(m=>{if(m.userData.rider)riders.push(m);});
+      for(const r of riders){r.parent.remove(r);disposeGroup(r);}
+    }
+    vehicleAnims.push({g:built.group,rotor:built.rotor,angle:i*1.37+0.6,...mo,id:it.id,drive:isDrive});
   });
+  if(!driveVehicleId){drive.active=false;}
   updateVehicles(0,0);
+}
+/* ========= 乗り物を乗り回す（段階1） ========= */
+const DRIVE_IDS=['mamachari','scooter','kei','foreign','limo','supercar'];
+const DRIVE_COURSE={rx:2.35,rz:0.95,cz:1.7};
+const DRIVE_SEAT={mamachari:{y:0.98,z:-0.3,scale:0.52,speed:0.62},
+  scooter:{y:0.95,z:-0.3,scale:0.52,speed:0.8},
+  kei:{y:1.02,z:0,scale:0.5,speed:0.72},
+  foreign:{y:0.95,z:0,scale:0.5,speed:0.85},
+  limo:{y:1.0,z:-0.95,scale:0.5,speed:0.66},
+  supercar:{y:0.72,z:-0.1,scale:0.5,speed:1.25}};
+let driveVehicleId=null;
+const drive={active:false,angle:Math.PI/2,lapsLeft:1,gag:'wave',gagT:0,next:rand(30,60),revT:0,driftT:0};
+function driveAnim(){return vehicleAnims.find(v=>v.drive)||null;}
+function startDrive(immediate){
+  const v=driveAnim();
+  if(!v||S.form==='egg'||S.retirePending)return false;
+  cancelIdleAction();
+  drive.active=true;
+  drive.angle=Math.PI/2; // 手前中央から登場
+  drive.lapsLeft=immediate?1:(Math.random()<0.5?1:2);
+  drive.gag=pick(v.id==='mamachari'?['pedal','wave','drift']
+    :v.id==='limo'?['wine','wave','drift']
+    :v.id==='supercar'?['boost','wave','drift']:['wave','drift','wave']);
+  drive.gagT=0;drive.revT=0;
+  aiState='idle';aiTimer=3;
+  if(drive.gag==='boost')say('ブォォン‼️',1.6);
+  else if(drive.gag==='wine')say('フッ…庶民どもめ',2.2);
+  else if(drive.gag==='pedal')say('立ちこぎィィ‼️',1.8);
+  else say(pick(['ドライブ行ってくる！','見て見て、乗り回してる！','ブーン！']),1.8);
+  setExpr('doya',2);
+  updateVehicles(0,performance.now()/1000);
+  return true;
+}
+function endDrive(){
+  drive.active=false;
+  drive.next=rand(30,60);
+  petPos.set(0,0,0.6);petTarget.copy(petPos);
+  petRoot.rotation.z=0;
+  if(pet)pet.group.scale.set(1,1,1);
+  aiState='idle';aiTimer=2.5;
+}
+function revEngine(){
+  const v=driveAnim();if(!v)return;
+  drive.revT=0.9;SE.rev();say('ブォンブォン‼️',1.4);setExpr('doya',1.2);
+  const rear=new THREE.Vector3(0,0.35,-1.15).applyEuler(v.g.rotation).add(v.g.position);
+  spawnParticles(rear,'smoke',9,0.55);
+  squashKick(-2);
 }
 function updateVehicles(dt,t){
   for(const v of vehicleAnims){
+    if(v.drive){
+      if(drive.active){
+        const seat=DRIVE_SEAT[v.id]||DRIVE_SEAT.kei;
+        let sp=seat.speed;
+        if(drive.gag==='boost')sp*=1.9;
+        if(drive.gag==='drift')sp*=1.25;
+        const prev=drive.angle;
+        drive.angle+=dt*sp;
+        drive.gagT+=dt;
+        if(Math.floor((drive.angle-Math.PI/2)/(Math.PI*2))>
+           Math.floor((prev-Math.PI/2)/(Math.PI*2))){
+          drive.lapsLeft--;
+          if(drive.lapsLeft<=0){endDrive();}
+        }
+        if(drive.active){
+          const a=drive.angle;
+          v.g.position.set(Math.cos(a)*DRIVE_COURSE.rx,
+            Math.abs(Math.sin(t*9))*0.025,
+            DRIVE_COURSE.cz+Math.sin(a)*DRIVE_COURSE.rz);
+          const tx=-Math.sin(a)*DRIVE_COURSE.rx,tz=Math.cos(a)*DRIVE_COURSE.rz;
+          v.g.rotation.y=Math.atan2(tx,tz);
+          v.g.rotation.z=drive.gag==='drift'?Math.sin(t*3.2)*0.14:0;
+          if(drive.gag==='drift'&&Math.random()<dt*8){
+            const rear=new THREE.Vector3(0.4,0.12,-0.9).applyEuler(v.g.rotation).add(v.g.position);
+            spawnParticles(rear,'smoke',2,0.4);
+          }
+          if(drive.gag==='boost'&&Math.random()<dt*20)
+            spawnParticles(v.g.position.clone().add(new THREE.Vector3(0,0.5,0)),'star',2,0.5);
+          if(drive.revT>0){drive.revT-=dt;v.g.position.y+=Math.abs(Math.sin(t*46))*0.035;}
+        }
+      }
+      if(!drive.active){ // 駐車中：手前左に見える位置
+        v.g.position.set(-2.62,drive.revT>0?Math.abs(Math.sin(t*46))*0.035:0,2.42);
+        v.g.rotation.y=1.25;v.g.rotation.z=0;
+        if(drive.revT>0)drive.revT-=dt;
+        if(dt>0&&S.form!=='egg'&&!S.retirePending&&!miniActive&&!ceremonyActive
+           &&!document.querySelector('.modal.show')){
+          drive.next-=dt;
+          if(drive.next<=0)startDrive(false);
+        }
+      }
+      continue;
+    }
     v.angle+=dt*v.speed*v.dir;
     const bob=v.y>0?Math.sin(t*1.7+v.angle*3)*0.16:Math.abs(Math.sin(t*7+v.angle*5))*0.03;
     v.g.position.set(Math.cos(v.angle)*v.r,v.y+bob,Math.sin(v.angle)*v.r);
@@ -4848,6 +5238,67 @@ function updateVehicles(dt,t){
     v.g.rotation.y=Math.atan2(tx,tz);
     v.g.rotation.z=v.y>0?Math.sin(t*1.3+v.angle)*0.07:0;
     if(v.rotor)v.rotor.rotation.y+=dt*22;
+  }
+}
+/* ========= タワマン成金ポーズ・ドヤ顔・キラキラ（段階2・3） ========= */
+const towerPose={active:false,t:0,next:rand(60,120)};
+let doyaT=0,doyaNext=rand(5,10);
+function wineGlassProp(){
+  const g=new THREE.Group();
+  cyl(g,0.025,0.025,0.3,0xffffff,0,0,0,6,0);
+  const cup=sph(g,0.19,0x8e24aa,0,0.26,0,0);cup.scale.set(0.85,1.05,0.85);
+  cup.material=new THREE.MeshBasicMaterial({color:0x8e24aa,transparent:true,opacity:0.9});
+  cyl(g,0.13,0.15,0.04,0xffffff,0,-0.17,0,12,0);
+  return g;
+}
+let petWineGlass=null;
+function ensureWineGlass(){
+  if(!pet)return null;
+  if(!petWineGlass||petWineGlass.parent!==pet.group){
+    petWineGlass=wineGlassProp();
+    petWineGlass.position.set(0.72,1.15,0.35);
+    petWineGlass.visible=false;
+    pet.group.add(petWineGlass);
+  }
+  return petWineGlass;
+}
+function updateJiman(dt,t){
+  for(const sp of windowSparkles){
+    const k=0.55+0.45*Math.sin(t*3.4+sp.userData.sparkle*2.1);
+    sp.scale.setScalar(Math.max(0.15,k));sp.rotation.y+=dt*3;
+  }
+  if(pet&&pet.fashionSparkles)for(const sp of pet.fashionSparkles){
+    const k=0.6+0.55*Math.sin(t*4.2+sp.userData.sparkle*2.4);
+    sp.scale.setScalar(Math.max(0.2,k));sp.rotation.y+=dt*4;
+  }
+  const busy=S.form==='egg'||S.retirePending||miniActive||ceremonyActive||drive.active
+    ||document.querySelector('.modal.show');
+  // タワマン最上階ベランダの成金ポーズ（1〜2分に1回・3秒）
+  if(S.inventory.owned.towerman&&!busy){
+    if(towerPose.active){
+      towerPose.t-=dt;
+      if(towerPose.t<=0){towerPose.active=false;towerPose.next=rand(60,120);
+        petPos.set(0,0,0.6);petTarget.copy(petPos);
+        if(pet)pet.group.scale.set(1,1,1);
+        if(petWineGlass)petWineGlass.visible=false;}
+    }else{
+      towerPose.next-=dt;
+      if(towerPose.next<=0){towerPose.active=true;towerPose.t=3;
+        cancelIdleAction();say('フッ…庶民どもめ',2.8);setExpr('doya',2.8);}
+    }
+  }else if(towerPose.active&&busy&&!drive.active){
+    towerPose.active=false;towerPose.next=rand(60,120);
+    petPos.set(0,0,0.6);petTarget.copy(petPos);
+    if(pet)pet.group.scale.set(1,1,1);
+    if(petWineGlass)petWineGlass.visible=false;
+  }
+  // 装着品があるとドヤ顔＋時計見せつけが増える
+  if(doyaT>0)doyaT-=dt;
+  else if(!busy&&!towerPose.active&&ownedItems().some(it=>it.cat==='fashion')){
+    doyaNext-=dt;
+    if(doyaNext<=0){doyaT=1.6;doyaNext=rand(5,11);setExpr('doya',1.6);
+      if(S.inventory.owned.watch)
+        spawnParticles(petPos.clone().add(new THREE.Vector3(0.75,(pet?pet.height:1.6)*0.62,0.3)),'star',6,0.35);}
   }
 }
 
@@ -4890,7 +5341,12 @@ function handleTap(cx,cy){
   const ndc=new THREE.Vector2(((cx-rect.left)/rect.width)*2-1,-((cy-rect.top)/rect.height)*2+1);
   ray.setFromCamera(ndc,camera);
   const hits=ray.intersectObject(petRoot,true);
-  if(!hits.length)return;
+  if(drive.active&&hits.length){revEngine();return;}
+  if(!hits.length){
+    const v=driveAnim();
+    if(v&&ray.intersectObject(v.g,true).length){revEngine();return;}
+    return;
+  }
   SE.tap();squashKick(-2.6);
   spawnParticles(hits[0].point.clone().add(new THREE.Vector3(0,0.3,0)),'heart',7,0.6);
   if(S.form==='egg'){
@@ -4953,7 +5409,7 @@ function animate(){
   const rawDt=clock3.getDelta(),dt=Math.min(rawDt,0.05),t=clock3.elapsedTime;
   if(miniActive){updateMini(Math.min(rawDt,0.25));return;}
   tickGame(Date.now());
-  updateSky();updateVehicles(dt,t);updatePet(dt,t);updateRetireScene(Math.min(rawDt,0.5),t);updateCeremony(Math.min(rawDt,0.5),t);updateInvestor(Math.min(rawDt,0.25));updateSpit(Math.min(rawDt,0.25));updateFlush(Math.min(rawDt,0.25));updateHatch(Math.min(rawDt,0.25));updateEvo(Math.min(rawDt,0.25));updateParticles(dt);
+  updateSky();updateVehicles(dt,t);updateJiman(dt,t);updatePet(dt,t);updateRetireScene(Math.min(rawDt,0.5),t);updateCeremony(Math.min(rawDt,0.5),t);updateInvestor(Math.min(rawDt,0.25));updateSpit(Math.min(rawDt,0.25));updateFlush(Math.min(rawDt,0.25));updateHatch(Math.min(rawDt,0.25));updateEvo(Math.min(rawDt,0.25));updateParticles(dt);
   for(const c of clouds){c.position.x+=dt*0.35;if(c.position.x>26)c.position.x=-26;}
   boardTimer-=dt;
   if(boardTimer<=0){boardTimer=2.2;boardPrice=clamp(boardPrice+rand(-320,340),28000,52000);boardHist.push(boardPrice);boardHist.shift();drawBoard(nightFactor>0.6);}
@@ -6574,7 +7030,7 @@ window.CANDLEPET={
   setForm:(id)=>{if(FORMS[id]){S.form=id;S.stageStart=Date.now();setPetForm(id);ensureLegendHallPending();save();updateHUD();}return S.form;},
   setStats:(h,m)=>{S.hunger=h;S.mood=m;updateHUD();},
   makeSick:()=>{S.sick=true;S.counts.sick++;updateHUD();},
-  shareUrl:(id)=>{const name=FORMS[id||S.form].name;return 'https://x.com/intent/post?text='+encodeURIComponent(`うちのローソク足、${name}に進化したんだけどw #ローソク足っち`)+'&url='+encodeURIComponent(location.href);},
+  shareUrl:(id)=>{const name=FORMS[id||S.form].name;return shareUrlFor(`うちのローソク足、${name}に進化したんだけどw #ローソク足っち`);},
   routeScores:()=>routeScores(S),decideRoute:()=>decideRoute(S),
   openZukan:()=>openZukan(),
   hallInfo:()=>({hall:JSON.parse(JSON.stringify(S.hall||{})),
@@ -6694,6 +7150,19 @@ window.CANDLEPET={
     children:shopGroup.children.length,
     fashion:pet&&pet.fashionParts?pet.fashionParts.length:0}),
   advanceVehicles:(sec)=>{updateVehicles(sec||1,performance.now()/1000);},
+  jimanInfo:()=>({drive:{active:drive.active,id:driveVehicleId,angle:drive.angle,
+      lapsLeft:drive.lapsLeft,gag:drive.gag,next:drive.next},
+    towerPose:{active:towerPose.active,next:towerPose.next},
+    doyaT,quotePostUrl,gameUrl:GAME_URL,
+    jimanShown:document.getElementById('jimanOverlay').classList.contains('show'),
+    assetsShown:document.getElementById('assetsModal').classList.contains('show')}),
+  forceDrive:()=>startDrive(true),
+  endDrive:()=>{endDrive();return true;},
+  forceTowerPose:()=>{towerPose.next=0;updateJiman(0.01,performance.now()/1000);return towerPose.active;},
+  closeJiman:()=>{closeJiman();return true;},
+  openAssets:()=>{openAssets();return true;},
+  shareUrlFor:(text)=>shareUrlFor(text),
+  setQuoteUrl:(u)=>{quotePostUrl=u||'';return quotePostUrl;},
   faceCamera:()=>{cancelIdleAction();bubbleEl.classList.remove('show');bubbleTimer=0;
     petPos.set(0,0,0.6);petTarget.copy(petPos);
     petYaw=camAz;petYawGoal=camAz;aiState='idle';aiTimer=6;},

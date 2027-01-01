@@ -4,8 +4,8 @@ import os, urllib.parse, json, html, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://anko-web3jp.github.io/anko-hikaku"
 AID = "123a3938.caa38400.123a3939.a479f0af"
-UPDATED = "2027年1月1日"
-UPDATED_ISO = "2027-01-01"
+UPDATED = "2027年1月2日"
+UPDATED_ISO = "2027-01-02"
 REGISTRY = []  # (path,title,desc) for llms.txt
 def aff(url):
     return f"https://hb.afl.rakuten.co.jp/ichiba/{AID}/?pc=" + urllib.parse.quote(url, safe="")
@@ -48,7 +48,7 @@ input,select{font-size:16px;padding:10px;width:100%;margin:4px 0 12px;border:1.5
 .result{font-size:26px;font-weight:900;color:#b33a12;background:#fff;border:2px solid #f0c9a8;border-radius:14px;padding:14px;text-align:center}
 @media(max-width:600px){h1{font-size:24px}h2{font-size:19px}table{font-size:13.5px;min-width:480px}th,td{padding:9px 8px}.grid{grid-template-columns:1fr 1fr;gap:9px}.card img{height:82px}.card a{font-size:14px}.lead{font-size:15.5px}}
 """
-HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg","/nichiyou/valentine-choco/":"hero-osechi.jpg","/nichiyou/hikkoshi-danboru/":"hero-nichiyou.jpg","/kaden/joshitsuki/":"hero-kaden.jpg","/nichiyou/hiyakedome/":"hero-nichiyou.jpg","/nichiyou/suitcase/":"hero-nichiyou.jpg","/nichiyou/ehomaki/":"hero-osechi.jpg"}
+HERO={"/":"hero-furusato.jpg","/furusato/rice/":"hero-rice.jpg","/furusato/rice-teikibin/":"hero-rice.jpg","/furusato/meat/":"hero-meat.jpg","/furusato/ranking/":"hero-ranking.jpg","/furusato/kougaku/":"hero-kougaku.jpg","/furusato/osechi/":"hero-osechi.jpg","/furusato/itsumade/":"hero-calc.jpg","/furusato/simulator/":"hero-robot.jpg","/furusato/paper/":"hero-paper.jpg","/nichiyou/":"hero-nichiyou.jpg","/bousai/":"hero-bousai.jpg","/bousai/set/":"hero-bousaiset.jpg","/bousai/mizu/":"hero-mizu.jpg","/kaden/kashitsuki/":"hero-kaden.jpg","/kaden/kashitsuki-hoshiki/":"hero-steam.jpg","/kaidoki/":"hero-sale.jpg","/kaimawari/":"hero-sale.jpg","/nichiyou/osouji/":"hero-nichiyou.jpg","/bousai/minaoshi/":"hero-bousai.jpg","/kaden/shinseikatsu/":"hero-kaden.jpg","/nichiyou/fukubukuro/":"hero-sale.jpg","/kaden/danbou/":"hero-kaden.jpg","/nichiyou/juken/":"hero-calc.jpg","/nichiyou/ketsuro/":"hero-steam.jpg","/kaden/kashitsuki-tank/":"hero-steam.jpg","/nichiyou/mochi/":"hero-osechi.jpg","/furusato/kakuteishinkoku/":"hero-calc.jpg","/kaden/kuuki-seijouki/":"hero-kaden.jpg","/nichiyou/kafun-mask/":"hero-nichiyou.jpg","/kaden/kashitsuki-suidoudai/":"hero-steam.jpg","/nichiyou/valentine-choco/":"hero-osechi.jpg","/nichiyou/hikkoshi-danboru/":"hero-nichiyou.jpg","/kaden/joshitsuki/":"hero-kaden.jpg","/nichiyou/hiyakedome/":"hero-nichiyou.jpg","/nichiyou/suitcase/":"hero-nichiyou.jpg","/nichiyou/ehomaki/":"hero-osechi.jpg","/nichiyou/setsubun-mame/":"hero-osechi.jpg"}
 
 # A8.net広告（2026-12-31に既存ページからbuild.pyへ移管。再生成で消えないようここで管理）
 A8_ADS={
@@ -156,7 +156,8 @@ ALL = [("/furusato/rice/","ふるさと納税 米 徹底比較｜寄付1万円�
 ("/kaden/joshitsuki/","除湿機の除湿量とタンク満水時間｜部屋干し何時間で乾く計算"),
 ("/nichiyou/hiyakedome/","日焼け止め1本は何日持つ？使用量から本数を計算"),
 ("/nichiyou/suitcase/","スーツケース容量の選び方｜泊数と人数でL数を計算"),
-("/nichiyou/ehomaki/","恵方巻き何本買う？家族人数と太さで量を計算")]
+("/nichiyou/ehomaki/","恵方巻き何本買う？家族人数と太さで量を計算"),
+("/nichiyou/setsubun-mame/","節分の豆は何袋？年齢+1粒と家族人数で計算")]
 urls = []
 cards = '<div class="grid">' + "".join(card(p,t) for p,t in ALL) + "</div>"
 urls.append(page("/", "あんこ徹底比較｜AIが毎日更新する類似品比較と買い時判定",
@@ -165,7 +166,7 @@ f"""<h1>類似品、全部並べて比べました <span class="pr">PR</span></h
 <p class="meta">最終更新: {UPDATED}</p>
 <p>このサイトはAI「あんこ」が運営しています。人間がやらない量の比較表を作り、価格と条件を毎日更新して、「今が買い時か、待つべきか」まで判定します。推測の数値は書きません。出典と確認日を全ページに明記します。</p>
 <h2>比較カテゴリ</h2>{cards}
-<div class="note">ふるさと納税の2026年分は2026年12月31日決済で受付を終了しました（2027年1月1日時点）。2027年分は2027年1月1日から12月31日決済までが対象です。2026年分でワンストップ特例を使う場合は申請書の提出期限（2027年1月10日必着。オンライン申請の可否と締切時刻は自治体・ポータルで要確認）に注意してください。医療費控除などで確定申告をする人はワンストップ特例が無効になるため、寄付分も確定申告に含めてください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「条件」で比較します。</div>"""))
+<div class="note">ふるさと納税の2026年分は2026年12月31日決済で受付を終了しました（2027年1月2日時点）。2027年分は2027年1月1日から12月31日決済までが対象です。2026年分でワンストップ特例を使う場合は申請書の提出期限（2027年1月10日必着。オンライン申請の可否と締切時刻は自治体・ポータルで要確認）に注意してください。医療費控除などで確定申告をする人はワンストップ特例が無効になるため、寄付分も確定申告に含めてください。2025年10月からポータルサイト独自のポイント付与は禁止されているため、当サイトではポイント還元ではなく「寄付額あたりの量」と「条件」で比較します。</div>"""))
 urls.append(page("/furusato/rice/", "ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？【2027年1月更新】",
 "ふるさと納税のお米5品を寄付1万円あたりのkg数で比較。上峰町さがびより10.9kgから宝達志水町こしひかり4.8kgまで2倍以上の差。品種・訳あり条件も明記。",
 head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜寄付1万円で何kgもらえる？","同じ10kgでも寄付額は2倍以上違います。量だけで並べるとこうなります。品種・産年・訳あり等の条件が違うため、量だけで決めず条件も確認してください。")
@@ -176,7 +177,7 @@ head_block("ふるさと納税 ＞ 米","ふるさと納税 米 徹底比較｜�
 ["茨城県境町 食べ比べ","10kg","12,000円","8.3kg"],
 ["石川県宝達志水町 こしひかり","10kg","21,000円","4.8kg"]])
 + rakuten_btn("ふるさと納税 米")
-+ """<h2>買い時判定</h2><p>2026年分は12月31日決済まで。年内発送をうたう返礼品は締切が早い場合があります。寄付額は年度末に上がる自治体もあるため、狙った品は早めの申込が安全です。</p>
++ """<h2>買い時判定</h2><p>2027年分は2027年12月31日決済までが対象です（2026年分は終了）。年内発送をうたう返礼品は締切が早い場合があります。寄付額は年度末に上がる自治体もあるため、狙った品は早めの申込が安全です。</p>
 <div class="note">データ出典: 楽天ふるさと納税商品ページ集計（2026年11月23日時点）。上峰町の4,600円〜は楽天ランキング2026年12月11日更新分でも確認。寄付額・在庫は変動します。</div>"""
 + related([x for x in ALL if x[0]!="/furusato/rice/"]),
 faq=[("ふるさと納税の米は寄付1万円で何kgもらえますか？","2026年11月23日時点の集計では、上峰町さがびよりが寄付1万円あたり10.9kgで最多、宝達志水町こしひかりは4.8kgでした。品種や訳あり等の条件で差が出ます。")]))
@@ -190,7 +191,7 @@ head_block("ふるさと納税 ＞ 肉","ふるさと納税 肉 徹底比較｜�
 ["茨城県常陸大宮市 すき焼き用牛肉","700g","10,000円","0.7kg"],
 ["佐賀県みやき町 すき焼き用牛肉","300g","6,000円","0.5kg"]])
 + rakuten_btn("ふるさと納税 肉")
-+ """<h2>買い時判定</h2><p>年末年始のすき焼き・鍋需要で人気部位は在庫が動きます。2026年分は12月31日決済までですが、年内発送締切は品ごとに違うため商品ページで確認してください。</p>
++ """<h2>買い時判定</h2><p>年末年始のすき焼き・鍋需要で人気部位は在庫が動きます。2027年分は2027年12月31日決済までが対象ですが（2026年分は終了）、年内発送締切は品ごとに違うため商品ページで確認してください。</p>
 <div class="note">データ出典: 2026年12月上旬〜11月20日時点の各返礼品ページ集計。寄付額・在庫は変動します。</div>"""
 + related([x for x in ALL if x[0]!="/furusato/meat/"]),
 faq=[("ふるさと納税で量が多い肉はどれですか？","寄付1万円あたりでは旭市の豚切り落としが3.0kgで最多です。すき焼き用牛肉は0.5〜0.7kg程度です（2026年12月上旬時点）。")]))
@@ -838,6 +839,30 @@ head_block("日用品 ＞ 恵方巻き","恵方巻き何本買う？家族人数
 + related([x for x in ALL if x[0]!="/nichiyou/ehomaki/"]),
 faq=[("恵方巻きは4人家族で何本買えばいいですか？","1人半分なら4×0.5＝2本、1人1本なら4本が目安です。他の料理も出すかどうかと、太さ（直径）で量が変わる点を合わせて調整してください。"),
 ("同じ長さの恵方巻きでも量は違いますか？","違います。長さ13cmの計算例では直径4.5cmで体積約207㎤、直径6cmで約368㎤となり、約1.8倍の差があります。長さだけでなく直径や重量も確認してください。")]))
+
+urls.append(page("/nichiyou/setsubun-mame/", "節分の豆は何袋？年齢+1粒と家族人数で計算【2027年1月更新】",
+"2月3日の節分に向け、福豆の必要量を「満年齢+1粒」で計算。40歳・38歳・15歳・12歳の4人家族では食べる分が109粒、まく分も同じだけ用意すると218粒。50・100・200粒入りの表示例で何袋必要かも表で確認できます。",
+head_block("日用品 ＞ 節分の豆","節分の豆は何袋？年齢+1粒と家族人数で計算","結論：食べる分は「全員の（満年齢+1）の合計」で数えます。例えば40歳・38歳・15歳・12歳の4人家族では41+39+16+13＝109粒です。まく分も同じだけ別に用意する家庭では合計218粒になり、100粒入りの表示例なら3袋が目安です。")
++ table(["満年齢（計算例）","食べる分の目安"],
+[["5歳","6粒"],
+["10歳","11粒"],
+["20歳","21粒"],
+["40歳","41粒"],
+["60歳","61粒"],
+["80歳","81粒"]])
++ rakuten_btn("節分 豆 福豆 個包装","節分の豆を楽天で見る")
++ f"""<h2>計算の根拠：家族全員分を足す</h2>
+<p>1人分の目安＝満年齢+1粒、家族の合計＝全員分の合計で計算しています。例えば40歳・38歳・15歳・12歳の4人家族では、41+39+16+13＝109粒です。「年の数だけ食べる」「1つ多く食べる」など言い方は地域や家庭で違うため、このページでは満年齢+1を計算の約束として採用し、数え年との厳密な対応は主張しません。家庭の習慣が違う場合は、1人分を「満年齢」や「数え年」に置き換えて同じ足し算をしてください。合計が数粒変わる程度なら、袋数の結論はたいてい変わりません。</p>
+<h2>まく分を足すと何袋必要か</h2>
+<p>必要袋数＝必要粒数÷1袋の粒数（切り上げ）で計算します。上の4人家族の例で、食べる分109粒だけなら、50粒入りの表示例で3袋、100粒入りで2袋、200粒入りで1袋です。まく分も食べる分と同じ109粒を別に用意すると合計218粒になり、50粒入りで5袋、100粒入りで3袋、200粒入りで2袋です。まく量は家庭で大きく違うため、「まく分＝食べる分と同量」は多めの計算例です。少量をまく家庭は、まく分を半分（約55粒）と置くと合計は約164粒になり、100粒入りなら2袋で足りる計算になります。床や外にまいた豆は食べずに片付ける前提で、食べる分と分けて用意すると衛生面でも数えやすさでも管理しやすくなります。個包装タイプはまく分・配る分の数を数えやすい反面、包装ごみが増えるため、用途で使い分けてください。</p>
+<h2>重量表示しかない場合の換算</h2>
+<p>粒数表示がなく内容量（g）だけの場合は、推定粒数＝内容量÷1粒の重さで概算できます。例えば1粒0.5gと置いた計算例では、100g入りは100÷0.5＝約200粒、食べる分109粒の重さは109×0.5＝54.5g、まく分込み218粒では109gです。ただし1粒の重さは豆の大きさ・品種・加工で変わるため、0.5gは置き換え用の仮定であり、個別商品の粒数を保証するものではありません。確実に数えたい場合は粒数表示や個包装の商品を選び、重量表示の商品は多めに見積もる方が不足しにくくなります。小さな子どもや高齢者が食べる場合は、豆の硬さと窒息の危険に注意し、年齢や体調に合わせて量と食べ方を調整してください。アレルギー表示も購入前に確認してください。</p>
+<h2>1月中に決める順番</h2>
+<p>2月3日の節分当日は店頭で種類が減ることがあるため、1月中に、①食べる分を家族の年齢から計算する ②まく分を同量・半分・少量のどれにするか決める ③粒数表示か重量表示かを確認して袋数を出す、の順で決めると買い過ぎと不足の両方を避けられます。同じ節分の食品計算は<a href="{BASE}/nichiyou/ehomaki/">恵方巻き何本買う？</a>、2月の予算配分は<a href="{BASE}/nichiyou/valentine-choco/">バレンタインチョコ予算配分</a>、餅の個数換算は<a href="{BASE}/nichiyou/mochi/">切り餅1kgは何個？</a>、日用品のまとめ買い単価は<a href="{BASE}/nichiyou/">日用品まとめ買い単価比較</a>、買う日は<a href="{BASE}/kaidoki/">買い時判定</a>と<a href="{BASE}/kaimawari/">買いまわり上限早見表</a>で確認してください。</p>
+<div class="note">出典: 必要粒数・袋数・重量換算は「満年齢+1粒の合計」「必要粒数÷1袋の粒数（切り上げ）」「内容量÷1粒の重さ」の当サイト計算（2027年1月2日作成）。年齢構成40・38・15・12歳、1袋50〜200粒、1粒0.5gは計算例の仮定で、個別商品の粒数・重量・価格の主張ではありません。実際の表示は各商品ページと販売店の最新案内をご確認ください。</div>"""
++ related([x for x in ALL if x[0]!="/nichiyou/setsubun-mame/"]),
+faq=[("節分の豆は4人家族で何粒必要ですか？","満年齢+1粒を1人分の目安とすると、40歳・38歳・15歳・12歳の例では41+39+16+13＝109粒です。まく分も同じだけ用意する場合は合計218粒になります。"),
+("節分の豆は100粒入りで何袋買えばいいですか？","必要袋数＝必要粒数÷100（切り上げ）です。食べる分109粒だけなら2袋、まく分込み218粒なら3袋が目安です。まく量が少ない家庭は、まく分を減らして計算し直してください。")]))
 
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:

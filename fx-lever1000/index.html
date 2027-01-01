@@ -148,13 +148,21 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 
 /* デイリー本番ランキング */
 #rankHomeBtn{display:none;min-height:48px;background:linear-gradient(180deg,#263238,#16202f);color:#ffd54a;border:1px solid #ffd54a;font-size:16px;font-weight:900}
-#rankBox{display:none;margin-top:12px;padding:12px;border:1px solid #ffd54a;border-radius:12px;background:#171207;text-align:center}
-#rankBox .rankHead{font-weight:900;color:#ffd54a;margin-bottom:8px}
-#rankNameRow{display:flex;gap:8px}
-#rankName{flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid #2a3444;background:#0a0e14;color:#e6edf3;font-size:16px}
-#rankSubmit{flex:none;padding:11px 14px;border:none;border-radius:10px;background:linear-gradient(180deg,#ffd54a,#ff8a00);color:#3a2400;font-size:15px;font-weight:900;cursor:pointer}
-#rankSubmit:disabled{opacity:.55;cursor:default}
-#rankStatus{font-size:13px;color:#c9d4e3;margin-top:8px;line-height:1.5;min-height:18px}
+#rankBox,#homeRankBox{display:none;margin-top:12px;padding:12px;border:1px solid #ffd54a;border-radius:12px;background:#171207;text-align:center}
+#homeRankBox{margin-top:0;padding:10px}
+#homeInner.rankPending{gap:9px}
+#homeInner.rankPending #homeTitle{margin-bottom:0}
+#homeInner.rankPending #dailyBtn{min-height:82px}
+#homeInner.rankPending #freeBtn{min-height:62px}
+#homeInner.rankPending #rankHomeBtn{min-height:42px}
+#homeInner.rankPending #homeAssociate{font-size:11px}
+#rankBox .rankHead,#homeRankBox .rankHead{font-weight:900;color:#ffd54a;margin-bottom:8px;font-size:14px;line-height:1.4}
+#rankNameRow,#homeRankNameRow{display:flex;gap:8px}
+#rankName,#homeRankName{flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid #2a3444;background:#0a0e14;color:#e6edf3;font-size:16px}
+#rankSubmit,#homeRankSubmit{flex:none;padding:11px 14px;border:none;border-radius:10px;background:linear-gradient(180deg,#ffd54a,#ff8a00);color:#3a2400;font-size:15px;font-weight:900;cursor:pointer}
+#rankSubmit:disabled,#homeRankSubmit:disabled{opacity:.55;cursor:default}
+#rankStatus,#homeRankStatus{font-size:13px;color:#c9d4e3;margin-top:8px;line-height:1.5;min-height:18px}
+#homeRankStatus{margin-top:6px;min-height:0}
 #rankViewBtn{display:none;width:100%;margin-top:8px;padding:10px;border:1px solid #ffd54a;border-radius:10px;background:transparent;color:#ffd54a;font-size:14px;font-weight:900;cursor:pointer}
 #rankOverlay{display:none;position:fixed;inset:0;z-index:60;background:rgba(4,8,14,.82);align-items:center;justify-content:center;padding:16px}
 #rankPanel{width:100%;max-width:430px;max-height:88vh;overflow-y:auto;background:#121a26;border:1px solid #ffd54a;border-radius:16px;padding:16px;text-align:center}
@@ -233,6 +241,9 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <button class="homeBtn" id="dailyBtn"><span class="hbMain" id="dailyBtnMain">📅 今日のデイリー本番</span><span class="hbSub" id="dailyBtnSub">1日1回の一発勝負！ 全員同じチャート</span></button>
  <button class="homeBtn" id="freeBtn"><span class="hbMain">🎲 フリーで遊ぶ</span><span class="hbSub">何回でも・毎回ちがうチャート</span></button>
  <button class="homeBtn" id="rankHomeBtn">🏆 今日のランキング</button>
+ <div id="homeRankBox"><div class="rankHead" id="homeRankHead">🏆 今日の本番タイムをランキングに登録</div>
+  <div id="homeRankNameRow"><input id="homeRankName" type="text" maxlength="12" placeholder="名前（12文字まで）" autocomplete="off"><button id="homeRankSubmit">登録</button></div>
+  <div id="homeRankStatus"></div></div>
  <div id="dailyCountdown">次のデイリーまで あと <b id="dailyCountdownTime">--:--:--</b></div>
  <div id="homeAssociate">Amazonのアソシエイトとして、毛根女子は適格販売により収入を得ています。<br>音楽：魔王魂「Burning Heart」（デイリーBGM）</div>
  <audio id="dailyBgm" src="audio/burning-heart.mp3?v=2" loop preload="auto"></audio>
@@ -322,6 +333,7 @@ function refreshHome(){
   $("dailyCountdown").style.display="block";
   tickCountdown();
  }
+ setupHomeRankBox();
 }
 function tickCountdown(){
  const jst=new Date(Date.now()+9*3600*1000);
@@ -1147,6 +1159,37 @@ async function submitRank(){
  }
  rankSubmitting=false;
 }
+function setupHomeRankBox(){
+ const box=$("homeRankBox"),rec=getDailyRecord();
+ const show=rankConfigured()&&rec&&rec.status==="done"&&typeof rec.time==="number"&&rec.time>=10&&rec.time<=7200&&!rankRegisteredToday();
+ box.style.display=show?"block":"none";
+ $("homeInner").classList.toggle("rankPending",!!show);
+ if(!show)return;
+ $("homeRankHead").textContent="🏆 今日の本番タイム ⏱"+fmtTime(rec.time)+"（ランク"+(rec.rank||"-")+"）をランキングに登録";
+ const input=$("homeRankName"),btn=$("homeRankSubmit");
+ input.value=lsGet("nojiruRankName")||"";input.disabled=false;btn.disabled=false;btn.textContent="登録";
+ $("homeRankStatus").textContent="";
+}
+async function submitHomeRank(){
+ if(rankSubmitting)return;
+ const rec=getDailyRecord(),st=$("homeRankStatus"),btn=$("homeRankSubmit");
+ if(!rec||rec.status!=="done")return;
+ const name=rankCleanName($("homeRankName").value);
+ if(!name){st.textContent="名前を12文字以内で入れてください";return;}
+ if(!(rec.time>=10&&rec.time<=7200)){st.textContent="このタイムは登録できません";return;}
+ rankSubmitting=true;btn.disabled=true;btn.textContent="送信中…";st.textContent="";
+ try{
+  const res=await rankSubmitEntry(jstToday(),name,rec.time,rec.rank||"");
+  lsSet("nojiruRankName",name);
+  lsSet("nojiruRankReg",JSON.stringify({date:jstToday(),name,time:rec.time}));
+  $("homeRankName").disabled=true;btn.textContent="登録済み";
+  st.textContent=res.already?"今日はすでに登録済みです"+(res.myPos?"（現在"+res.myPos+"位）":""):"登録しました！"+(res.myPos?" 現在"+res.myPos+"位です":"");
+ }catch(e){
+  btn.disabled=false;btn.textContent="登録";
+  st.textContent="登録に失敗しました。通信を確認してもう一度どうぞ";
+ }
+ rankSubmitting=false;
+}
 async function openRanking(){
  const ov=$("rankOverlay"),msg=$("rankMsg"),list=$("rankList");
  ov.style.display="flex";list.innerHTML="";msg.style.display="block";msg.textContent="読み込み中…";
@@ -1166,6 +1209,8 @@ function initRanking(){
  $("rankHomeBtn").onclick=openRanking;
  $("rankViewBtn").onclick=openRanking;
  $("rankSubmit").onclick=submitRank;
+ $("homeRankSubmit").onclick=submitHomeRank;
+ $("homeRankName").addEventListener("keydown",e=>{if(e.key==="Enter")submitHomeRank();});
  $("rankClose").onclick=()=>{$("rankOverlay").style.display="none";};
  $("rankOverlay").addEventListener("click",e=>{if(e.target.id==="rankOverlay")e.target.style.display="none";});
 }
@@ -1189,10 +1234,8 @@ function finish(){
  const practice=mode==="practice";
  $("practiceNote").style.display=practice?"block":"none";
  setupRankBox();
- $("shareQuoteBtn").style.display=practice?"none":"";
- $("sharePlainBtn").style.display=practice?"none":"";
- $("saveBtn").style.display=practice?"none":"";
- if(!practice)updateShareButtons();
+ $("saveBtn").style.display="";
+ updateShareButtons();
  $("againBtn").textContent=mode==="free"?"もう1回挑戦":"もう一度（練習）";
  const type=diagResult.type, avgHold=diagResult.avgHold;
  $("sidePos").innerHTML="🎉 1兆円達成！";
@@ -1215,6 +1258,8 @@ function finish(){
   "ナイス損切り "+niceCutCount+"回 ｜ 指標成功 "+eventWins+"回 ｜ 平均保有 "+avgHold.toFixed(1)+"秒";
  window._shareText=(mode==="daily"
   ?"『脳汁トレード』\n\n📅新モード\nデイリー本番 "+(+dailyDate.slice(5,7))+"月"+(+dailyDate.slice(8,10))+"日 （一発勝負）\n\n"+fmtTime(elapsed)+"で達成！\n\n君は超えられるかな？\n\n#脳汁トレード @moukon_genius"
+  :mode==="practice"
+  ?"『脳汁トレード』\n\n📅デイリー練習 "+(+dailyDate.slice(5,7))+"月"+(+dailyDate.slice(8,10))+"日\n\n"+fmtTime(elapsed)+"で達成！\n\n君は超えられるかな？\n\n#脳汁トレード @moukon_genius"
   :"『脳汁トレード』で100円から1兆円、"+fmtTime(elapsed)+"で達成！ ランク"+rank+
    " 投資家タイプ【"+type.name+"】向いている投資："+type.good+" #脳汁トレード @moukon_genius");
  window._rankTitle="ランク"+rank+"「"+title+"」"; window._rankSS=(rank==="SS");
@@ -1263,7 +1308,6 @@ $("freeBtn").onclick=()=>startGame("free");
 const GAME_URL="https://anko-web3jp.github.io/anko-hikaku/fx-lever1000/";
 let quotePostUrl="";
 function updateShareButtons(){
- if(mode==="practice"){$("shareQuoteBtn").style.display="none";$("sharePlainBtn").style.display="none";return;}
  const hasQuote=!!quotePostUrl;
  $("shareQuoteBtn").style.display=hasQuote?"block":"none";
  const plain=$("sharePlainBtn");
@@ -1329,26 +1373,26 @@ $("saveBtn").onclick=async()=>{
  c.fillStyle=g;c.fillRect(0,0,800,1340);
  c.strokeStyle="#ffd54a";c.lineWidth=5;c.strokeRect(14,14,772,1312);
  c.textAlign="center";
- if(mode==="daily"){
-  c.fillStyle="#c4002b";rr(c,250,22,300,34,17);c.fill();
+ if(mode!=="free"){
+  c.fillStyle=mode==="daily"?"#c4002b":"#546e7a";rr(c,250,22,300,34,17);c.fill();
   c.fillStyle="#fff";c.font="900 24px sans-serif";
-  c.fillText("📅 デイリー本番 "+mdOf(dailyDate),400,47);
+  c.fillText("📅 "+(mode==="daily"?"デイリー本番 ":"デイリー練習 ")+mdOf(dailyDate),400,47);
  }
  c.fillStyle="#ffd54a";
- c.font="900 46px sans-serif";c.fillText("🎉 1兆円達成!!",400,mode==="daily"?104:76);
+ c.font="900 46px sans-serif";c.fillText("🎉 1兆円達成!!",400,mode!=="free"?104:76);
  if(window._rankSS){c.fillStyle="#ffd700";c.shadowColor="#ff8f00";c.shadowBlur=26;}
  else c.fillStyle="#e6edf3";
  c.font="900 30px sans-serif";
- c.fillText(window._rankTitle||"",400,mode==="daily"?146:122);
+ c.fillText(window._rankTitle||"",400,mode!=="free"?146:122);
  c.shadowBlur=0;
  c.fillStyle="#ffd54a";c.font="900 64px sans-serif";
- c.fillText(fmtTime(elapsed),400,mode==="daily"?212:192);
+ c.fillText(fmtTime(elapsed),400,mode!=="free"?212:192);
  c.fillStyle="#8b98a9";c.font="24px sans-serif";
- c.fillText(mode==="daily"?"今日の本番タイム":"自己ベスト "+fmtTime(best),400,mode==="daily"?244:228);
+ c.fillText(mode==="daily"?"今日の本番タイム":mode==="practice"?"練習タイム（記録なし）":"自己ベスト "+fmtTime(best),400,mode!=="free"?244:228);
  // キャラクター画像（必要な1枚をロード完了まで待ってから描画）
  try{
   const img=await loadCharImage(diagResult.idx);
-  const ix=275,iy=mode==="daily"?262:240,iw=250,ih=250;
+  const ix=275,iy=mode!=="free"?262:240,iw=250,ih=250;
   c.save();rr(c,ix,iy,iw,ih,18);c.clip();
   c.drawImage(img,ix,iy,iw,ih);
   c.restore();

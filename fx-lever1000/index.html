@@ -207,7 +207,8 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <button class="homeBtn" id="dailyBtn"><span class="hbMain" id="dailyBtnMain">📅 今日のデイリー本番</span><span class="hbSub" id="dailyBtnSub">1日1回の一発勝負！ 全員同じチャート</span></button>
  <button class="homeBtn" id="freeBtn"><span class="hbMain">🎲 フリーで遊ぶ</span><span class="hbSub">何回でも・毎回ちがうチャート</span></button>
  <div id="dailyCountdown">次のデイリーまで あと <b id="dailyCountdownTime">--:--:--</b></div>
- <div id="homeAssociate">Amazonのアソシエイトとして、毛根女子は適格販売により収入を得ています。</div>
+ <div id="homeAssociate">Amazonのアソシエイトとして、毛根女子は適格販売により収入を得ています。<br>音楽：魔王魂「Burning Heart」（デイリー本番BGM）</div>
+ <audio id="dailyBgm" src="audio/burning-heart.mp3" loop preload="auto"></audio>
 </div></div>
 <script>
 "use strict";
@@ -300,6 +301,7 @@ function tickCountdown(){
 setInterval(()=>{if(homeVisible&&$("dailyCountdown").style.display!=="none")tickCountdown();},500);
 function showHome(){
  homeVisible=true;
+ stopDailyBgm();
  $("modal").style.display="none";
  refreshHome();
  $("homeScreen").style.display="flex";
@@ -311,6 +313,8 @@ function startGame(m){
  $("homeScreen").style.display="none";
  $("modal").style.display="none";
  resetGame();
+ if(AC)nextStepTime=AC.currentTime+0.06;
+ syncDailyBgm();
 }
 
 /* ---------- regime (地合い) ---------- */
@@ -389,6 +393,7 @@ const CHORDS=[
 const LEAD=[0,2,1,2, 0,2,1,-1, 0,2,1,2, 1,0,-1,-1];
 function bgmStage(){ if(!startTime||finished)return 0; return equity()>=1e8?2:1; }
 function scheduleStep(s,t){
+ if(mode==="daily")return; // 本番中は「Burning Heart」のみ（結果画面でもシンセは鳴らさない）
  const bar=Math.floor(s/16)%4, st=s%16, ch=CHORDS[bar], stage=bgmStage();
  if(stage>=1){
   if(st%4===0)tone(150,0.16,"sine",0.55,t,42);
@@ -412,6 +417,14 @@ function scheduleStep(s,t){
   if(n>=0){const f=ch.tones[n]*4; tone(f,0.24,"sawtooth",0.05,t); tone(f*1.006,0.24,"sawtooth",0.05,t);}
  }
 }
+/* デイリー本番BGM: 魔王魂「Burning Heart」（音楽：魔王魂）。フリー/練習はシンセBGMのまま */
+const dailyBgmEl=$("dailyBgm"); dailyBgmEl.volume=0.55;
+function syncDailyBgm(){
+ if(mode==="daily"&&!homeVisible&&!finished&&!muted){
+  const p=dailyBgmEl.play(); if(p&&p.catch)p.catch(()=>{});
+ }else dailyBgmEl.pause();
+}
+function stopDailyBgm(){dailyBgmEl.pause(); try{dailyBgmEl.currentTime=0;}catch(e){}}
 function startBGM(){
  if(bgmTimer||!AC)return;
  step=0; nextStepTime=AC.currentTime+0.06;
@@ -438,7 +451,8 @@ $("muteBtn").textContent=muted?"🔇":"🔊";
 $("muteBtn").onclick=()=>{muted=!muted;lsSet("fxmute",muted?"1":"0");
  $("muteBtn").textContent=muted?"🔇":"🔊";
  if(master)master.gain.value=muted?0:0.8;
- if(!muted){initAudio();if(AC)nextStepTime=AC.currentTime+0.06;}};
+ if(!muted){initAudio();if(AC)nextStepTime=AC.currentTime+0.06;}
+ syncDailyBgm();};
 
 /* ---------- patterns: ratio(t) keyframes ----------
    ratio = equity / entryBalance. Entry starts at 1-spread.
@@ -1001,6 +1015,7 @@ function finish(){
  // 最後の1トレードを記録してからリザルト
  if(pos)settle(0);
  finished=true; elapsed=(performance.now()-startTime)/1000;
+ stopDailyBgm();
  renderButtons();
  $("posInfo").innerHTML="<b>1兆円達成！</b>";
  burst(220); shakeUntil=performance.now()+200; shakeAmp=3;

@@ -1038,9 +1038,10 @@ function finish(){
  $("resultRows").innerHTML=
   "トレード "+trades+"回 ｜ 最大 ×"+maxMult.toFixed(2)+" ｜ 神利確 "+godCount+"回（PERFECT "+perfectCount+"）<br>"+
   "ナイス損切り "+niceCutCount+"回 ｜ 指標成功 "+eventWins+"回 ｜ 平均保有 "+avgHold.toFixed(1)+"秒";
- window._shareText=(mode==="daily"?"📅デイリー本番 "+mdOf(dailyDate)+"（一発勝負）\n":"")+
-  "『脳汁トレード』で100円から1兆円、"+fmtTime(elapsed)+"で達成！ ランク"+rank+
-  " 投資家タイプ【"+type.name+"】向いている投資："+type.good+" #脳汁トレード @moukon_genius";
+ window._shareText=(mode==="daily"
+  ?"『脳汁トレード』\n\n📅新モード\nデイリー本番 "+(+dailyDate.slice(5,7))+"月"+(+dailyDate.slice(8,10))+"日 （一発勝負）\n\n"+fmtTime(elapsed)+"で達成！\n\n君は超えられるかな？\n\n#脳汁トレード @moukon_genius"
+  :"『脳汁トレード』で100円から1兆円、"+fmtTime(elapsed)+"で達成！ ランク"+rank+
+   " 投資家タイプ【"+type.name+"】向いている投資："+type.good+" #脳汁トレード @moukon_genius");
  window._rankTitle="ランク"+rank+"「"+title+"」"; window._rankSS=(rank==="SS");
  showAds(diagResult.idx); setTimeout(()=>{$("modal").style.display="flex";},1000);
 }

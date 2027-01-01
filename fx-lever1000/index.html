@@ -122,6 +122,29 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 #associateNote{font-size:12px;color:#8b98a9;text-align:center;padding-top:4px;line-height:1.5}
 #followBtn{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;padding:8px 13px;margin-top:9px;border-radius:12px;font-size:16px;font-weight:900;text-align:center;text-decoration:none;background:linear-gradient(180deg,#ff9eb5,#f06292);color:#fff;box-shadow:0 4px 14px rgba(240,98,146,.35)}
 #followBtn img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;box-sizing:border-box;border:2px solid #fff}
+#modeBadge{font-weight:900;border-radius:4px;padding:2px 7px;font-size:11px;white-space:nowrap;color:#fff;background:#0277bd}
+#modeBadge.daily{background:#c4002b}
+#modeBadge.practice{background:#546e7a}
+#modeBadge.free{background:#0277bd}
+#homeScreen{position:fixed;inset:0;z-index:30;background:radial-gradient(120% 90% at 50% 0%,#16202f 0%,#0a0e14 60%);display:flex;align-items:center;justify-content:center;padding:14px}
+#homeInner{width:100%;max-width:430px;text-align:center;display:flex;flex-direction:column;align-items:stretch;gap:14px}
+#homeTitle{font-size:clamp(24px,7vw,36px);font-weight:900;color:#ffd54a;line-height:1.35;text-shadow:0 0 22px rgba(255,213,74,.35);margin-bottom:6px}
+#homeTitle small{display:block;font-size:clamp(15px,4.4vw,20px);color:#e6edf3;margin-top:4px}
+.homeBtn{border:none;border-radius:16px;cursor:pointer;touch-action:manipulation;user-select:none;padding:16px 10px;width:100%}
+.homeBtn:active{transform:scale(.98)}
+.homeBtn .hbMain{display:block;font-weight:900;white-space:nowrap;line-height:1.25}
+.homeBtn .hbSub{display:block;font-size:12px;font-weight:700;margin-top:5px;white-space:nowrap}
+#dailyBtn{min-height:96px;background:linear-gradient(180deg,#ffe082,#ffb300);color:#3a2400;box-shadow:0 6px 26px rgba(255,179,0,.45);border:2px solid #ffd54a}
+#dailyBtn .hbMain{font-size:clamp(15px,5vw,23px)}
+#dailyBtn.done .hbMain{font-size:clamp(13px,4.15vw,19px)}
+#freeBtn{min-height:72px;background:linear-gradient(180deg,#1c2735,#121a26);color:#e6edf3;border:1px solid #2a3444}
+#freeBtn .hbMain{font-size:clamp(16px,4.8vw,21px)}
+#freeBtn .hbSub{color:#8b98a9}
+#dailyCountdown{display:none;font-size:13px;color:#8b98a9;font-variant-numeric:tabular-nums}
+#dailyCountdown b{color:#ffd54a}
+#homeAssociate{font-size:12px;color:#8b98a9;line-height:1.5}
+#practiceNote{display:none;font-size:13px;color:#8b98a9;margin-top:8px}
+#homeBtn2{background:linear-gradient(180deg,#37474f,#263238);color:#fff}
 
 </style>
 <!-- Google tag (gtag.js) -->
@@ -136,7 +159,7 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 <body>
 <div id="app">
  <div id="main">
-  <div id="topbar"><span class="sym">USD/JPY</span><span class="badge">レバ1000倍</span><span id="clock"></span><button id="muteBtn">🔊</button></div>
+  <div id="topbar"><span class="sym">USD/JPY</span><span class="badge">レバ1000倍</span><span id="modeBadge" class="free">フリー</span><button id="muteBtn">🔊</button></div>
   <div id="equityWrap"><div id="equityLabel">現在の時価総額</div><div id="equity">100円</div></div>
   <div id="subrow"><span>⏱ <b id="timer">00:00.00</b></span><span>ベスト <b id="best">--:--.--</b></span><span>トレード <b id="tradeCount">0</b></span></div>
   <div id="progWrap"><div id="progBar"><div id="progFill"></div></div>
@@ -170,13 +193,21 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <div class="apt bad"><b>やっちゃダメな投資</b><span id="aptBad"></span></div>
  <div id="params"></div>
  <canvas id="miniChart" width="720" height="184"></canvas>
- <div id="resultRows"></div>
+ <div id="resultRows"></div><div id="practiceNote">練習なので記録なし</div>
  <button class="cardBtn" id="saveBtn">📸 診断カードを画像保存</button>
  <button class="cardBtn" id="shareQuoteBtn">Xでシェア（毛根女子のポストを引用）</button>
  <button class="cardBtn" id="sharePlainBtn">引用なしでシェア</button>
  <div id="adBox"><div class="adPR">PR</div><div class="kindleBox" id="kindleBox"><div class="kindleHead">📚今日のKindleおすすめ</div><a class="kindleTitle" id="kindleTitle" href="#" rel="nofollow sponsored noopener" target="_blank"></a><div class="kindlePrice" id="kindlePrice"></div><div class="kindleChecked" id="kindleChecked"></div><div class="kindleCatch" id="kindleCatch"></div><a class="kindleBtn" id="kindleBtn" href="#" rel="nofollow sponsored noopener" target="_blank">Amazonで見る</a></div><div class="adHead"><img src="img/moukon.png" alt=""> <span id="adHeadText"></span></div><div id="adLinks"></div><div style="text-align:center;margin-top:8px"><a href="https://px.a8.net/svt/ejp?a8mat=4BJ32H+2HWH4I+48D0+6BOGL" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="320" height="50" alt="" src="https://www21.a8.net/svt/bgt?aid=261230921151&wid=001&eno=01&mid=s00000019746001009000&mc=1" style="max-width:100%;height:auto"></a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BJ32H+2HWH4I+48D0+6BOGL" alt=""></div><div class="adNote">※このゲームのレバ1000倍はフィクションです。国内FXの個人向けレバレッジは最大25倍。FXは元本を超える損失が出るおそれがあります。</div></div>
  <a id="followBtn" href="https://x.com/moukon_genius" target="_blank" rel="noopener noreferrer"><img src="https://unavatar.io/x/moukon_genius" alt="" loading="lazy" onerror="this.style.display='none'">製作者・毛根女子をフォロー</a>
  <button class="cardBtn" id="againBtn">もう1回挑戦</button>
+ <button class="cardBtn" id="homeBtn2">ホームへ</button>
+</div></div>
+<div id="homeScreen"><div id="homeInner">
+ <div id="homeTitle">脳汁トレード<small>〜100円から1兆円タイムアタック〜</small></div>
+ <button class="homeBtn" id="dailyBtn"><span class="hbMain" id="dailyBtnMain">📅 今日のデイリー本番</span><span class="hbSub" id="dailyBtnSub">1日1回の一発勝負！ 全員同じチャート</span></button>
+ <button class="homeBtn" id="freeBtn"><span class="hbMain">🎲 フリーで遊ぶ</span><span class="hbSub">何回でも・毎回ちがうチャート</span></button>
+ <div id="dailyCountdown">次のデイリーまで あと <b id="dailyCountdownTime">--:--:--</b></div>
+ <div id="homeAssociate">Amazonのアソシエイトとして、毛根女子は適格販売により収入を得ています。</div>
 </div></div>
 <script>
 "use strict";
@@ -194,7 +225,8 @@ let holdRatioSum=0, winCount=0, gorillaCount=0, deepLossCount=0, lateCutCount=0;
 let eventTotal=0, eventSnipes=0, earlyCutCount=0, deepWinCount=0, gripSum=0, gripCount=0;
 let zoneStreak=0, perfectCount=0, niceTakeCount=0, lossCount=0, counterEntries=0;
 let peakEquity=100, maxDrawdown=0, equityHistory=[{t:0,eq:100,star:false,mult:1}], diagResult=null;
-const rnd=(a,b)=>a+Math.random()*(b-a);
+let R=Math.random; // 値動き用乱数。デイリー/練習ではシード乱数に差し替える（演出・音はMath.randomのまま）
+const rnd=(a,b)=>a+R()*(b-a);
 const clamp01=x=>Math.max(0,Math.min(1,x));
 function fmtYen(v){
  v=Math.max(0,v);
@@ -211,17 +243,105 @@ function fmtTime(s){const m=Math.floor(s/60), sec=s-m*60;
  return String(m).padStart(2,"0")+":"+sec.toFixed(2).padStart(5,"0");}
 if(best)$("best").textContent=fmtTime(best);
 
+/* ---------- デイリー本番 / モード ---------- */
+let mode="free"; // "daily" | "practice" | "free"
+let dailyDate=null, entrySeq=0, candleIdx=0, streamRng=null, regimeSegs=null, homeVisible=true;
+function jstToday(){
+ const d=new Date(Date.now()+9*3600*1000);
+ return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
+}
+function mdOf(dateStr){const p=dateStr.split("-");return (+p[1])+"/"+(+p[2]);}
+function hashStr(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193);}return h>>>0;}
+function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function rngFor(tag,idx){return mulberry32(hashStr("nojiru-"+dailyDate+"|"+tag+"|"+idx));}
+function baseR(){return mode==="free"?Math.random:streamRng;}
+function getDailyRecord(){
+ try{const d=JSON.parse(lsGet("nojiruDaily")||"null");
+  return (d&&d.date===jstToday())?d:null;}catch(e){return null;}
+}
+function saveDailyRecord(rec){lsSet("nojiruDaily",JSON.stringify(rec));}
+function updateModeBadge(){
+ const b=$("modeBadge");
+ if(mode==="daily"){b.textContent="デイリー本番 "+mdOf(dailyDate);b.className="daily";}
+ else if(mode==="practice"){b.textContent="デイリー練習";b.className="practice";}
+ else{b.textContent="フリー";b.className="free";}
+ b.id="modeBadge";
+}
+function updateBestLabel(){
+ const rec=getDailyRecord();
+ if(mode==="free"){$("best").textContent=best?fmtTime(best):"--:--.--";}
+ else if(rec&&rec.status==="done"){$("best").textContent=fmtTime(rec.time);}
+ else{$("best").textContent="--:--.--";}
+}
+function refreshHome(){
+ const rec=getDailyRecord(), md=mdOf(jstToday()), btn=$("dailyBtn");
+ if(!rec){
+  btn.classList.remove("done");
+  $("dailyBtnMain").textContent="📅 今日のデイリー本番　"+md;
+  $("dailyBtnSub").textContent="1日1回の一発勝負！ 全員同じチャート";
+  $("dailyCountdown").style.display="none";
+ }else{
+  btn.classList.add("done");
+  $("dailyBtnMain").textContent=rec.status==="done"
+   ?"📅 今日の本番 済み ⏱"+fmtTime(rec.time)+"（ランク"+rec.rank+"）"
+   :"📅 今日の本番 済み（途中で終了）";
+  $("dailyBtnSub").textContent="練習モードで遊ぶ";
+  $("dailyCountdown").style.display="block";
+  tickCountdown();
+ }
+}
+function tickCountdown(){
+ const jst=new Date(Date.now()+9*3600*1000);
+ const nextMidnightUTC=Date.UTC(jst.getUTCFullYear(),jst.getUTCMonth(),jst.getUTCDate()+1)-9*3600*1000;
+ let sec=Math.max(0,Math.floor((nextMidnightUTC-Date.now())/1000));
+ const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s2=sec%60;
+ $("dailyCountdownTime").textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s2).padStart(2,"0");
+}
+setInterval(()=>{if(homeVisible&&$("dailyCountdown").style.display!=="none")tickCountdown();},500);
+function showHome(){
+ homeVisible=true;
+ $("modal").style.display="none";
+ refreshHome();
+ $("homeScreen").style.display="flex";
+}
+function startGame(m){
+ mode=m;
+ if(mode!=="free")dailyDate=jstToday();
+ homeVisible=false;
+ $("homeScreen").style.display="none";
+ $("modal").style.display="none";
+ resetGame();
+}
+
 /* ---------- regime (地合い) ---------- */
-let regime="RANGE", regimeUntil=performance.now()+rnd(10000,18000);
-function updateRegime(now){
- if(now<regimeUntil)return;
- const opts=["BULL","BEAR","RANGE"].filter(r=>r!==regime);
- regime=opts[Math.floor(Math.random()*opts.length)];
- regimeUntil=now+rnd(10000,18000);
+let regime="RANGE", regimeUntil=performance.now()+10000+Math.random()*8000;
+function setRegime(r){
+ regime=r;
  const b=$("regimeBadge");
  b.textContent=regime+(regime==="BULL"?" ↗ 上昇相場":regime==="BEAR"?" ↘ 下落相場":" レンジ");
  b.className=regime==="BULL"?"bull":regime==="BEAR"?"bear":"";
  b.id="regimeBadge";
+}
+function buildRegimeSegs(){
+ const sr=mulberry32(hashStr("nojiru-"+dailyDate+"|regime"));
+ regimeSegs=[]; let t=0, prev=null;
+ for(let i=0;i<240;i++){
+  const opts=["BULL","BEAR","RANGE"].filter(r=>r!==prev);
+  const r=opts[Math.floor(sr()*opts.length)], dur=10+sr()*8;
+  regimeSegs.push({from:t,until:t+dur,regime:r}); t+=dur; prev=r;
+ }
+}
+function updateRegime(now){
+ if(mode!=="free"){
+  const el=startTime?(now-startTime)/1000:0;
+  const seg=regimeSegs.find(sg=>el<sg.until)||regimeSegs[regimeSegs.length-1];
+  if(seg.regime!==regime)setRegime(seg.regime);
+  return;
+ }
+ if(now<regimeUntil)return;
+ const opts=["BULL","BEAR","RANGE"].filter(r=>r!==regime);
+ setRegime(opts[Math.floor(R()*opts.length)]);
+ regimeUntil=now+rnd(10000,18000);
 }
 function regimeDrift(){return regime==="BULL"?0.000045:regime==="BEAR"?-0.000045:0;}
 function trendKind(dir){ // 1=順張り 0=レンジ -1=逆張り
@@ -330,8 +450,8 @@ function pickPattern(dir,spread){
  const s0=1-spread, run=zoneStreak>=4?0.5:zoneStreak===3?0.65:zoneStreak===2?0.8:rnd(0.9,1.1);
  const up=m=>1+(m-1)*scale; // scaled peak multiplier
  let kind, keys, lose=false;
- if(Math.random()<winP){
-  const r=Math.random();
+ if(R()<winP){
+  const r=R();
   const godW=tk>0?0.09:tk<0?0.03:0.06;
   if(r<0.26){kind="jiwa"; const pk=up(rnd(3.0,5.0)), tpk=rnd(2.5,4.0);
    keys=[[0,s0],[run,s0+0.05],[run+0.9,1+(pk-1)*0.45],[tpk-0.6,1+(pk-1)*0.85],[tpk,pk],[tpk+1.2,pk*0.88]];}
@@ -348,7 +468,7 @@ function pickPattern(dir,spread){
    keys=[[0,s0],[run,s0+0.05],[2.0,st1],[2.5,st1*0.94],[3.6,1+(pk-1)*0.45],[tpk-0.8,1+(pk-1)*0.75],[tpk,pk],[tpk+1.2,pk*0.87]];}
  }else{
   lose=true;
-  if(Math.random()<0.55){kind="jiwaDown";
+  if(R()<0.55){kind="jiwaDown";
    keys=[[0,s0],[run,s0+0.03],[2.0,0.78],[3.2,0.6],[4.6,0.45],[6.0,0.40]];}
   else{kind="trap";
    keys=[[0,s0],[run,s0+0.05],[1.9,rnd(1.3,1.8)],[2.5,0.95],[3.6,0.55],[5.0,0.32],[6.0,0.30]];}
@@ -382,7 +502,15 @@ function patternRatio(p,t){
 /* ---------- economic indicator events ---------- */
 const EVENT_NAMES=["米雇用統計","CPI","FOMC"];
 let nextEventAt=null, eventIdx=0, eventFired=false;
-function scheduleEvent(now){nextEventAt=now+rnd(15000,22000);eventFired=false;}
+function scheduleEvent(now){
+ if(mode==="free"){nextEventAt=now+rnd(15000,22000);}
+ else{
+  const dur=(15+rngFor("eventAt",eventIdx)()*7)*1000;
+  const base=(nextEventAt&&startTime&&nextEventAt>startTime)?nextEventAt:(startTime||now);
+  nextEventAt=base+dur;
+ }
+ eventFired=false;
+}
 function updateEvent(now){
  if(!startTime||finished)return;
  if(nextEventAt===null){scheduleEvent(now);return;}
@@ -409,8 +537,10 @@ function fireEvent(now){
  const winP=tk>0?0.8:tk<0?0.35:0.55;
  const cur=equityRatio(), t=(now-pos.t0)/1000;
  let target;
- if(Math.random()<winP){target=Math.max(cur*1.5,rnd(15,45));eventWins++;pos.eventWin=true;}
+ if(mode!=="free")R=rngFor("event",eventIdx); // 指標の結果は「何回目の発表か」で全員共通
+ if(R()<winP){target=Math.max(cur*1.5,rnd(15,45));eventWins++;pos.eventWin=true;}
  else{target=rnd(0.35,0.5);pos.eventLose=true;}
+ R=baseR();
  // override trajectory from now: jump over 0.7s, then range
  pos.pat={kind:"event",lose:target<1,peakRatio:Math.max(target,cur),
    peakTime:t+0.7,end:t+1.8,telopShown:true,
@@ -434,12 +564,19 @@ function openPosition(dir){
 }
 function doOpen(dir){
  initAudio();
- if(!startTime){startTime=performance.now();scheduleEvent(startTime);}
+ if(!startTime){
+  startTime=performance.now();scheduleEvent(startTime);
+  if(mode==="daily")saveDailyRecord({date:dailyDate,status:"playing"}); // 途中で閉じても本番使用済み
+ }
  const spread=nextSpreadHalf?SPREAD/2:SPREAD;
  nextSpreadHalf=false;
  totalEntries++; if(trendKind(dir)>0)trendEntries++; if(trendKind(dir)<0)counterEntries++;
+ entrySeq++;
+ if(mode!=="free")R=rngFor("trade",entrySeq); // 取引ごとの抽選は「何回目の取引か」で全員共通
+ const pat=pickPattern(dir,spread);
+ R=baseR();
  pos={dir:dir,entry:price,entryBalance:balance,t0:performance.now(),spread:spread,
-      pat:pickPattern(dir,spread),warned:false,eventFrom:null,tk:trendKind(dir),reversed:false,minRatio:1-spread,waveEnd:0};
+      pat:pat,warned:false,eventFrom:null,tk:trendKind(dir),reversed:false,minRatio:1-spread,waveEnd:0};
  pos.waveEnd=pos.pat.end;
  tickPitch=0; seOrder(); renderButtons();
 }
@@ -544,7 +681,7 @@ function renderSide(){
   fmtSigned(h.profit)+"</span> ×"+h.mult.toFixed(2)+(h.god?" ⚡":"")).join("<br>");
 }
 document.addEventListener("keydown",e=>{
- if(e.repeat)return;
+ if(e.repeat||homeVisible||finished)return;
  if(e.key==="a"||e.key==="A"||e.key==="ArrowUp"){
   if(pos&&pos.dir>0)return; // 同方向は無視
   pos?closePosition(1):openPosition(1);}
@@ -559,14 +696,18 @@ let candles=[], candleStart=performance.now(), particles=[];
 let shakeUntil=0, shakeAmp=0;
 let viewMin=149.7, viewMax=150.3, noise=0, nextTick=0, lastPrice=price;
 function newCandle(){candles.push({o:price,h:price,l:price,c:price,v:0});
- if(candles.length>80)candles.shift(); candleStart=performance.now();}
-for(let i=0;i<30;i++){
- const o=price; price+=rnd(-0.012,0.012); const c=price+rnd(-0.01,0.01);
- candles.push({o:o,h:Math.max(o,c)+Math.abs(rnd(0,0.02)),
-               l:Math.min(o,c)-Math.abs(rnd(0,0.02)),c:c,v:rnd(0.4,2.2)});
- price=c;
+ if(candles.length>80)candles.shift(); candleStart=performance.now(); candleIdx++;}
+function genInitialCandles(){
+ candles=[];
+ for(let i=0;i<30;i++){
+  const o=price; price+=rnd(-0.012,0.012); const c=price+rnd(-0.01,0.01);
+  candles.push({o:o,h:Math.max(o,c)+Math.abs(rnd(0,0.02)),
+                l:Math.min(o,c)-Math.abs(rnd(0,0.02)),c:c,v:rnd(0.4,2.2)});
+  price=c;
+ }
+ newCandle();
 }
-newCandle();
+genInitialCandles();
 function burst(n){
  for(let i=0;i<n;i++)particles.push({x:Math.random(),y:Math.random()*0.6,
   vx:rnd(-0.25,0.25),vy:rnd(-0.5,-0.05),life:1,
@@ -622,7 +763,7 @@ function simTick(now){
    const wick=Math.abs(price)*0.00035;
    if(pos.dir>0)c.h=Math.max(c.h,price+wick); else c.l=Math.min(c.l,price-wick);
   }
-  c.v+=(Math.abs(price-lastPrice)*30+Math.random()*0.02)*curVolBoost;
+  c.v+=(Math.abs(price-lastPrice)*30+R()*0.02)*curVolBoost;
   if(pos&&now%180<40)seTick(price>lastPrice===(pos.dir>0));
   lastPrice=price;
  }
@@ -864,15 +1005,28 @@ function finish(){
  $("posInfo").innerHTML="<b>1兆円達成！</b>";
  burst(220); shakeUntil=performance.now()+200; shakeAmp=3;
  seFanfare(); setTimeout(seCash,250,true);
- const isBest=!best||elapsed<best;
- if(isBest){best=elapsed;lsSet("fx1000_v4_best",String(best));$("best").textContent=fmtTime(best);}
+ const isBest=mode==="free"&&(!best||elapsed<best); // デイリー/練習はフリーのベストを更新しない
+ if(isBest){best=elapsed;lsSet("fx1000_v4_best",String(best));}
  const winRate=trades?winCount/trades:0;
  const rk=calcRank(elapsed,winRate), rank=rk.rank, title=rk.title;
  diagResult=diagnose(rank);
+ if(mode==="daily")saveDailyRecord({date:dailyDate,status:"done",time:elapsed,rank:rank,diagName:diagResult.type.name});
+ updateBestLabel();
+ const practice=mode==="practice";
+ $("practiceNote").style.display=practice?"block":"none";
+ $("shareQuoteBtn").style.display=practice?"none":"";
+ $("sharePlainBtn").style.display=practice?"none":"";
+ $("saveBtn").style.display=practice?"none":"";
+ if(!practice)updateShareButtons();
+ $("againBtn").textContent=mode==="free"?"もう1回挑戦":"もう一度（練習）";
  const type=diagResult.type, avgHold=diagResult.avgHold;
  $("sidePos").innerHTML="🎉 1兆円達成！";
- $("rank").innerHTML=(rank==="SS"?"<span class='rankSS'>ランク SS「"+title+"」</span>":"ランク "+rank+"「"+title+"」")+"<br><span style='font-size:30px;color:#ffd54a'>"+fmtTime(elapsed)+"</span>"+
-   "<br><span style='font-size:12px;color:#8b98a9'>自己ベスト "+fmtTime(best)+(isBest?" ★更新":"")+"</span>";
+ const rankSub=mode==="daily"?"今日の本番タイム "+fmtTime(elapsed)
+  :mode==="practice"?"練習なので記録なし"
+  :"自己ベスト "+fmtTime(best)+(isBest?" ★更新":"");
+ $("rank").innerHTML=(mode==="daily"?"<span style='font-size:15px;color:#ff8a9a;font-weight:900'>📅 デイリー本番 "+mdOf(dailyDate)+"</span><br>":"")+
+  (rank==="SS"?"<span class='rankSS'>ランク SS「"+title+"」</span>":"ランク "+rank+"「"+title+"」")+"<br><span style='font-size:30px;color:#ffd54a'>"+fmtTime(elapsed)+"</span>"+
+   "<br><span style='font-size:12px;color:#8b98a9'>"+rankSub+"</span>";
  $("diagArt").innerHTML="<img src=\""+CHAR_IMGS[diagResult.idx]+"\" alt=\""+type.name+"\">";
  $("diagName").textContent=type.name;
  $("diagComment").textContent=type.comment;
@@ -884,7 +1038,8 @@ function finish(){
  $("resultRows").innerHTML=
   "トレード "+trades+"回 ｜ 最大 ×"+maxMult.toFixed(2)+" ｜ 神利確 "+godCount+"回（PERFECT "+perfectCount+"）<br>"+
   "ナイス損切り "+niceCutCount+"回 ｜ 指標成功 "+eventWins+"回 ｜ 平均保有 "+avgHold.toFixed(1)+"秒";
- window._shareText="『脳汁トレード』で100円から1兆円、"+fmtTime(elapsed)+"で達成！ ランク"+rank+
+ window._shareText=(mode==="daily"?"📅デイリー本番 "+mdOf(dailyDate)+"（一発勝負）\n":"")+
+  "『脳汁トレード』で100円から1兆円、"+fmtTime(elapsed)+"で達成！ ランク"+rank+
   " 投資家タイプ【"+type.name+"】向いている投資："+type.good+" #脳汁トレード @moukon_genius";
  window._rankTitle="ランク"+rank+"「"+title+"」"; window._rankSS=(rank==="SS");
  showAds(diagResult.idx); setTimeout(()=>{$("modal").style.display="flex";},1000);
@@ -922,12 +1077,16 @@ async function loadKindle(){
  }
  $("kindleBox").style.display="block";
 }
-$("againBtn").onclick=()=>location.reload();
+$("againBtn").onclick=()=>startGame(mode==="daily"?"practice":mode);
+$("homeBtn2").onclick=()=>showHome();
+$("dailyBtn").onclick=()=>startGame(getDailyRecord()?"practice":"daily");
+$("freeBtn").onclick=()=>startGame("free");
 // シェアは2ボタン: ①引用（share/share.json の quotePostUrl を最後の行に）②引用なし（ゲームURLを最後の行に）
 // quotePostUrl が空・読み込めないときは②だけを「Xでシェア」として表示する
 const GAME_URL="https://anko-web3jp.github.io/anko-hikaku/fx-lever1000/";
 let quotePostUrl="";
 function updateShareButtons(){
+ if(mode==="practice"){$("shareQuoteBtn").style.display="none";$("sharePlainBtn").style.display="none";return;}
  const hasQuote=!!quotePostUrl;
  $("shareQuoteBtn").style.display=hasQuote?"block":"none";
  const plain=$("sharePlainBtn");
@@ -992,21 +1151,27 @@ $("saveBtn").onclick=async()=>{
  g.addColorStop(0,"#141c28");g.addColorStop(1,"#0d1219");
  c.fillStyle=g;c.fillRect(0,0,800,1340);
  c.strokeStyle="#ffd54a";c.lineWidth=5;c.strokeRect(14,14,772,1312);
- c.textAlign="center";c.fillStyle="#ffd54a";
- c.font="900 46px sans-serif";c.fillText("🎉 1兆円達成!!",400,76);
+ c.textAlign="center";
+ if(mode==="daily"){
+  c.fillStyle="#c4002b";rr(c,250,22,300,34,17);c.fill();
+  c.fillStyle="#fff";c.font="900 24px sans-serif";
+  c.fillText("📅 デイリー本番 "+mdOf(dailyDate),400,47);
+ }
+ c.fillStyle="#ffd54a";
+ c.font="900 46px sans-serif";c.fillText("🎉 1兆円達成!!",400,mode==="daily"?104:76);
  if(window._rankSS){c.fillStyle="#ffd700";c.shadowColor="#ff8f00";c.shadowBlur=26;}
  else c.fillStyle="#e6edf3";
  c.font="900 30px sans-serif";
- c.fillText(window._rankTitle||"",400,122);
+ c.fillText(window._rankTitle||"",400,mode==="daily"?146:122);
  c.shadowBlur=0;
  c.fillStyle="#ffd54a";c.font="900 64px sans-serif";
- c.fillText(fmtTime(elapsed),400,192);
+ c.fillText(fmtTime(elapsed),400,mode==="daily"?212:192);
  c.fillStyle="#8b98a9";c.font="24px sans-serif";
- c.fillText("自己ベスト "+fmtTime(best),400,228);
+ c.fillText(mode==="daily"?"今日の本番タイム":"自己ベスト "+fmtTime(best),400,mode==="daily"?244:228);
  // キャラクター画像（必要な1枚をロード完了まで待ってから描画）
  try{
   const img=await loadCharImage(diagResult.idx);
-  const ix=275,iy=240,iw=250,ih=250;
+  const ix=275,iy=mode==="daily"?262:240,iw=250,ih=250;
   c.save();rr(c,ix,iy,iw,ih,18);c.clip();
   c.drawImage(img,ix,iy,iw,ih);
   c.restore();
@@ -1055,7 +1220,32 @@ $("saveBtn").onclick=async()=>{
  a.href=cv.toDataURL("image/png");
  a.click();
 };
+function resetGame(){
+ balance=100; price=150.0; pos=null; trades=0; maxMult=1; combo=0; maxCombo=0; godCount=0;
+ startTime=null; elapsed=0; finished=false; lastAction=0; history=[];
+ milestone=0; nextSpreadHalf=false;
+ niceCutCount=0; eventWins=0; eventPlays=0; holdTimeSum=0; trendEntries=0; totalEntries=0;
+ holdRatioSum=0; winCount=0; gorillaCount=0; deepLossCount=0; lateCutCount=0;
+ eventTotal=0; eventSnipes=0; earlyCutCount=0; deepWinCount=0; gripSum=0; gripCount=0;
+ zoneStreak=0; perfectCount=0; niceTakeCount=0; lossCount=0; counterEntries=0;
+ peakEquity=100; maxDrawdown=0; equityHistory=[{t:0,eq:100,star:false,mult:1}]; diagResult=null;
+ entrySeq=0; candleIdx=0; particles=[]; noise=0; nextTick=0; tickPitch=0;
+ eventIdx=0; nextEventAt=null; eventFired=false; shakeUntil=0;
+ viewMin=149.7; viewMax=150.3;
+ if(mode==="free"){streamRng=null; R=Math.random; regimeSegs=null;
+  regimeUntil=0; updateRegime(performance.now());}
+ else{streamRng=mulberry32(hashStr("nojiru-"+dailyDate+"|stream")); R=streamRng;
+  buildRegimeSegs(); setRegime(regimeSegs[0].regime);}
+ genInitialCandles(); lastPrice=price;
+ $("timer").textContent="00:00.00"; $("tradeCount").textContent="0";
+ $("equity").textContent="100円"; $("progFill").style.width="0%";
+ $("eventBanner").style.display="none"; $("telop").style.display="none";
+ $("posInfo").textContent="BUYかSELLを押すとタイマースタート";
+ updateModeBadge(); updateBestLabel();
+ renderButtons(); renderSide();
+}
 function loop(now){
+ if(homeVisible){draw(now);requestAnimationFrame(loop);return;}
  if(!finished){
   updateRegime(now);
   updateEvent(now);
@@ -1092,9 +1282,8 @@ function loop(now){
  }
  requestAnimationFrame(loop);
 }
-updateRegime(performance.now()+999999); // 初期バッジ表示（即切替）
-regimeUntil=performance.now()+rnd(10000,18000);
-renderButtons(); renderSide();
+regimeUntil=0; updateRegime(performance.now()); // 初期バッジ表示（即切替）
+renderButtons(); renderSide(); updateModeBadge(); refreshHome();
 requestAnimationFrame(loop);
 </script>
 <!-- access counter (hitscounter.dev): hidden 1x1, counts page loads today/total -->

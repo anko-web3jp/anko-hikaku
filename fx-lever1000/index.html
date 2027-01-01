@@ -208,7 +208,7 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <button class="homeBtn" id="freeBtn"><span class="hbMain">🎲 フリーで遊ぶ</span><span class="hbSub">何回でも・毎回ちがうチャート</span></button>
  <div id="dailyCountdown">次のデイリーまで あと <b id="dailyCountdownTime">--:--:--</b></div>
  <div id="homeAssociate">Amazonのアソシエイトとして、毛根女子は適格販売により収入を得ています。<br>音楽：魔王魂「Burning Heart」（デイリーBGM）</div>
- <audio id="dailyBgm" src="audio/burning-heart.mp3" loop preload="auto"></audio>
+ <audio id="dailyBgm" src="audio/burning-heart.mp3?v=2" loop preload="auto"></audio>
 </div></div>
 <script>
 "use strict";
@@ -418,7 +418,7 @@ function scheduleStep(s,t){
  }
 }
 /* デイリーBGM: 魔王魂「Burning Heart」（音楽：魔王魂）。本番/練習で再生、フリーはシンセBGMのまま */
-const dailyBgmEl=$("dailyBgm"); dailyBgmEl.volume=0.55;
+const dailyBgmEl=$("dailyBgm"); dailyBgmEl.volume=0.2;
 function syncDailyBgm(){
  if(mode!=="free"&&!homeVisible&&!finished&&!muted){
   const p=dailyBgmEl.play(); if(p&&p.catch)p.catch(()=>{});

@@ -146,6 +146,29 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
 #practiceNote{display:none;font-size:13px;color:#8b98a9;margin-top:8px}
 #homeBtn2{background:linear-gradient(180deg,#37474f,#263238);color:#fff}
 
+/* デイリー本番ランキング */
+#rankHomeBtn{display:none;min-height:48px;background:linear-gradient(180deg,#263238,#16202f);color:#ffd54a;border:1px solid #ffd54a;font-size:16px;font-weight:900}
+#rankBox{display:none;margin-top:12px;padding:12px;border:1px solid #ffd54a;border-radius:12px;background:#171207;text-align:center}
+#rankBox .rankHead{font-weight:900;color:#ffd54a;margin-bottom:8px}
+#rankNameRow{display:flex;gap:8px}
+#rankName{flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid #2a3444;background:#0a0e14;color:#e6edf3;font-size:16px}
+#rankSubmit{flex:none;padding:11px 14px;border:none;border-radius:10px;background:linear-gradient(180deg,#ffd54a,#ff8a00);color:#3a2400;font-size:15px;font-weight:900;cursor:pointer}
+#rankSubmit:disabled{opacity:.55;cursor:default}
+#rankStatus{font-size:13px;color:#c9d4e3;margin-top:8px;line-height:1.5;min-height:18px}
+#rankViewBtn{display:none;width:100%;margin-top:8px;padding:10px;border:1px solid #ffd54a;border-radius:10px;background:transparent;color:#ffd54a;font-size:14px;font-weight:900;cursor:pointer}
+#rankOverlay{display:none;position:fixed;inset:0;z-index:60;background:rgba(4,8,14,.82);align-items:center;justify-content:center;padding:16px}
+#rankPanel{width:100%;max-width:430px;max-height:88vh;overflow-y:auto;background:#121a26;border:1px solid #ffd54a;border-radius:16px;padding:16px;text-align:center}
+#rankPanel h3{color:#ffd54a;font-size:19px;margin-bottom:4px}
+#rankPanelDate{font-size:12px;color:#8b98a9;margin-bottom:10px}
+#rankList{list-style:none;text-align:left;font-variant-numeric:tabular-nums}
+#rankList li{display:flex;gap:8px;align-items:baseline;padding:7px 8px;border-bottom:1px solid #1e2735;font-size:15px}
+#rankList .pos{flex:0 0 38px;font-weight:900;color:#ffd54a}
+#rankList .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rankList .tm{font-weight:900}
+#rankList li.me{background:#2a1e05;border-radius:8px}
+#rankMsg{font-size:14px;color:#c9d4e3;padding:14px 0;line-height:1.6}
+#rankClose{width:100%;margin-top:12px;padding:12px;border:none;border-radius:12px;background:linear-gradient(180deg,#ffd54a,#ff8a00);color:#3a2400;font-size:15px;font-weight:900;cursor:pointer}
+
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NTS3NK8TK6"></script>
@@ -194,6 +217,9 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <div id="params"></div>
  <canvas id="miniChart" width="720" height="184"></canvas>
  <div id="resultRows"></div><div id="practiceNote">練習なので記録なし</div>
+ <div id="rankBox"><div class="rankHead">🏆 今日のデイリー本番ランキング</div>
+  <div id="rankNameRow"><input id="rankName" type="text" maxlength="12" placeholder="名前（12文字まで）" autocomplete="off"><button id="rankSubmit">ランキングに登録</button></div>
+  <div id="rankStatus"></div><button id="rankViewBtn">今日のランキングを見る</button></div>
  <button class="cardBtn" id="saveBtn">📸 診断カードを画像保存</button>
  <button class="cardBtn" id="shareQuoteBtn">Xでシェア（毛根女子のポストを引用）</button>
  <button class="cardBtn" id="sharePlainBtn">引用なしでシェア</button>
@@ -206,9 +232,15 @@ html,body{height:100%;overflow:hidden;background:#0a0e14;color:#e6edf3;font-fami
  <div id="homeTitle">脳汁トレード<small>〜100円から1兆円タイムアタック〜</small></div>
  <button class="homeBtn" id="dailyBtn"><span class="hbMain" id="dailyBtnMain">📅 今日のデイリー本番</span><span class="hbSub" id="dailyBtnSub">1日1回の一発勝負！ 全員同じチャート</span></button>
  <button class="homeBtn" id="freeBtn"><span class="hbMain">🎲 フリーで遊ぶ</span><span class="hbSub">何回でも・毎回ちがうチャート</span></button>
+ <button class="homeBtn" id="rankHomeBtn">🏆 今日のランキング</button>
  <div id="dailyCountdown">次のデイリーまで あと <b id="dailyCountdownTime">--:--:--</b></div>
  <div id="homeAssociate">Amazonのアソシエイトとして、毛根女子は適格販売により収入を得ています。<br>音楽：魔王魂「Burning Heart」（デイリーBGM）</div>
  <audio id="dailyBgm" src="audio/burning-heart.mp3?v=2" loop preload="auto"></audio>
+</div></div>
+<div id="rankOverlay"><div id="rankPanel">
+ <h3>🏆 今日のデイリー本番ランキング</h3><div id="rankPanelDate"></div>
+ <div id="rankMsg">読み込み中…</div><ol id="rankList"></ol>
+ <button id="rankClose">閉じる</button>
 </div></div>
 <script>
 "use strict";
@@ -1011,6 +1043,133 @@ function drawMiniChart(cv){
  c.fillStyle="#ff8a00";c.fillText("★",X(maxPt.t),Y(maxPt.eq)-10);
  c.textAlign="left";
 }
+
+/* ---------- デイリー本番ランキング ----------
+   バックエンド: restful-api.dev のオブジェクト1件に records 配列を保存する軽量構成。
+   GETで全件取得し、登録時は追記してPUTで全置換する（認証なし・軽い対策）。
+   recordsの各要素: {date:"YYYY-MM-DD", id:匿名ID, name, time, rank} */
+const RANK_API=Object.assign({endpoint:"https://api.restful-api.dev/objects/ff808181a2289a8e01a2cf6239c8307d"},window.__RANK_API__||{});
+const rankConfigured=()=>!!RANK_API.endpoint;
+function rankAnonId(){
+ let id=lsGet("nojiruAnonId");
+ if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("id"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));lsSet("nojiruAnonId",id);}
+ return id;
+}
+function rankEsc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+const RANK_NG=["死ね","殺す","ちんこ","まんこ","セックス","http","www."];
+function rankCleanName(raw){
+ const name=String(raw||"").replace(/[<>\u0000-]/g,"").trim();
+ if(!name||[...name].length>12)return null;
+ const low=name.toLowerCase();
+ if(RANK_NG.some(w=>low.includes(w)))return null;
+ return name;
+}
+async function rankGetRecords(){
+ const r=await fetch(RANK_API.endpoint,{cache:"no-store"});
+ if(!r.ok)throw new Error("list "+r.status);
+ const d=await r.json();
+ if(!d||!d.data||d.data.app!=="noujiru-trade-daily-ranking"||!Array.isArray(d.data.records))throw new Error("list shape");
+ return d.data.records.filter(e=>e&&typeof e.date==="string"&&typeof e.id==="string"&&typeof e.name==="string"&&typeof e.time==="number");
+}
+function rankDayEntries(records,date){
+ const myId=rankAnonId();
+ return records.filter(e=>e.date===date&&e.time>=10&&e.time<=7200)
+  .sort((a,b)=>a.time-b.time)
+  .map(e=>({name:rankCleanName(e.name)||"名無しの投資家",time:e.time,rank:e.rank||"",me:e.id===myId}));
+}
+async function rankFetchList(date){
+ const entries=rankDayEntries(await rankGetRecords(),date);
+ const mi=entries.findIndex(e=>e.me);
+ return {entries,myPos:mi>=0?mi+1:null};
+}
+function rankPrevDate(date){
+ const p=date.split("-").map(Number);
+ const d=new Date(Date.UTC(p[0],p[1]-1,p[2]-1));
+ return d.toISOString().slice(0,10);
+}
+async function rankPutRecords(records){
+ const r=await fetch(RANK_API.endpoint,{method:"PUT",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({name:"noujiru-trade-daily-ranking",data:{app:"noujiru-trade-daily-ranking",records}})});
+ if(!r.ok)throw new Error("submit "+r.status);
+}
+async function rankSubmitEntry(date,name,time,rank){
+ const myId=rankAnonId();
+ for(let attempt=0;attempt<2;attempt++){
+  const records=await rankGetRecords();
+  const entries=rankDayEntries(records,date);
+  const mi=entries.findIndex(e=>e.me);
+  if(mi>=0)return{already:true,myPos:mi+1};
+  // 肥大化防止: 当日と前日分だけ残す
+  const keep=records.filter(e=>e.date===date||e.date===rankPrevDate(date));
+  keep.push({date,id:myId,name,time,rank});
+  await rankPutRecords(keep);
+  // 同時登録で上書きされていたら1回だけ再試行する
+  const after=rankDayEntries(await rankGetRecords(),date);
+  const ai=after.findIndex(e=>e.me);
+  if(ai>=0)return{myPos:ai+1};
+ }
+ throw new Error("submit conflict");
+}
+let rankSubmitting=false;
+function rankRegisteredToday(){
+ try{const d=JSON.parse(lsGet("nojiruRankReg")||"null");return(d&&d.date===jstToday())?d:null;}catch(e){return null;}
+}
+function setupRankBox(){
+ const box=$("rankBox");
+ if(mode!=="daily"||!rankConfigured()){box.style.display="none";return;}
+ box.style.display="block";
+ const input=$("rankName"),btn=$("rankSubmit"),st=$("rankStatus");
+ input.value=lsGet("nojiruRankName")||"";
+ const reg=rankRegisteredToday();
+ if(reg){
+  input.value=reg.name;input.disabled=true;btn.disabled=true;btn.textContent="登録済み";
+  st.textContent="今日のランキングに登録済みです（"+fmtTime(reg.time)+"）";
+ }else{
+  input.disabled=false;btn.disabled=false;btn.textContent="ランキングに登録";st.textContent="";
+ }
+ $("rankViewBtn").style.display="block";
+}
+async function submitRank(){
+ if(rankSubmitting||mode!=="daily")return;
+ const name=rankCleanName($("rankName").value),st=$("rankStatus"),btn=$("rankSubmit");
+ if(!name){st.textContent="名前を12文字以内で入れてください";return;}
+ if(!(elapsed>=10&&elapsed<=7200)){st.textContent="このタイムは登録できません";return;}
+ rankSubmitting=true;btn.disabled=true;btn.textContent="送信中…";st.textContent="";
+ try{
+  const res=await rankSubmitEntry(dailyDate,name,elapsed,window._rankTitle?window._rankTitle.replace(/^ランク(SS|S|A|B|C).*/,"$1"):"");
+  lsSet("nojiruRankName",name);
+  lsSet("nojiruRankReg",JSON.stringify({date:dailyDate,name,time:elapsed}));
+  $("rankName").disabled=true;btn.textContent="登録済み";
+  st.textContent=res.already?"今日はすでに登録済みです":"登録しました！"+(res.myPos?" 現在"+res.myPos+"位です":"");
+ }catch(e){
+  btn.disabled=false;btn.textContent="ランキングに登録";
+  st.textContent="登録に失敗しました。通信を確認してもう一度どうぞ";
+ }
+ rankSubmitting=false;
+}
+async function openRanking(){
+ const ov=$("rankOverlay"),msg=$("rankMsg"),list=$("rankList");
+ ov.style.display="flex";list.innerHTML="";msg.style.display="block";msg.textContent="読み込み中…";
+ $("rankPanelDate").textContent="デイリー本番 "+mdOf(jstToday())+"（1日1回の本番タイム）";
+ try{
+  const {entries,myPos}=await rankFetchList(jstToday());
+  if(!entries.length){msg.textContent="まだ登録がありません。最初の1人になろう！";return;}
+  msg.style.display=myPos?"block":"none";
+  if(myPos)msg.textContent="あなたは現在 "+myPos+"位 / "+entries.length+"人中";
+  list.innerHTML=entries.slice(0,20).map((e,i)=>
+   "<li"+(e.me||(myPos===i+1)?" class='me'":"")+"><span class='pos'>"+(i+1)+"位</span><span class='nm'>"+rankEsc(e.name)+"</span><span class='tm'>"+fmtTime(e.time)+"</span></li>").join("");
+ }catch(e){msg.style.display="block";msg.textContent="ランキングを取得できませんでした";}
+}
+function initRanking(){
+ if(!rankConfigured())return;
+ $("rankHomeBtn").style.display="block";
+ $("rankHomeBtn").onclick=openRanking;
+ $("rankViewBtn").onclick=openRanking;
+ $("rankSubmit").onclick=submitRank;
+ $("rankClose").onclick=()=>{$("rankOverlay").style.display="none";};
+ $("rankOverlay").addEventListener("click",e=>{if(e.target.id==="rankOverlay")e.target.style.display="none";});
+}
+
 function finish(){
  // 最後の1トレードを記録してからリザルト
  if(pos)settle(0);
@@ -1029,6 +1188,7 @@ function finish(){
  updateBestLabel();
  const practice=mode==="practice";
  $("practiceNote").style.display=practice?"block":"none";
+ setupRankBox();
  $("shareQuoteBtn").style.display=practice?"none":"";
  $("sharePlainBtn").style.display=practice?"none":"";
  $("saveBtn").style.display=practice?"none":"";
@@ -1096,6 +1256,7 @@ async function loadKindle(){
 $("againBtn").onclick=()=>startGame(mode==="daily"?"practice":mode);
 $("homeBtn2").onclick=()=>showHome();
 $("dailyBtn").onclick=()=>startGame(getDailyRecord()?"practice":"daily");
+initRanking();
 $("freeBtn").onclick=()=>startGame("free");
 // シェアは2ボタン: ①引用（share/share.json の quotePostUrl を最後の行に）②引用なし（ゲームURLを最後の行に）
 // quotePostUrl が空・読み込めないときは②だけを「Xでシェア」として表示する

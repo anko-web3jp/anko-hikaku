@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ローソク足っち</title>
+<!-- jiman-fix-20270101 -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--actH:76px;--miniCtlH:0px}
@@ -435,7 +436,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #retireBody{margin-top:6px;font-size:14px;font-weight:800;line-height:1.55;color:#fff;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
 #retireBody .nb{white-space:nowrap}
 #retirePos{margin-top:5px;font-size:12.5px;font-weight:900;line-height:1.5;color:#ffe9a8;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
-#retireBtns{display:flex;gap:8px;margin-top:10px}
+#retireBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#retireBtns button{flex:1 1 42%;min-width:0}
 #retireBtns button{min-height:52px;font-size:15px;font-weight:900;border:3px solid #111;border-radius:14px;cursor:pointer;line-height:1.25;padding:6px 8px;white-space:nowrap}
 #retireNewEgg{flex:1.45;color:#17202e;background:linear-gradient(#ffe082,#ffb300)}
 #retireZukan,#retireTrade{flex:1;color:#17202e;background:#eceff1}
@@ -464,7 +466,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #ceremonyNameRow label{font-size:13px;font-weight:900;color:#ffe9a8;white-space:nowrap;line-height:1.3}
 #ceremonyName{flex:1;min-width:0;min-height:46px;font-size:17px;font-weight:900;color:#17202e;background:#fff;border:3px solid #111;border-radius:12px;padding:6px 10px;font-family:inherit}
 #ceremonyPos,#hallNote{margin-top:7px;font-size:12.5px;font-weight:900;line-height:1.5;color:#ffe9a8;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
-#ceremonyBtns{display:flex;gap:8px;margin-top:10px}
+#ceremonyBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#ceremonyBtns button{flex:1 1 40%;min-width:0}
 #ceremonyBtns button{white-space:nowrap;min-height:54px;font-size:15px;font-weight:900;border:3px solid #111;border-radius:14px;cursor:pointer;line-height:1.25;padding:6px 8px}
 #ceremonyDecorate{flex:1.5;color:#17202e;background:linear-gradient(#ffe082,#ffb300)}
 #ceremonyLater{flex:1;color:#17202e;background:#eceff1}
@@ -487,11 +490,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .hallChip.sel{background:#ffd54a}
 .hallChip.locked{background:#455a6b;color:#d7e3ec}
 .hallChip small{display:block;font-size:11px}
-#hallFooter{flex:none}
+#hallFooter{flex:none;flex-wrap:wrap}
+#hallFooter button{flex:1 1 29%;min-width:0}
 #hallFooter button{white-space:nowrap}
 #hallNewEgg{display:none;background:linear-gradient(#ffe082,#ffb300)}
-#hallNewEgg.show{display:block;flex:2.1}
-#hallOverview,#hallClose{flex:.9}
+#hallNewEgg.show{display:block;flex:2.1 1 29%}
+#hallOverview,#hallClose{flex:.9 1 29%}
 #hallTrade{display:none}
 #hallTrade.show{display:block}
 @media (max-width:640px){
@@ -525,40 +529,42 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 /* 自慢タイム・資産ルーム・シェア共通 */
 .shareBtn{white-space:nowrap;word-break:keep-all;color:#fff!important;background:#111!important}
 #assetsBtn{background:linear-gradient(#ffe082,#ffb300);color:#17202e}
-#jimanOverlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(8,10,20,.55);cursor:pointer;overflow:hidden}
+#jimanOverlay{position:fixed;inset:0;z-index:60;display:none;align-items:stretch;justify-content:center;background:rgba(8,10,20,.34);cursor:pointer;overflow:hidden}
+body.jimanShow #shopModal{visibility:hidden}
 #jimanOverlay.show{display:flex}
-#jimanLines{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.20) 0 4deg,transparent 4deg 11deg);animation:jimanSpin 7s linear infinite;pointer-events:none}
-#jimanOverlay.gold #jimanLines{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,193,7,.5) 0 4deg,transparent 4deg 11deg)}
-#jimanOverlay.rainbow #jimanLines{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,82,82,.45) 0 3deg,rgba(255,213,74,.45) 3deg 6deg,rgba(105,240,174,.4) 6deg 9deg,rgba(64,196,255,.4) 9deg 12deg,transparent 12deg 15deg)}
+#jimanLines{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.16) 0 4deg,transparent 4deg 11deg);animation:jimanSpin 7s linear infinite;pointer-events:none}
+#jimanOverlay.gold #jimanLines{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,193,7,.34) 0 4deg,transparent 4deg 11deg)}
+#jimanOverlay.rainbow #jimanLines{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,82,82,.22) 0 3deg,rgba(255,213,74,.22) 3deg 6deg,rgba(105,240,174,.2) 6deg 9deg,rgba(64,196,255,.2) 9deg 12deg,transparent 12deg 15deg)}
 @keyframes jimanSpin{to{transform:rotate(360deg)}}
-#jimanCard{position:relative;text-align:center;padding:18px 16px 14px;width:min(420px,92vw);animation:pop .45s cubic-bezier(.2,1.8,.4,1)}
-#jimanIcon{font-size:clamp(84px,26vw,132px);line-height:1.15;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.4))}
+#jimanCard{position:relative;text-align:center;padding:calc(8dvh + env(safe-area-inset-top)) 16px calc(var(--actH) + 16px + env(safe-area-inset-bottom));width:min(520px,96vw);display:flex;flex-direction:column;align-items:center;animation:pop .45s cubic-bezier(.2,1.8,.4,1)}
+#jimanIcon{font-size:clamp(42px,12vw,60px);line-height:1.1;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.4))}
 #jimanText{font-size:clamp(24px,7vw,36px);font-weight:900;line-height:1.3;color:#fff;text-shadow:3px 3px 0 #111,-1px -1px 0 #111;word-break:keep-all}
 #jimanPrice{margin-top:6px;font-size:17px;font-weight:900;color:#ffe082;text-shadow:2px 2px 0 #111}
 #jimanNari{display:none;margin-top:4px;font-size:clamp(28px,8vw,42px);font-weight:900;letter-spacing:.18em;background:linear-gradient(90deg,#ff5252,#ffd54a,#69f0ae,#40c4ff,#e040fb);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 #111)}
 #jimanOverlay.rainbow #jimanNari{display:block}
-#jimanShare{margin-top:14px;min-height:52px;padding:8px 22px;font-size:17px;font-weight:900;border:3px solid #111;border-radius:14px;cursor:pointer}
+#jimanShare{margin-top:auto;min-height:52px;padding:8px 22px;font-size:17px;font-weight:900;border:3px solid #111;border-radius:14px;cursor:pointer}
 #jimanHint{margin-top:8px;font-size:12px;font-weight:800;color:#dbe7f5;text-shadow:1px 1px 0 #000}
 .jimanConfetti{position:absolute;top:-4vh;width:10px;height:16px;border:2px solid rgba(0,0,0,.35);pointer-events:none;animation:jimanFall linear forwards}
 @keyframes jimanFall{to{transform:translateY(112vh) rotate(720deg)}}
 #assetsModal .modalCard{width:min(620px,100%);height:min(94%,820px);display:flex;flex-direction:column;overflow:hidden;padding:14px}
-#assetsHead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#assetsHead{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap}
 #assetsHead h2{margin:0}
-#assetsSummary{font-size:14px;font-weight:900;color:#ffe082;text-shadow:1px 1px 0 #000;white-space:nowrap}
+#assetsSummary{flex:1 1 100%;font-size:clamp(11.5px,3.7vw,14px);font-weight:900;color:#ffe082;text-shadow:1px 1px 0 #000;white-space:nowrap}
 #assetsComp{display:none;margin-top:8px;padding:10px;text-align:center;font-size:19px;font-weight:900;color:#17202e;background:linear-gradient(90deg,#ffd54a,#fff176,#ffd54a);border:3px solid #111;border-radius:14px}
 #assetsComp.show{display:block}
 #assetsComp button{margin-top:8px;min-height:48px;padding:6px 18px;font-size:16px;font-weight:900;border:3px solid #111;border-radius:12px;cursor:pointer}
 #assetsList{overflow-y:auto;min-height:0;flex:1;padding-right:2px;margin-top:6px}
 .assetCat{font-size:15px;font-weight:900;color:#ffd54a;margin:14px 0 6px;text-shadow:1px 1px 0 #000}
-.assetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.assetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
 .assetItem{background:#fff8e1;color:#17202e;border:3px solid #111;border-radius:14px;padding:8px 6px;text-align:center}
 .assetItem .aIco{font-size:44px;line-height:1.2}
-.assetItem .aName{font-size:12.5px;font-weight:900;line-height:1.3}
+.assetItem .aName{font-size:11.5px;font-weight:900;line-height:1.3;word-break:keep-all}
 .assetItem .aPrice{font-size:12.5px;font-weight:900;color:#b26a00;white-space:nowrap}
 .assetItem.locked{background:#37474f;color:#b0bec5}
 .assetItem.locked .aIco{filter:grayscale(1) brightness(.25)}
 .assetItem.locked .aPrice{color:#ffe082}
-@media (max-width:380px){.assetGrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.assetItem .aIco{font-size:38px}}
+@media (max-width:560px){.assetGrid{grid-template-columns:repeat(3,1fr);gap:6px}.assetItem{padding:7px 3px}.assetItem .aIco{font-size:36px}}
+@media (max-width:405px){.assetGrid{grid-template-columns:repeat(2,1fr)}.assetItem .aName{font-size:12px}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
@@ -3456,6 +3462,40 @@ function updatePet(dt,t){
     setExpr('happy',0.5);
     return;
   }
+  if(typeof jimanStage!=='undefined'&&jimanStage){ // 自慢タイム：中央でドアップ
+    const it=jimanStage.item,v=driveAnim();
+    if(DRIVE_IDS.includes(it.id)&&v&&v.id===it.id){
+      const seat=DRIVE_SEAT[v.id]||DRIVE_SEAT.kei;
+      const off=new THREE.Vector3(0,seat.y,seat.z).applyEuler(v.g.rotation);
+      petPos.copy(v.g.position).add(off);petTarget.copy(petPos);
+      petYaw=camAz;petYawGoal=petYaw; // 自慢タイムは顔をカメラへ
+      petRoot.rotation.y=petYaw;petRoot.rotation.z=0;
+      petRoot.position.copy(petPos);
+      petRoot.position.y+=Math.abs(Math.sin(t*6))*0.05;
+      pet.group.scale.setScalar(seat.scale*1.18);
+      pet.group.rotation.x=0.06;
+    }else{
+      const px=it.id==='towerman'?0.75:(it.cat==='estate'?1.05:0);
+      const pz=it.id==='towerman'?0.35:(it.cat==='estate'?-0.35:1.85);
+      petPos.set(px,0,pz);petTarget.copy(petPos);
+      petYaw=camAz;petYawGoal=camAz;
+      petRoot.rotation.y=camAz;petRoot.rotation.z=Math.sin(t*6)*0.05;
+      petRoot.position.set(px,Math.abs(Math.sin(t*6.5))*0.16,pz);
+      pet.group.scale.setScalar(it.cat==='estate'?1.18:1.32);
+      pet.group.rotation.x=0;
+    }
+    if(pet.limbs){
+      pet.limbs.armL.rotation.z=2.6;pet.limbs.armR.rotation.z=-2.6;
+      pet.limbs.armL.rotation.x=0;pet.limbs.armR.rotation.x=0;
+      pet.limbs.legL.rotation.x=0.25;pet.limbs.legR.rotation.x=-0.25;
+      pet.limbs.legL.rotation.z=0.15;pet.limbs.legR.rotation.z=-0.15;
+    }
+    if(petWineGlass)petWineGlass.visible=false;
+    if(pet.mouth)pet.mouth.visible=false;
+    if(exprTimer<=0)setExpr('doya',0.6);
+    exprTimer-=dt;
+    return;
+  }
   if(drive.active&&driveAnim()){ // 乗り物に乗ってドライブ中
     const v=driveAnim(),seat=DRIVE_SEAT[v.id]||DRIVE_SEAT.kei;
     const off=new THREE.Vector3(0,seat.y,seat.z).applyEuler(v.g.rotation);
@@ -3468,13 +3508,16 @@ function updatePet(dt,t){
     pet.group.scale.setScalar(seat.scale);
     pet.group.rotation.x=drive.gag==='pedal'?0.22:0.06;
     if(pet.limbs){
-      if(v.id==='mamachari'){ // 必死に立ちこぎ
+      if(v.id==='mamachari'){ // 必死に立ちこぎ（サドルにまたがる）
         pet.limbs.legL.rotation.x=Math.sin(t*11)*1.1;
         pet.limbs.legR.rotation.x=-Math.sin(t*11)*1.1;
+        pet.limbs.legL.rotation.z=0.38;pet.limbs.legR.rotation.z=-0.38;
         pet.limbs.armL.rotation.x=-0.9;pet.limbs.armR.rotation.x=-0.9;
         pet.limbs.armL.rotation.z=0.35;pet.limbs.armR.rotation.z=-0.35;
       }else{
         pet.limbs.legL.rotation.x=-0.7;pet.limbs.legR.rotation.x=-0.7;
+        const spread=v.id==='scooter'?0.42:0.12; // スクーターはサドルにまたがる
+        pet.limbs.legL.rotation.z=spread;pet.limbs.legR.rotation.z=-spread;
         pet.limbs.armL.rotation.x=-0.85;pet.limbs.armL.rotation.z=0.3;
         if(drive.gag==='wave'){ // 窓から手を振る
           pet.limbs.armR.rotation.z=-2.7+Math.sin(t*9)*0.45;
@@ -3494,11 +3537,11 @@ function updatePet(dt,t){
     return;
   }
   if(towerPose.active){ // タワマン最上階ベランダで成金ポーズ
-    petPos.set(0,3.28,-2.28);petTarget.copy(petPos);
+    petPos.set(0.62,3.18,-2.02);petTarget.copy(petPos);
     petYaw=camAz;petYawGoal=camAz;
     petRoot.rotation.y=camAz;petRoot.rotation.z=0;
     petRoot.position.copy(petPos);
-    pet.group.scale.setScalar(0.55);
+    pet.group.scale.setScalar(0.74);
     pet.group.rotation.x=0;
     if(pet.limbs){
       pet.limbs.armL.rotation.z=0.9;pet.limbs.armL.rotation.x=0;
@@ -3506,13 +3549,13 @@ function updatePet(dt,t){
       pet.limbs.legL.rotation.x=0.15;pet.limbs.legR.rotation.x=-0.15;
     }
     const wg=ensureWineGlass();
-    if(wg)wg.visible=true;
+    if(wg){wg.visible=true;wg.scale.setScalar(1.85);}
     if(pet.mouth)pet.mouth.visible=false;
     if(exprTimer<=0)setExpr('doya',0.6);
     exprTimer-=dt;
     return;
   }
-  if(petWineGlass)petWineGlass.visible=false;
+  if(petWineGlass){petWineGlass.visible=false;petWineGlass.scale.setScalar(1);}
   syncDangerLook();
   const dStage=dangerStage();
   const sick=S.sick,hungry=S.hunger<26,overeat=Date.now()<S.overeatUntil;
@@ -4351,6 +4394,11 @@ function resetCam(){
   const many=owned.length>=8;
   camTarget.set(0,big?1.7:1.25,0);
   let dist=big?(innerWidth<innerHeight?15.4:14.2):(innerWidth<innerHeight?13.6:12.4);
+  // スマホ縦の狭い画面では乗り物が左右にはみ出さない距離まで引く（PCは変えない）
+  if(big&&innerWidth<innerHeight){
+    const asp=innerWidth/Math.max(1,innerHeight);
+    if(asp<0.58)dist=Math.max(dist,17.4);else if(asp<0.72)dist=Math.max(dist,16.3);
+  }
   if(many)dist=Math.max(dist,innerWidth<innerHeight?15.8:14.6);
   // 横に広い伝説などは全体が画面内に入る距離まで引く（右端切れ防止）
   if(pet){
@@ -4400,6 +4448,7 @@ function buyItem(id){
   else S.inventory.owned[id]=true;
   lastBuyLine=it.line;
   save();updateHUD();
+  if(it.cat==='vehicle')drive.active=false; // 自慢タイム中は走らない
   if(it.cat==='fashion')applyFashion();
   if(['vehicle','furniture','estate','neta'].includes(it.cat))rebuildShopVisuals();
   if(it.cat==='vehicle'||it.cat==='estate')resetCam();
@@ -4411,9 +4460,16 @@ function buyItem(id){
 }
 
 /* ========= 自慢タイム（段階4） ========= */
-let jimanItem=null,jimanTimer=null;
+let jimanItem=null,jimanTimer=null,jimanStage=null;
 function showJiman(it){
   jimanItem=it;
+  // キャラ本人を画面中央にドアップで立たせる（乗り物は乗車・装着品は装着・住まいは建物の前）
+  cancelIdleAction();
+  jimanStage={item:it};
+  document.body.classList.add('jimanShow'); // 後ろのショップを隠してキャラを見せる
+  camTarget.set(0,1.3,1.35);
+  camDistGoal=innerWidth<innerHeight?11.2:10.2;
+  camDist=Math.min(camDist,camDistGoal+1.6);
   const ov=$('jimanOverlay');
   ov.className='show'+(it.price>=100000000?' rainbow':it.price>=1000000?' gold':'');
   $('jimanIcon').textContent=it.icon;
@@ -4432,15 +4488,22 @@ function showJiman(it){
   }
   SE.fanfare();setExpr('doya',2.6);
   clearTimeout(jimanTimer);
-  jimanTimer=setTimeout(closeJiman,2800);
+  jimanTimer=setTimeout(closeJiman,1900);
 }
 function closeJiman(){
   const ov=$('jimanOverlay');
   if(!ov.classList.contains('show'))return;
   ov.classList.remove('show');
+  document.body.classList.remove('jimanShow');
   clearTimeout(jimanTimer);
-  const it=jimanItem;jimanItem=null;
-  if(it&&DRIVE_IDS.includes(it.id))startDrive(true); // 買った直後は真ん中に乗って登場
+  const it=jimanItem;jimanItem=null;jimanStage=null;
+  if(pet)pet.group.scale.set(1,1,1);
+  resetCam();
+  if(it&&DRIVE_IDS.includes(it.id)){
+    // ショップが開いている間は走らず、閉じた直後に真ん中手前から登場
+    if($('shopModal').classList.contains('show'))pendingDriveStart=true;
+    else startDrive(true);
+  }
   else if(it)say(it.line,3);
 }
 $('jimanOverlay').addEventListener('click',()=>{audio();closeJiman();});
@@ -4448,9 +4511,10 @@ $('jimanShare').addEventListener('click',e=>{
   e.stopPropagation();audio();SE.tap();
   if(!jimanItem)return;
   const it=jimanItem;
-  const verb=DRIVE_IDS.includes(it.id)?'買って乗り回してるんだけどw'
-    :it.cat==='fashion'?'買って身につけてるんだけどw':'買ったんだけどw';
-  openShare('うちのローソク足っち、'+it.name+verb+' #ローソク足っち');
+  const text=it.id==='islandbuy'?'うちのローソク足っち、島ごと買っちゃったんだけどw'
+    :'うちのローソク足っち、'+it.name+(DRIVE_IDS.includes(it.id)?'買って乗り回してるんだけどw'
+    :it.cat==='fashion'?'買って身につけてるんだけどw':'買ったんだけどw');
+  openShare(text+' #ローソク足っち');
 });
 
 /* ========= 資産ルーム（段階5） ========= */
@@ -4534,9 +4598,12 @@ function openShop(cat){toastHide();
   renderShop('養分も贅沢品もここで買えるよ（ゲーム内のお金だけ）');
   $('shopModal').classList.add('show');
 }
+let pendingDriveStart=false; // 乗り物購入後、ショップを閉じた瞬間に中央から登場させる
 function closeShop(){
   $('shopModal').classList.remove('show');
-  if(lastBuyLine){say(lastBuyLine,3);lastBuyLine='';}
+  if(pendingDriveStart){pendingDriveStart=false;startDrive(true);}
+  else if(lastBuyLine){say(lastBuyLine,3);}
+  lastBuyLine='';
   updateHUD();
 }
 $('shopBtn').addEventListener('click',()=>{audio();SE.tap();openShop();});
@@ -4570,36 +4637,46 @@ function applyFashion(){
       g.position.set(faceX,faceY+0.2,faceZ+0.16);
       add(pet.group,g);
     }else if(shape==='necklace'){
-      const tor=new THREE.Mesh(new THREE.TorusGeometry(0.38,0.1,12,36),toon(col));
+      const tor=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.085,12,36),toon(col));
       tor.castShadow=true;g.add(tor);
       const torO=new THREE.Mesh(tor.geometry,outlineMat);torO.scale.setScalar(1.07);g.add(torO);
-      const coin=cyl(g,0.24,0.24,0.09,col,0,-0.52,0.14,24,0.03);coin.rotation.x=Math.PI/2;
-      const yen=box(g,0.22,0.28,0.05,0xb71c1c,0,-0.52,0.22,0.02);
+      const coin=cyl(g,0.19,0.19,0.09,col,0,-0.42,0.14,24,0.03);coin.rotation.x=Math.PI/2;
+      const yen=box(g,0.17,0.22,0.05,0xb71c1c,0,-0.42,0.22,0.02);
       for(let i=0;i<5;i++){const a=-0.9+i*0.45;
         const sp=new THREE.Mesh(new THREE.OctahedronGeometry(0.07),
           new THREE.MeshBasicMaterial({color:0xfff9c4}));
         sp.position.set(Math.sin(a)*0.38,-Math.cos(a)*0.38,0.12);sp.userData.sparkle=i*1.3;g.add(sp);
         (pet.fashionSparkles=pet.fashionSparkles||[]).push(sp);}
-      g.position.set(faceX,faceY-0.58,faceZ*0.98);g.rotation.x=0.55;
+      g.position.set(faceX,faceY-0.36,faceZ*0.94);g.rotation.x=0.55;
       g.scale.setScalar(clamp(halfW/0.75,0.85,1.5));
       add(pet.group,g);
     }else if(shape==='watch'||shape==='ring'){
       const isWatch=shape==='watch';
-      const tor=new THREE.Mesh(new THREE.TorusGeometry(isWatch?0.4:0.3,isWatch?0.14:0.1,10,28),toon(isWatch?col:0xffc107));
-      tor.rotation.x=Math.PI/2;tor.castShadow=true;g.add(tor);
-      const torO=new THREE.Mesh(tor.geometry,outlineMat);torO.rotation.x=Math.PI/2;torO.scale.setScalar(1.06);g.add(torO);
-      if(isWatch){const face=cyl(g,0.3,0.3,0.14,col,0,0.2,0.16,24,0.03);
-        const dial=cyl(g,0.22,0.22,0.16,0xffffff,0,0.22,0.16,24,0.01);
-        const hand1=box(g,0.05,0.05,0.18,0x14100d,0,0.32,0.2,0);hand1.rotation.y=0.7;
-        const hand2=box(g,0.05,0.05,0.13,0xe53935,0.05,0.32,0.16,0);hand2.rotation.y=-1.1;
-        const sp=new THREE.Mesh(new THREE.OctahedronGeometry(0.13),
+      if(isWatch){
+        // 腕の先（手首）にベルトを巻き、正面に文字盤が来る腕時計
+        const strap=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.075,10,28),toon(0x4e342e));
+        strap.rotation.x=Math.PI/2;strap.castShadow=true;g.add(strap);
+        const strapO=new THREE.Mesh(strap.geometry,outlineMat);
+        strapO.rotation.x=Math.PI/2;strapO.scale.setScalar(1.07);g.add(strapO);
+        const rimW=cyl(g,0.21,0.21,0.1,col,0,0,0.24,28,0.03);rimW.rotation.x=Math.PI/2;
+        const dial=cyl(g,0.165,0.165,0.11,0xffffff,0,0,0.25,28,0.01);dial.rotation.x=Math.PI/2;
+        const hand1=box(g,0.035,0.13,0.03,0x14100d,0.02,0.045,0.32,0);hand1.rotation.z=-0.5;
+        const hand2=box(g,0.03,0.1,0.03,0xe53935,-0.04,-0.02,0.32,0);hand2.rotation.z=1.15;
+        sph(g,0.028,0x14100d,0,0,0.33,0);
+        sph(g,0.045,col,0.24,0,0.24,0.01); // 竜頭
+        const sp=new THREE.Mesh(new THREE.OctahedronGeometry(0.12),
           new THREE.MeshBasicMaterial({color:0xfff9c4}));
-        sp.position.set(0.24,0.42,0.3);sp.userData.sparkle=0.6;g.add(sp);
-        (pet.fashionSparkles=pet.fashionSparkles||[]).push(sp);}
-      else{const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.3),new THREE.MeshBasicMaterial({color:col}));
+        sp.position.set(0.2,0.22,0.34);sp.userData.sparkle=0.6;g.add(sp);
+        (pet.fashionSparkles=pet.fashionSparkles||[]).push(sp);
+      }else{
+        const tor=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.1,10,28),toon(0xffc107));
+        tor.rotation.x=Math.PI/2;tor.castShadow=true;g.add(tor);
+        const torO=new THREE.Mesh(tor.geometry,outlineMat);torO.rotation.x=Math.PI/2;torO.scale.setScalar(1.06);g.add(torO);
+        const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.3),new THREE.MeshBasicMaterial({color:col}));
         gem.position.set(0,0.28,0.16);gem.userData.sparkle=2.1;g.add(gem);
-        (pet.fashionSparkles=pet.fashionSparkles||[]).push(gem);}
-      g.position.set(0,-0.34,0);
+        (pet.fashionSparkles=pet.fashionSparkles||[]).push(gem);
+      }
+      g.position.set(0,isWatch?-0.4:-0.34,0);if(isWatch)g.scale.setScalar(1.35);
       const limb=isWatch?(pet.limbs&&pet.limbs.armR):(pet.limbs&&pet.limbs.armL);
       if(limb)add(limb,g);
       else{g.position.set(isWatch?halfW+0.18:-halfW-0.18,H*0.42,0.15);add(pet.group,g);}
@@ -4986,11 +5063,25 @@ function buildVehicle(it){
       limo:{len:3.3,wid:1.05,bodyH:0.55,cabH:0.52,y:0.55},
       supercar:{len:2.35,wid:1.2,bodyH:0.36,cabH:0.34,y:0.4}}[shape];
     box(g,conf.wid,conf.bodyH,conf.len,col,0,conf.y,0);
-    const cab=box(g,conf.wid*0.86,conf.cabH,conf.len*(shape==='limo'?0.72:0.48),
-      shape==='supercar'?0x263238:col,0,conf.y+conf.bodyH/2+conf.cabH/2-0.04,shape==='supercar'?-0.12:-0.05);
-    const win=box(g,conf.wid*0.88,conf.cabH*0.55,conf.len*(shape==='limo'?0.68:0.42),
-      0xb3e5fc,0,conf.y+conf.bodyH/2+conf.cabH*0.62,shape==='supercar'?-0.12:-0.05,0.01);
-    win.material=new THREE.MeshBasicMaterial({color:0xb3e5fc});
+    // オープンカー：屋根なし。座席に座って上半身が見える形（屋根乗り防止）
+    const seatY=conf.y+conf.bodyH/2; // 車体の上面＝座面の高さの目安
+    const cabLen=conf.len*(shape==='limo'?0.78:0.52),cabZ=shape==='supercar'?-0.14:-0.06;
+    box(g,conf.wid*0.82,0.1,cabLen,0x263238,0,seatY+0.02,cabZ,0.015); // 室内の床
+    for(const sx of[-1,1]) // ドア（横の壁）
+      box(g,0.09,conf.cabH*0.62,cabLen,col,sx*conf.wid*0.44,seatY+conf.cabH*0.31,cabZ,0.015);
+    const seatCol=shape==='supercar'?0x263238:0x6d4c2f;
+    const seatBackZ=shape==='limo'?cabZ-cabLen*0.34:cabZ-cabLen*0.3;
+    box(g,conf.wid*0.72,0.14,0.42,seatCol,0,seatY+0.1,seatBackZ+0.2,0.02); // 座面クッション
+    const back=box(g,conf.wid*0.72,conf.cabH*0.95,0.13,seatCol,0,seatY+conf.cabH*0.48,seatBackZ,0.02);
+    back.rotation.x=-0.14; // 背もたれ
+    if(shape==='limo'){ // 前席（運転手席）も作って後部座席と分かるように
+      box(g,conf.wid*0.72,0.14,0.4,seatCol,0,seatY+0.1,cabZ+cabLen*0.3,0.02);
+      const fb=box(g,conf.wid*0.72,conf.cabH*0.9,0.13,seatCol,0,seatY+conf.cabH*0.45,cabZ+cabLen*0.16,0.02);
+      fb.rotation.x=-0.14;
+    }
+    const shield=box(g,conf.wid*0.84,conf.cabH*0.85,0.05,0xb3e5fc,0,seatY+conf.cabH*0.52,cabZ+cabLen/2+0.04,0.01);
+    shield.material=new THREE.MeshBasicMaterial({color:0xb3e5fc,transparent:true,opacity:0.5});
+    shield.rotation.x=-0.32; // フロントガラス
     if(shape==='limo')for(let i=0;i<5;i++)box(g,conf.wid+0.04,0.34,0.08,0xffc107,0,conf.y+0.42,-1.05+i*0.52,0.01);
     if(shape==='supercar'){
       box(g,0.34,0.08,conf.len*0.92,0xffffff,0,conf.y+conf.bodyH/2+0.03,0,0.01);
@@ -5005,7 +5096,7 @@ function buildVehicle(it){
       wheel(g,sx*conf.wid/2,0.3,-conf.len*0.34,shape==='supercar'?0.34:0.3);
       if(shape==='limo')wheel(g,sx*conf.wid/2,0.3,0,0.3);
     }
-    miniRider(g,0,conf.y+conf.bodyH/2+conf.cabH-0.12,0,0.42);
+    miniRider(g,0,conf.y+conf.bodyH/2-0.08,shape==='limo'?-0.95:-0.12,0.5);
   }else if(shape==='heli'){
     const body=sph(g,0.78,col,0,0,0.25);body.scale.set(0.9,0.85,1.35);
     const win=sph(g,0.52,0xb3e5fc,0,0.16,0.82,0.01);win.scale.set(0.85,0.75,0.8);
@@ -5046,6 +5137,13 @@ const VEHICLE_MOTION={
  limo:{r:6.3,y:0,speed:0.36,dir:1},supercar:{r:5.6,y:0,speed:0.95,dir:-1},
  heli:{r:6.4,y:4.4,speed:0.42,dir:1},jet:{r:7.8,y:6.4,speed:0.34,dir:-1},
 };
+function layoutMoonFlag(){
+  if(!moonFlag)return;
+  const asp=innerWidth/Math.max(1,innerHeight);
+  if(asp<0.62){moonFlag.position.set(-2.55,3.55,-4.6);moonFlag.scale.setScalar(0.6);}
+  else if(asp<0.85){moonFlag.position.set(-3.4,3.3,-4.4);moonFlag.scale.setScalar(0.68);}
+  else{moonFlag.position.set(-4.4,2.9,-4);moonFlag.scale.setScalar(0.75);}
+}
 function rebuildShopVisuals(){
   for(const c of shopGroup.children.slice()){shopGroup.remove(c);disposeGroup(c);}
   vehicleAnims=[];
@@ -5095,8 +5193,7 @@ function rebuildShopVisuals(){
       cyl(moonFlag,0.04,0.04,1.15,0xffffff,0.15,0.95,0.35,8,0);
       box(moonFlag,0.78,0.46,0.05,0xe53935,0.56,1.32,0.35,0.01);
       sph(moonFlag,0.09,0xffd54a,0.15,1.56,0.35,0);
-      moonFlag.position.set(-4.4,2.9,-4);moonFlag.scale.setScalar(0.75);
-      scene.add(moonFlag);
+      scene.add(moonFlag);layoutMoonFlag();
     }
   }
   // 乗り物＋周回道路
@@ -5130,6 +5227,7 @@ function rebuildShopVisuals(){
     shopGroup.add(built.group);
     const mo=VEHICLE_MOTION[it.id]||{r:5.9,y:0,speed:0.4,dir:1};
     const isDrive=it.id===driveVehicleId;
+    if(isDrive&&it.id==='limo')built.group.scale.setScalar(0.8); // 長すぎて画面からはみ出さないように
     if(isDrive){ // ミニキャラは消して本物のキャラが乗る
       const riders=[];built.group.traverse(m=>{if(m.userData.rider)riders.push(m);});
       for(const r of riders){r.parent.remove(r);disposeGroup(r);}
@@ -5141,13 +5239,13 @@ function rebuildShopVisuals(){
 }
 /* ========= 乗り物を乗り回す（段階1） ========= */
 const DRIVE_IDS=['mamachari','scooter','kei','foreign','limo','supercar'];
-const DRIVE_COURSE={rx:2.35,rz:0.95,cz:1.7};
-const DRIVE_SEAT={mamachari:{y:0.98,z:-0.3,scale:0.52,speed:0.62},
-  scooter:{y:0.95,z:-0.3,scale:0.52,speed:0.8},
-  kei:{y:1.02,z:0,scale:0.5,speed:0.72},
-  foreign:{y:0.95,z:0,scale:0.5,speed:0.85},
-  limo:{y:1.0,z:-0.95,scale:0.5,speed:0.66},
-  supercar:{y:0.72,z:-0.1,scale:0.5,speed:1.25}};
+const DRIVE_COURSE={rx:1.44,rz:0.92,cz:1.78};
+const DRIVE_SEAT={mamachari:{y:0.9,z:-0.3,scale:0.6,speed:0.62},
+  scooter:{y:0.88,z:-0.3,scale:0.62,speed:0.8},
+  kei:{y:0.72,z:-0.18,scale:0.62,speed:0.72},
+  foreign:{y:0.68,z:-0.18,scale:0.62,speed:0.85},
+  limo:{y:0.58,z:-0.83,scale:0.62,speed:0.66},
+  supercar:{y:0.5,z:-0.28,scale:0.62,speed:1.25}};
 let driveVehicleId=null;
 const drive={active:false,angle:Math.PI/2,lapsLeft:1,gag:'wave',gagT:0,next:rand(30,60),revT:0,driftT:0};
 function driveAnim(){return vehicleAnims.find(v=>v.drive)||null;}
@@ -5189,6 +5287,10 @@ function revEngine(){
 function updateVehicles(dt,t){
   for(const v of vehicleAnims){
     if(v.drive){
+      if(typeof jimanStage!=='undefined'&&jimanStage&&jimanStage.item.id===v.id){
+        v.g.position.set(0,0,2.3);v.g.rotation.y=0.85;v.g.rotation.z=0;
+        continue;
+      }
       if(drive.active){
         const seat=DRIVE_SEAT[v.id]||DRIVE_SEAT.kei;
         let sp=seat.speed;
@@ -5220,7 +5322,7 @@ function updateVehicles(dt,t){
         }
       }
       if(!drive.active){ // 駐車中：手前左に見える位置
-        v.g.position.set(-2.62,drive.revT>0?Math.abs(Math.sin(t*46))*0.035:0,2.42);
+        v.g.position.set(-1.3,drive.revT>0?Math.abs(Math.sin(t*46))*0.035:0,2.62);
         v.g.rotation.y=1.25;v.g.rotation.z=0;
         if(drive.revT>0)drive.revT-=dt;
         if(dt>0&&S.form!=='egg'&&!S.retirePending&&!miniActive&&!ceremonyActive
@@ -5271,7 +5373,7 @@ function updateJiman(dt,t){
     const k=0.6+0.55*Math.sin(t*4.2+sp.userData.sparkle*2.4);
     sp.scale.setScalar(Math.max(0.2,k));sp.rotation.y+=dt*4;
   }
-  const busy=S.form==='egg'||S.retirePending||miniActive||ceremonyActive||drive.active
+  const busy=S.form==='egg'||S.retirePending||miniActive||ceremonyActive||drive.active||!!jimanItem
     ||document.querySelector('.modal.show');
   // タワマン最上階ベランダの成金ポーズ（1〜2分に1回・3秒）
   if(S.inventory.owned.towerman&&!busy){
@@ -5364,6 +5466,8 @@ addEventListener('resize',()=>{
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   renderer.setSize(innerWidth,innerHeight);
   if(innerWidth<innerHeight&&camDistGoal<11)camDistGoal=11.5;
+  if(typeof layoutMoonFlag==='function')layoutMoonFlag();
+  if(!jimanItem&&ownedItems().some(it=>it.cat==='vehicle'))resetCam();
 });
 
 /* ========= 時間経過・メインループ ========= */
@@ -7157,6 +7261,14 @@ window.CANDLEPET={
     jimanShown:document.getElementById('jimanOverlay').classList.contains('show'),
     assetsShown:document.getElementById('assetsModal').classList.contains('show')}),
   forceDrive:()=>startDrive(true),
+  setDriveGag:(g)=>{drive.gag=g;return drive.gag;},
+  setDriveAngle:(a)=>{drive.angle=a;updateVehicles(0,performance.now()/1000);return drive.angle;},
+  screenPos:()=>{const pr=(v)=>{const q=v.clone().project(camera);
+      return{x:(q.x*0.5+0.5)*innerWidth,y:(-q.y*0.5+0.5)*innerHeight};};
+    const v=driveAnim();
+    return{pet:pr(petRoot.position.clone().add(new THREE.Vector3(0,(pet?pet.height:1.6)*0.5,0))),
+      vehicle:v?pr(v.g.position.clone().add(new THREE.Vector3(0,0.6,0))):null,
+      moon:moonFlag?pr(moonFlag.position):null,camDist,camDistGoal};},
   endDrive:()=>{endDrive();return true;},
   forceTowerPose:()=>{towerPose.next=0;updateJiman(0.01,performance.now()/1000);return towerPose.active;},
   closeJiman:()=>{closeJiman();return true;},

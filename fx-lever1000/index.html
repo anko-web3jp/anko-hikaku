@@ -1138,6 +1138,11 @@ function setupRankBox(){
   st.textContent="今日のランキングに登録済みです（"+fmtTime(reg.time)+"）";
  }else{
   input.disabled=false;btn.disabled=false;btn.textContent="ランキングに登録";st.textContent="";
+  // 前回登録した名前が保存されていれば自動登録する（押し忘れ防止）
+  if(rankCleanName(input.value)&&elapsed>=10&&elapsed<=7200){
+   st.textContent="前回の名前で自動登録しています…";
+   setTimeout(()=>{if(mode==="daily"&&!rankRegisteredToday())submitRank();},300);
+  }
  }
  $("rankViewBtn").style.display="block";
 }
@@ -1169,6 +1174,10 @@ function setupHomeRankBox(){
  const input=$("homeRankName"),btn=$("homeRankSubmit");
  input.value=lsGet("nojiruRankName")||"";input.disabled=false;btn.disabled=false;btn.textContent="登録";
  $("homeRankStatus").textContent="";
+ if(rankCleanName(input.value)){
+  $("homeRankStatus").textContent="前回の名前で自動登録しています…";
+  setTimeout(()=>{if(!rankRegisteredToday())submitHomeRank();},300);
+ }
 }
 async function submitHomeRank(){
  if(rankSubmitting)return;

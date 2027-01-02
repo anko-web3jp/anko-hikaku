@@ -20,23 +20,25 @@
     font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Hiragino Sans","Noto Sans JP",sans-serif;
     touch-action:none;user-select:none;-webkit-user-select:none}
   #game{position:fixed;inset:0;width:100vw;height:100dvh;display:block}
-  #hud{position:fixed;top:0;left:0;right:0;z-index:5;pointer-events:none;
-    padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 0;
-    display:flex;align-items:flex-start;gap:6px;justify-content:space-between}
+  #hud{position:fixed;top:0;left:0;right:0;z-index:12;pointer-events:none;
+    height:calc(env(safe-area-inset-top,0px) + 64px);
+    padding:calc(env(safe-area-inset-top,0px) + 7px) 8px 0;
+    display:flex;align-items:flex-start;gap:6px;justify-content:space-between;
+    background:linear-gradient(#070d1a 78%,rgba(7,13,26,0))}
   .card{background:#fffdf4;border:3px solid #111;border-radius:12px;
-    box-shadow:3px 3px 0 #111;padding:4px 12px 5px;line-height:1.15;color:#111}
+    box-shadow:3px 3px 0 #111;padding:3px 10px 4px;line-height:1.15;color:#111}
   .card .label{font-size:10px;font-weight:800;letter-spacing:.08em;color:#555}
-  .card .value{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .card .value{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
   .up{color:#e02424}
   @keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-2deg)}100%{transform:scale(1)}}
   .pop{animation:pop .28s ease-out}
   #livesCard{text-align:right}
   #lives{color:#e02424;letter-spacing:.12em}
-  #subHud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:8px;right:8px;z-index:5;
+  #subHud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);left:8px;right:8px;z-index:5;
     pointer-events:none;display:flex;justify-content:center;align-items:center}
   #combo{background:rgba(10,18,36,.85);color:#ffd23f;border:2px solid #111;border-radius:999px;
     box-shadow:2px 2px 0 #111;padding:2px 14px;font-size:16px;font-weight:900;opacity:0;transition:opacity .15s}
-  #effects{position:fixed;top:calc(env(safe-area-inset-top,0px) + 104px);left:8px;right:8px;z-index:5;
+  #effects{position:fixed;top:calc(env(safe-area-inset-top,0px) + 100px);left:8px;right:8px;z-index:5;
     pointer-events:none;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
   .fxPill{background:#ffd23f;color:#111;border:2px solid #111;border-radius:999px;
     box-shadow:2px 2px 0 #111;padding:1px 10px;font-size:12px;font-weight:900}
@@ -60,13 +62,20 @@
     font-size:20px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #111;animation:blink 1s infinite}
   @keyframes blink{50%{opacity:.35}}
   .hidden{display:none!important}
-  #muteBtn{position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:9;
+  #muteBtn{pointer-events:auto;flex:0 0 auto;
     width:44px;height:44px;border-radius:50%;border:3px solid #111;background:#fffdf4;
     box-shadow:2px 2px 0 #111;font-size:20px;cursor:pointer}
-  #credit{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:5;
-    color:rgba(255,255,255,.75);font-size:10px;font-weight:700;pointer-events:none;text-shadow:1px 1px 0 #000}
+  #touchZone{position:fixed;left:0;right:0;bottom:0;z-index:4;pointer-events:none;
+    height:calc(env(safe-area-inset-bottom,0px) + 88px);
+    border-top:2px dashed rgba(255,255,255,.28);
+    background:linear-gradient(rgba(7,13,26,0),rgba(7,13,26,.88) 34%);
+    display:flex;align-items:flex-end;justify-content:center;
+    padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px);
+    color:rgba(255,255,255,.55);font-size:12px;font-weight:800;letter-spacing:.12em}
+  #credit{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 52px);z-index:13;
+    color:rgba(255,255,255,.8);font-size:9px;font-weight:700;pointer-events:none;text-shadow:1px 1px 0 #000;white-space:nowrap}
   .overlay{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:16px;padding:20px;background:rgba(5,10,24,.45);text-align:center}
+    gap:14px;padding:76px 16px 96px;background:rgba(5,10,24,.45);text-align:center;overflow-y:auto}
   .title{font-size:44px;font-weight:900;color:#fff;line-height:1.15;letter-spacing:.02em;
     text-shadow:4px 4px 0 #111,-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111}
   .subtitle{font-size:15px;font-weight:800;color:#fff;line-height:1.6;text-shadow:2px 2px 0 #111}
@@ -88,14 +97,48 @@
   #warning .warnSub{margin-top:18px;font-size:22px;font-weight:900;color:#fff;letter-spacing:.3em;
     animation:warnBlink .45s steps(2,start) infinite}
   @keyframes warnBlink{50%{opacity:.08}}
+  .rankBtn{background:#fffdf4;font-size:18px;padding:9px 30px}
+  .nameRow{display:flex;gap:8px;align-items:stretch;justify-content:center;flex-wrap:wrap}
+  #nameInput{font-family:inherit;font-size:18px;font-weight:900;color:#111;background:#fffdf4;
+    border:3px solid #111;border-radius:999px;box-shadow:3px 3px 0 #111;padding:9px 16px;
+    width:min(210px,58vw);text-align:center;outline:none}
+  #registerBtn{font-size:17px;padding:9px 22px}
+  #registerBtn:disabled{opacity:.55}
+  #rankMsg{font-size:13px;font-weight:800;color:#fff;text-shadow:1px 1px 0 #111;min-height:18px}
+  #rankingScr{z-index:13;background:rgba(5,10,24,.72)}
+  .rankCard{background:#fffdf4;border:4px solid #111;border-radius:18px;box-shadow:5px 5px 0 #111;
+    padding:14px 16px;color:#111;width:min(340px,92vw);max-height:62dvh;overflow-y:auto;text-align:left}
+  .rankTitle{font-size:22px;font-weight:900;text-align:center;margin-bottom:8px}
+  .rankRow{display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:8px;
+    font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+  .rankRow:nth-child(even){background:#f3ecd7}
+  .rankRow.me{background:#ffd23f;outline:2px solid #111}
+  .rankNo{flex:0 0 34px;text-align:right}
+  .rankName{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rankOwn{margin-top:10px;padding-top:8px;border-top:2px dashed #999;font-size:14px;font-weight:900;text-align:center}
+  .rankEmpty{text-align:center;font-weight:800;color:#555;padding:14px 0}
+  @media (max-width:340px){.title{font-size:38px}.subtitle{font-size:13.5px}}
+  @media (max-height:700px){
+    .overlay{gap:9px;padding:70px 12px 24px}
+    .title{font-size:34px}
+    .bigBtn{font-size:20px;padding:9px 34px}
+    .resultCard{padding:10px 22px}
+    .rPrice{font-size:34px}
+    .rSub{font-size:13px;line-height:1.5}
+    #nameInput{font-size:15px;padding:7px 14px}
+    #registerBtn{font-size:15px;padding:7px 18px}
+    #rankMsg{min-height:16px}
+  }
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
 <div id="hud">
   <div class="card" id="priceCard"><div class="label">株価</div><div class="value"><span id="price">0</span><span style="font-size:13px"> 円</span></div></div>
+  <button id="muteBtn" aria-label="音のオンオフ">🔊</button>
   <div class="card" id="livesCard"><div class="label">残機</div><div class="value" id="lives">●●●</div></div>
 </div>
+<div id="touchZone">ここを左右にドラッグ</div>
 <div id="subHud"><div id="combo">0 COMBO!</div></div>
 <div id="effects"></div>
 <div id="floats"></div>
@@ -103,11 +146,12 @@
 <div id="effectName"></div>
 <div id="hint" class="hidden">タップで発射！</div>
 <div id="warning" class="hidden"><div class="warnTxt">WARNING</div><div class="warnSub" id="warnSub">暴落 接近中</div></div>
-<button id="muteBtn" aria-label="音のオンオフ">🔊</button>
 <div id="credit">BGM: 魔王魂「シャイニングスター」</div>
 <div class="overlay" id="titleScr">
   <h1 class="title">ローソク足<br>ブロック崩し</h1>
+  <div class="subtitle">画面の下のほうを左右にドラッグ、タップで発射</div>
   <button class="bigBtn" id="startBtn">スタート</button>
+  <button class="bigBtn rankBtn" id="homeRankBtn">ランキング</button>
   <div class="subtitle" style="font-size:11px;opacity:.85">BGM: 魔王魂「シャイニングスター」／「ハルジオン」</div>
 </div>
 <div class="overlay hidden" id="resultScr">
@@ -118,8 +162,22 @@
     <div class="rPrice" id="rPrice">0円</div>
     <div class="rSub" id="rSub"></div>
   </div>
+  <div class="nameRow">
+    <input id="nameInput" type="text" maxlength="12" placeholder="名前（12文字まで）" autocomplete="off">
+    <button class="bigBtn" id="registerBtn">ランキング登録</button>
+  </div>
+  <div id="rankMsg"></div>
   <button class="bigBtn shareBtn" id="shareBtn">Xでシェア</button>
+  <button class="bigBtn rankBtn" id="resultRankBtn">ランキング</button>
   <button class="bigBtn" id="retryBtn">もう一回</button>
+</div>
+<div class="overlay hidden" id="rankingScr">
+  <div class="rankCard">
+    <div class="rankTitle">株価ランキング</div>
+    <div id="rankList"><div class="rankEmpty">読み込み中…</div></div>
+    <div class="rankOwn" id="rankOwn"></div>
+  </div>
+  <button class="bigBtn" id="rankCloseBtn">閉じる</button>
 </div>
 <audio id="bgm" src="bgm.mp3?v=2" loop preload="auto"></audio>
 <audio id="bossBgm" src="boss.mp3?v=1" loop preload="auto"></audio>
@@ -144,8 +202,8 @@ return {ACESFilmicToneMapping:nt,AddEquation:M,AddOperation:K,AdditiveAnimationB
 // ===== 定数 =====
 var W=100,H=190,WALL=48,TOP=182;
 var BAR_Y=16,BAR_H=4.4,BAR_BASE_W=26;
-var BALL_R=2.7,BALL_SPEED=123;
-var COLS=8,ROW_H=9.2,BLOCK_W=11,BLOCK_H=7.6,TOP_SLOT_Y=156,DEATH_Y=31;
+var BALL_R=3.2,BALL_SPEED=123;
+var COLS=8,ROW_H=9.2,BLOCK_W=8.8,BLOCK_H=9.0,TOP_SLOT_Y=156,DEATH_Y=31;
 var BLUE=0x2f7de1,DBLUE=0x1b3f8f,RED=0xe83a30,GOLD=0xf5b921,PURPLE=0xa855f7;
 var GAME_URL="https://anko-web3jp.github.io/anko-hikaku/candle-breakout/";
 var params=new URLSearchParams(location.search);
@@ -158,61 +216,141 @@ function fmt(n){return Math.round(n).toLocaleString("ja-JP");}
 var canvas=$("game");
 var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=false;
 var scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1428);
 var camera=new THREE.OrthographicCamera(-50,50,95,-95,0.1,200);
 camera.position.set(0,H/2,80);camera.lookAt(0,H/2,0);
-var viewScale=1,viewOX=0,viewOY=0;
+var viewScale=1,viewOX=0,viewOY=0,topReserve=64,bottomReserve=88;
 function resize(){
   var w=window.innerWidth,h=window.innerHeight;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));
   renderer.setSize(w,h,false);
   canvas.style.width=w+"px";canvas.style.height=h+"px";
-  var aspect=w/h,worldAspect=W/H,vw,vh;
-  if(aspect<worldAspect){vw=W;vh=W/aspect;}else{vh=H;vw=H*aspect;}
+  // 上部HUDエリアと下部操作エリアを確保し、その間のゲームエリアに全体を収める
+  topReserve=64;bottomReserve=88;
+  var gameH=Math.max(220,h-topReserve-bottomReserve);
+  viewScale=Math.min(w/W,gameH/H);
+  var vw=w/viewScale,vh=h/viewScale;
+  // ワールド下端(y=0)が下部操作エリアの上端に来るようカメラ中心をずらす。
+  // 余りが出る場合はゲームエリア内で上下中央に寄せる。
+  var renderedH=H*viewScale,extraY=Math.max(0,(gameH-renderedH)/2);
+  var centerY=H/2+(bottomReserve+extraY-(h-renderedH)/2)/viewScale;
   camera.left=-vw/2;camera.right=vw/2;camera.top=vh/2;camera.bottom=-vh/2;
+  camera.position.set(0,centerY,80);camera.lookAt(0,centerY,0);
+  camera.userData.centerY=centerY;
   camera.updateProjectionMatrix();
-  viewScale=w/vw;viewOX=w/2;viewOY=h/2;
+  viewOX=w/2;
+  viewOY=h-(bottomReserve+extraY); // y=0 のスクリーン座標
 }
 window.addEventListener("resize",resize);resize();
-function worldToScreen(x,y){return{x:viewOX+x*viewScale,y:viewOY-(y-H/2)*viewScale};}
+function worldToScreen(x,y){return{x:viewOX+x*viewScale,y:viewOY-y*viewScale};}
 
 scene.add(new THREE.AmbientLight(0xffffff,0.95));
 var sun=new THREE.DirectionalLight(0xffffff,1.6);
-sun.position.set(30,220,60);sun.castShadow=true;
+sun.position.set(30,220,60);sun.castShadow=false;
 sun.shadow.camera.left=-70;sun.shadow.camera.right=70;sun.shadow.camera.top=220;sun.shadow.camera.bottom=-20;
 sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 var fill=new THREE.DirectionalLight(0x88aaff,0.5);fill.position.set(-40,60,50);scene.add(fill);
 
-function toon(color){return new THREE.MeshToonMaterial({color:color});}
+var toonGradient=(function(){
+  var data=new Uint8Array([90,150,210,255]);
+  var tex=new THREE.DataTexture(data,4,1,THREE.RedFormat);
+  tex.minFilter=THREE.NearestFilter;tex.magFilter=THREE.NearestFilter;tex.needsUpdate=true;return tex;
+})();
+function toon(color){return new THREE.MeshToonMaterial({color:color,gradientMap:toonGradient});}
+function shadeHex(color,f){
+  var c=new THREE.Color(color);c.multiplyScalar(f);return c;
+}
+// 正面は少し小さく左下へ寄せ、上面・右側面の面取りが見える立体ジオメトリ。
+// シルエットの中心は原点のままなので、見た目と当たり判定の中心が合う。
+function beveledBoxGeometry(w,h,d,bevel){
+  var b=Math.min(bevel||1.1,w*0.22,h*0.22);
+  var hw=w/2,hh=h/2,hd=d/2;
+  // 背面(フルサイズ) と 前面(面取り分小さく、左下へオフセット)
+  var B=[[-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd]];
+  var F=[[-hw+b*0.55,-hh+b*0.55,hd],[hw-b*1.45,-hh+b*0.55,hd],
+         [hw-b*1.45,hh-b*1.45,hd],[-hw+b*0.55,hh-b*1.45,hd]];
+  // 面: [頂点4つ, 明るさ] 前面=1 上面=明るい 右側面=暗い 左/下=中間 背面=暗い
+  var faces=[
+    [[F[0],F[1],F[2],F[3]],1.0],
+    [[B[2],B[3],F[3],F[2]],1.28],
+    [[B[1],B[2],F[2],F[1]],0.58],
+    [[B[3],B[0],F[0],F[3]],0.82],
+    [[B[0],B[1],F[1],F[0]],0.7],
+    [[B[1],B[2],B[3],B[0]],0.5]
+  ];
+  var pos=[],col=[],idx=[],vi=0;
+  faces.forEach(function(face){
+    var quad=face[0],f=face[1];
+    quad.forEach(function(v){pos.push(v[0],v[1],v[2]);col.push(f,f,f);});
+    idx.push(vi,vi+1,vi+2,vi,vi+2,vi+3);vi+=4;
+  });
+  var g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+  g.setIndex(idx);g.computeVertexNormals();
+  g.userData.w=w;g.userData.h=h;g.userData.d=d;
+  return g;
+}
+function beveledMesh(geo,color){
+  var mat=new THREE.MeshToonMaterial({color:color,vertexColors:true,gradientMap:toonGradient});
+  var m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;return m;
+}
+var shadowTex=null;
+function dropShadow(w,h,opacity){
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+    new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:opacity==null?0.38:opacity,depthWrite:false}));
+  m.position.set(2.1,-2.1,-4.5);return m;
+}
+function highlight(w,h){
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w*0.52,5.5),Math.min(h*0.18,1.5)),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.45,depthWrite:false}));
+  m.position.set(-Math.min(w*0.18,2.2),Math.min(h*0.27,2.6),3.25);m.rotation.z=-0.32;return m;
+}
 function outlined(geo,color,outlineScale){
   var g=new THREE.Group();
-  var m=new THREE.Mesh(geo,toon(color));m.castShadow=true;m.receiveShadow=true;g.add(m);
-  var o=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x0a0a0a,side:THREE.BackSide}));
-  o.scale.setScalar(outlineScale||1.07);g.add(o);
-  g.userData.body=m;return g;
+  var w=geo.userData.w,h=geo.userData.h,d=geo.userData.d;
+  var back=null,shadow=null,hl=null;
+  if(w){
+    if(w<40&&h<40){shadow=dropShadow(w+1.2,h+1.2);g.add(shadow);}
+    back=new THREE.Mesh(new THREE.BoxGeometry(w+0.62,h+0.62,0.8),
+      new THREE.MeshBasicMaterial({color:0x0a0a0a}));
+    back.position.z=-d/2-0.35;g.add(back);
+  }
+  var m=beveledMesh(geo,color);g.add(m);
+  if(w&&w<40&&h<40){hl=highlight(w,h);hl.position.z=d/2+0.08;g.add(hl);}
+  g.userData.body=m;g.userData.back=back;g.userData.shadow=shadow;g.userData.highlight=hl;return g;
+}
+
+function plainBeveled(geo,color){
+  var g=new THREE.Group();
+  var back=new THREE.Mesh(new THREE.BoxGeometry(geo.userData.w+0.55,geo.userData.h+0.55,0.7),
+    new THREE.MeshBasicMaterial({color:0x0a0a0a}));
+  back.position.z=-geo.userData.d/2-0.3;g.add(back);
+  var m=beveledMesh(geo,color);g.add(m);g.userData.body=m;return g;
 }
 
 // 背景：チャート面＋グリッド＋背景ライン＋デッドライン
 (function buildBg(){
-  var bg=new THREE.Mesh(new THREE.PlaneGeometry(140,230),new THREE.MeshBasicMaterial({color:0x0d1a33}));
+  var bg=new THREE.Mesh(new THREE.PlaneGeometry(140,230),new THREE.MeshToonMaterial({color:0x0d1a33}));
   bg.position.set(0,H/2,-14);bg.receiveShadow=true;scene.add(bg);
   var pts=[];
   for(var x=-48;x<=48;x+=12)pts.push(x,0,-13,x,H,-13);
   for(var y=0;y<=H;y+=12)pts.push(-48,y,-13,48,y,-13);
   var gg=new THREE.BufferGeometry();
   gg.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));
-  scene.add(new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0x1e3a66,transparent:true,opacity:0.8})));
+  scene.add(new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0x1e3a66,transparent:true,opacity:0.45})));
   // 背景のチャートライン
   var lp=[],seed=7;
   for(var i=0;i<=40;i++){seed=(seed*16807)%2147483647;lp.push(new THREE.Vector3(-48+i*2.4,60+((seed/2147483647)*90),-12));}
   var lg=new THREE.BufferGeometry().setFromPoints(lp);
-  scene.add(new THREE.Line(lg,new THREE.LineBasicMaterial({color:0x2f7de1,transparent:true,opacity:0.35})));
+  scene.add(new THREE.Line(lg,new THREE.LineBasicMaterial({color:0x2f7de1,transparent:true,opacity:0.13})));
   // 壁
   [-WALL-1.5,WALL+1.5].forEach(function(wx){
-    var wall=outlined(new THREE.BoxGeometry(3,H,6),0x22345c,1.03);
+    var wall=outlined(beveledBoxGeometry(3,H,6,0.8),0x22345c);
     wall.position.set(wx,H/2,0);scene.add(wall);
   });
-  var ceil=outlined(new THREE.BoxGeometry(W+8,3,6),0x22345c,1.03);
+  var ceil=outlined(beveledBoxGeometry(W+8,3,6,0.8),0x22345c);
   ceil.position.set(0,TOP+1.5,0);scene.add(ceil);
   // デッドライン
   var dl=new THREE.Mesh(new THREE.BoxGeometry(WALL*2,0.9,1),
@@ -222,7 +360,7 @@ function outlined(geo,color,outlineScale){
 
 // ===== バー =====
 var barGroup=new THREE.Group();scene.add(barGroup);
-var barMesh=outlined(new THREE.BoxGeometry(1,BAR_H,7),RED,1.05);barGroup.add(barMesh);
+var barMesh=outlined(beveledBoxGeometry(BAR_BASE_W,BAR_H,7,1.0),RED);barGroup.add(barMesh);
 var barLabel=(function(){
   var c=document.createElement("canvas");c.width=512;c.height=96;
   var g=c.getContext("2d");g.font="900 58px sans-serif";g.textAlign="center";g.textBaseline="middle";
@@ -240,7 +378,7 @@ var price=0,lives=3,best=parseInt(localStorage.getItem("candleBreakoutBestV2")||
 var elapsed=0,broken=0,combo=0,spawnTimer=0,eventTimer=45,shake=0,hitstop=0,deathCause="";
 var BOSS_NAMES=["暴落","追証","損切り","塩漬け","退場","急落","ストップ安","狼狽売り","含み損","強制決済"];
 var bossPhase=null,bossTimer=60,bossIndex=0,warningT=0;
-var bossCells=[],bossMesh=null,bossCell=3,bossCols=0,bossRows=0,bossTopY=0,bossSpeed=1.9,bossHitCd=0,bossAlive=0;
+var bossCells=[],bossMesh=null,bossBackMesh=null,bossShadow=null,bossCell=3,bossCols=0,bossRows=0,bossTopY=0,bossSpeed=1.9,bossHitCd=0,bossAlive=0,bossCellValue=30;
 var barX=0,barTargetX=0,barW=BAR_BASE_W;
 var columns=[],falling=[],balls=[],items=[],particles=[],rings=[],flashes=[],pendingCols=[],gameSeq=0;
 var effects={}; // name -> 残り秒
@@ -297,9 +435,9 @@ $("muteBtn").addEventListener("click",function(e){
 });
 
 // ===== ブロック生成 =====
-var blockGeo=new THREE.BoxGeometry(BLOCK_W,BLOCK_H,6);
-var wickGeo=new THREE.BoxGeometry(1.1,BLOCK_H+3.4,1.2);
-var stripeGeo=new THREE.BoxGeometry(BLOCK_W+0.3,1.6,6.3);
+var blockGeo=beveledBoxGeometry(BLOCK_W,BLOCK_H,6,1.0);
+var wickGeo=beveledBoxGeometry(1.35,BLOCK_H+4.6,1.6,0.4);
+var stripeGeo=new THREE.BoxGeometry(BLOCK_W+0.3,1.5,6.3);
 var blockLabelTex={};
 function blockLabelTexture(resistant){
   var key=resistant?"resistant":"normal";
@@ -317,13 +455,13 @@ function blockLabelTexture(resistant){
 }
 function makeBlockMesh(resistant){
   var g=new THREE.Group();
-  var body=outlined(blockGeo,resistant?DBLUE:BLUE,1.06);g.add(body);
+  var body=outlined(blockGeo,resistant?DBLUE:BLUE);g.add(body);
   if(resistant){
     var label=new THREE.Sprite(new THREE.SpriteMaterial({map:blockLabelTexture(true),transparent:true,depthTest:false}));
-    label.scale.set(12,6,1);label.position.set(0,0,4.2);g.add(label);
+    label.scale.set(9.6,4.8,1);label.position.set(0,-0.4,3.9);g.add(label);
   }
-  var wick=new THREE.Mesh(wickGeo,toon(resistant?0x0f2456:0x1b4f9e));
-  wick.position.z=-1;g.add(wick);
+  var wick=plainBeveled(wickGeo,resistant?0x0f2456:0x1b4f9e);
+  wick.position.z=-0.6;g.add(wick);
   if(resistant){
     var stripe=new THREE.Mesh(stripeGeo,toon(GOLD));stripe.position.y=BLOCK_H/2-1;g.add(stripe);
     var stripe2=new THREE.Mesh(stripeGeo,toon(GOLD));stripe2.position.y=-BLOCK_H/2+1;g.add(stripe2);
@@ -331,16 +469,28 @@ function makeBlockMesh(resistant){
   g.userData.bodyMesh=body.userData.body;
   return g;
 }
+function crackStrip(x1,y1,x2,y2,width){
+  var len=Math.hypot(x2-x1,y2-y1),g=new THREE.Group();
+  [[width+0.38,0xffffff,4.68],[width,0x050505,4.8]].forEach(function(layer){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(len,layer[0],0.3),
+      new THREE.MeshBasicMaterial({color:layer[1],depthTest:false}));
+    m.position.set((x1+x2)/2,(y1+y2)/2,layer[2]);
+    m.rotation.z=Math.atan2(y2-y1,x2-x1);m.renderOrder=6;g.add(m);
+  });
+  return g;
+}
 function addCracks(block){
-  // ヒビ：黒い線を前面に
-  var pts=[],n=block.hp===2?4:8;
-  for(var i=0;i<n;i++){
-    var x=(Math.random()-0.5)*BLOCK_W*0.8,y=(Math.random()-0.5)*BLOCK_H*0.8;
-    pts.push(x,y,3.4,x+(Math.random()-0.5)*4,y+(Math.random()-0.5)*3,3.4);
-  }
-  var g=new THREE.BufferGeometry();
-  g.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));
-  block.mesh.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x050505})));
+  if(block.crackGroup)block.mesh.remove(block.crackGroup);
+  var g=new THREE.Group();block.crackGroup=g;
+  var stage=block.hp===2?1:2; // 1回目=小さなヒビ、2回目=全体に広がるヒビ
+  var segs=stage===1?
+    [[-1.5,2.6,0.2,0.4],[0.2,0.4,-1.2,-2.0],[0.2,0.4,2.4,-0.8],[0.2,0.4,2.0,1.9]]:
+    [[-4.1,3.6,-1.8,1.5],[-1.8,1.5,-2.7,-0.8],[-2.7,-0.8,-4.0,-3.5],
+     [-1.8,1.5,0.6,0.4],[0.6,0.4,2.5,2.2],[2.5,2.2,4.1,3.4],
+     [0.6,0.4,1.8,-1.8],[1.8,-1.8,4.0,-3.2],[0.6,0.4,-0.7,-2.4],[-0.7,-2.4,-1.5,-3.9]];
+  segs.forEach(function(seg){g.add(crackStrip(seg[0],seg[1],seg[2],seg[3],stage===1?0.5:0.62));});
+  // 白い縁を少しずらして重ね、暗い面でもヒビが沈まないようにする
+  block.mesh.add(g);
 }
 var PUSH_DUR=0.85; // 押し出しアニメーションの秒数（新規の進入と既存の前進を同期）
 function easeInOut(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
@@ -403,19 +553,25 @@ function checkStackDeath(){
 }
 
 // ===== 玉 =====
-var ballGeo=new THREE.BoxGeometry(3.6,5.6,4);
-var ballWickGeo=new THREE.BoxGeometry(0.8,8.4,1);
+var ballGeo=beveledBoxGeometry(4.5,6.9,4.4,0.55);
+var ballWickGeo=beveledBoxGeometry(1.05,10.6,1.4,0.32);
 function makeBall(x,y,vx,vy,event){
   var g=new THREE.Group();
-  var body=outlined(ballGeo,BLUE,1.1);g.add(body);
-  var wick=new THREE.Mesh(ballWickGeo,toon(0x333333));wick.position.z=-0.5;g.add(wick);
+  var wick=plainBeveled(ballWickGeo,BLUE);wick.position.z=-0.5;g.add(wick);
+  var body=outlined(ballGeo,BLUE);g.add(body);
   g.position.set(x,y,2);scene.add(g);
-  // 軌跡
+  // 軌跡：太めで先細りに消える帯（三角形ストリップ）
+  var TRAIL_N=10;
   var trailGeo=new THREE.BufferGeometry();
-  trailGeo.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(8*3),3));
-  var trail=new THREE.Line(trailGeo,new THREE.LineBasicMaterial({color:BLUE,transparent:true,opacity:0.35}));
-  scene.add(trail);
-  var b={x:x,y:y,vx:vx,vy:vy,mesh:g,body:body.userData.body,trail:trail,hist:[],event:!!event,dead:false};
+  trailGeo.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(TRAIL_N*2*3),3));
+  var tIdx=[];
+  for(var ti=0;ti<TRAIL_N-1;ti++){var a=ti*2;tIdx.push(a,a+1,a+2,a+1,a+3,a+2);}
+  trailGeo.setIndex(tIdx);
+  var trail=new THREE.Mesh(trailGeo,new THREE.MeshBasicMaterial({
+    color:BLUE,transparent:true,opacity:0.42,side:THREE.DoubleSide,depthWrite:false}));
+  trail.frustumCulled=false;scene.add(trail);
+  var b={x:x,y:y,vx:vx,vy:vy,mesh:g,body:body.userData.body,
+    wickBody:wick.userData.body,trail:trail,trailN:TRAIL_N,hist:[],event:!!event,dead:false};
   balls.push(b);return b;
 }
 function ballSpeed(){return BALL_SPEED*(hasFx("leverage")?1.6:1);}
@@ -522,6 +678,8 @@ function clearField(){
 }
 function removeBossMesh(){
   if(bossMesh){scene.remove(bossMesh);bossMesh.geometry.dispose();bossMesh.material.dispose();bossMesh=null;}
+  if(bossBackMesh){scene.remove(bossBackMesh);bossBackMesh.geometry.dispose();bossBackMesh.material.dispose();bossBackMesh=null;}
+  if(bossShadow){scene.remove(bossShadow);bossShadow.geometry.dispose();bossShadow.material.dispose();bossShadow=null;}
   bossCells=[];bossAlive=0;
 }
 function startWarning(){
@@ -538,25 +696,40 @@ function startWarning(){
   $("credit").textContent="BGM: 魔王魂「ハルジオン」";
 }
 function buildBossCells(name){
-  // 文字をcanvasに描いてピクセルをサンプリングし、細かいブロック配置にする
-  var perChar=11,gap=2;
-  bossCols=name.length*perChar+(name.length-1)*gap;
-  bossRows=13;
-  bossCell=Math.min(3.4,92/bossCols);
-  var cw=1400,ch=340,c=document.createElement("canvas");c.width=cw;c.height=ch;
+  // 極太ゴシックの文字形を細かい粒(1文字=20x20)でブロック化し、ひと目で読めるようにする。
+  // 4文字は2+2、5文字は3+2の2段組みにして、1文字を大きく保つ。
+  var lines=name.length<=3?[name]:name.length===4?[name.slice(0,2),name.slice(2)]:[name.slice(0,3),name.slice(3)];
+  var perChar=20,gap=2,lineGap=3;
+  var maxChars=Math.max.apply(null,lines.map(function(l){return l.length;}));
+  bossCols=maxChars*perChar+(maxChars-1)*gap;
+  bossRows=lines.length*perChar+(lines.length-1)*lineGap;
+  bossCell=Math.min(92/bossCols,68/bossRows,2.3);
+  var scale=22,cw=bossCols*scale,ch=bossRows*scale;
+  var c=document.createElement("canvas");c.width=cw;c.height=ch;
   var g=c.getContext("2d");
-  g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";
-  var charW=cw/(name.length+(name.length-1)*gap/perChar);
-  g.font="900 "+Math.floor(charW*0.98)+"px sans-serif";
-  for(var i=0;i<name.length;i++){
-    var cx=charW*(i+0.5)+charW*(gap/perChar)*i;
-    g.fillText(name[i],cx,ch/2+6);
-  }
+  g.fillStyle="#fff";g.strokeStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";
+  var fontPx=perChar*scale*0.94;
+  g.font="900 "+fontPx+"px 'Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans CJK JP','Hiragino Sans',sans-serif";
+  lines.forEach(function(line,li){
+    var lineCols=line.length*perChar+(line.length-1)*gap;
+    var startGx=(bossCols-lineCols)/2;
+    for(var i=0;i<line.length;i++){
+      var cx=(startGx+i*(perChar+gap)+perChar/2)*scale;
+      var cy=(li*(perChar+lineGap)+perChar/2)*scale+scale*0.4;
+      g.fillText(line[i],cx,cy);
+    }
+  });
   var img=g.getImageData(0,0,cw,ch).data;
   var cells=[];
   for(var gy=0;gy<bossRows;gy++)for(var gx=0;gx<bossCols;gx++){
-    var px=Math.floor((gx+0.5)/bossCols*cw),py=Math.floor((gy+0.5)/bossRows*ch);
-    if(img[(py*cw+px)*4+3]>110)cells.push({gx:gx,gy:gy,alive:true});
+    // セル内を3x3でサンプリングし、画の縁も拾う
+    var hits=0;
+    for(var sy=0;sy<3;sy++)for(var sx=0;sx<3;sx++){
+      var px=Math.min(cw-1,Math.floor((gx+(sx+0.5)/3)*scale));
+      var py=Math.min(ch-1,Math.floor((gy+(sy+0.5)/3)*scale));
+      if(img[(py*cw+px)*4+3]>100)hits++;
+    }
+    if(hits>=4)cells.push({gx:gx,gy:gy,alive:true});
   }
   return cells;
 }
@@ -565,9 +738,17 @@ function spawnBoss(){
   var name=BOSS_NAMES[bossIndex%BOSS_NAMES.length];
   bossCells=buildBossCells(name);
   bossAlive=bossCells.length;
-  var geo=new THREE.BoxGeometry(bossCell*0.92,bossCell*0.92,4.5);
-  bossMesh=new THREE.InstancedMesh(geo,new THREE.MeshToonMaterial({color:0xffffff}),Math.max(1,bossCells.length));
-  bossMesh.castShadow=true;
+  bossCellValue=Math.max(5,Math.round(5200/Math.max(1,bossAlive)));
+  var geo=beveledBoxGeometry(bossCell*0.98,bossCell*0.98,4.5,bossCell*0.2);
+  bossMesh=new THREE.InstancedMesh(geo,
+    new THREE.MeshToonMaterial({color:0xffffff,vertexColors:true,gradientMap:toonGradient}),Math.max(1,bossCells.length));
+  bossMesh.castShadow=true;bossMesh.frustumCulled=false;
+  bossBackMesh=new THREE.InstancedMesh(
+    new THREE.BoxGeometry(bossCell*1.05,bossCell*1.05,2),
+    new THREE.MeshBasicMaterial({color:0x0a0a0a}),Math.max(1,bossCells.length));
+  bossBackMesh.frustumCulled=false;
+  bossShadow=dropShadow(bossCols*bossCell,bossRows*bossCell,0.3);
+  bossShadow.position.set(2.4,0,-5);
   var m=new THREE.Matrix4(),col=new THREE.Color();
   bossCells.forEach(function(cell,i){
     cell.idx=i;
@@ -575,15 +756,22 @@ function spawnBoss(){
     cell.ly=-cell.gy*bossCell;
     m.makeTranslation(cell.lx,cell.ly,0);
     bossMesh.setMatrixAt(i,m);
-    col.setHSL(0.985,0.85,0.25+0.17*(cell.gy/Math.max(1,bossRows-1)));
+    m.makeTranslation(cell.lx,cell.ly,-1.3);
+    bossBackMesh.setMatrixAt(i,m);
+    col.setHSL(0.985,0.85,0.27+0.16*(cell.gy/Math.max(1,bossRows-1)));
     bossMesh.setColorAt(i,col);
   });
   bossMesh.instanceMatrix.needsUpdate=true;
+  bossBackMesh.instanceMatrix.needsUpdate=true;
   if(bossMesh.instanceColor)bossMesh.instanceColor.needsUpdate=true;
-  bossTopY=TOP-14;
-  bossSpeed=1.75+Math.min(0.9,Math.floor(bossIndex/BOSS_NAMES.length)*0.25);
+  bossTopY=TOP-12;
+  // 高さによらず約52秒でバーに迫る落下速度（2周目以降は少し速く）
+  var initBottom=bossTopY-(bossRows-1)*bossCell;
+  bossSpeed=Math.max(1.35,(initBottom-(BAR_Y+6))/52)+Math.min(0.8,Math.floor(bossIndex/BOSS_NAMES.length)*0.2);
   bossMesh.position.set(0,bossTopY,0);
-  scene.add(bossMesh);
+  bossBackMesh.position.set(0,bossTopY,0);
+  bossShadow.position.y=bossTopY-(bossRows-1)*bossCell/2-2;
+  scene.add(bossShadow);scene.add(bossBackMesh);scene.add(bossMesh);
   bossPhase="boss";
   // アイテム初期化・玉1つから
   effects={};updateFxPills();
@@ -621,28 +809,46 @@ function breakBossCell(cell,ball){
   cell.alive=false;bossAlive--;
   var m=new THREE.Matrix4();m.makeScale(0,0,0);m.setPosition(cell.lx,cell.ly,0);
   bossMesh.setMatrixAt(cell.idx,m);bossMesh.instanceMatrix.needsUpdate=true;
-  price+=30;broken++;
-  if(Math.random()<0.02)dropItem(cell.lx,bossTopY+cell.ly);
+  if(bossBackMesh){bossBackMesh.setMatrixAt(cell.idx,m);bossBackMesh.instanceMatrix.needsUpdate=true;}
+  price+=bossCellValue;broken++;
+}
+function circleRectHit(ball,cx,cy,hw,hh){
+  // 玉の中心と矩形上の最近点との距離で見る円判定
+  var qx=Math.max(cx-hw,Math.min(cx+hw,ball.x));
+  var qy=Math.max(cy-hh,Math.min(cy+hh,ball.y));
+  var dx=ball.x-qx,dy=ball.y-qy,d2=dx*dx+dy*dy;
+  if(d2>BALL_R*BALL_R)return null;
+  if(d2>0.0001){var d=Math.sqrt(d2);return{nx:dx/d,ny:dy/d,pen:BALL_R-d};}
+  var px=hw-Math.abs(ball.x-cx),py=hh-Math.abs(ball.y-cy);
+  if(px<py)return{nx:ball.x>=cx?1:-1,ny:0,pen:px+BALL_R};
+  return{nx:0,ny:ball.y>=cy?1:-1,pen:py+BALL_R};
+}
+function reflectBall(ball,hit){
+  var dot=ball.vx*hit.nx+ball.vy*hit.ny;
+  if(dot<0){ball.vx-=2*dot*hit.nx;ball.vy-=2*dot*hit.ny;}
+  ball.x+=hit.nx*(hit.pen+0.02);ball.y+=hit.ny*(hit.pen+0.02);
 }
 function hitBoss(ball){
   if(bossHitCd>0)return false;
-  var half=bossCell/2+BALL_R*0.8,hit=null;
+  var hit=null,hitInfo=null;
   for(var i=0;i<bossCells.length;i++){
     var cell=bossCells[i];if(!cell.alive)continue;
-    if(Math.abs(ball.x-cell.lx)<half&&Math.abs(ball.y-(bossTopY+cell.ly))<half){hit=cell;break;}
+    var info=circleRectHit(ball,cell.lx,bossTopY+cell.ly,bossCell/2,bossCell/2);
+    if(info){hit=cell;hitInfo=info;break;}
   }
   if(!hit)return false;
   bossHitCd=0.05;combo++;
   var hx=hit.lx,hy=bossTopY+hit.ly,n=0;
   bossCells.forEach(function(cell){
-    if(cell.alive&&Math.abs(cell.gx-hit.gx)<=1&&Math.abs(cell.gy-hit.gy)<=2){breakBossCell(cell,ball);n++;}
+    if(cell.alive&&Math.abs(cell.gx-hit.gx)<=2&&Math.abs(cell.gy-hit.gy)<=3){breakBossCell(cell,ball);n++;}
   });
   burst(hx,hy,RED,16,52);flashFx(hx,hy);ringFx(hx,hy,0xff8a7a);
-  floatText(hx,hy+6,"+"+(n*30),"#ffd23f",18);
+  floatText(hx,hy+6,"+"+(n*bossCellValue),"#ffd23f",18);
+  if(Math.random()<0.10)dropItem(hx,hy); // ボス戦も通常ブロック破壊と同じ10%
   shake=Math.max(shake,0.32);hitstop=Math.max(hitstop,0.03);
   sfxBreak(Math.min(combo,12));popPrice();updateHud();
   if(bossAlive<=0)bossClear();
-  return true;
+  return hitInfo;
 }
 
 // ===== ゲーム進行 =====
@@ -666,6 +872,7 @@ function startGame(){
   ensureAudio();resetGame();
   $("titleScr").classList.add("hidden");
   $("resultScr").classList.add("hidden");
+  $("rankingScr").classList.add("hidden");
   state="ready";
   makeBall(0,BAR_Y+8,0,0,false);
   $("hint").classList.remove("hidden");
@@ -695,6 +902,10 @@ function die(cause){
     $("rPrice").textContent=fmt(price)+"円";
     $("rSub").innerHTML="割った本数 "+broken+"本<br>ベスト株価 "+fmt(best)+"円";
     $("bestBadge").classList.toggle("hidden",!isBest);
+    rankRegistered=false;registeredEntryId=localStorage.getItem("candleBreakoutRankId")||null;
+    $("nameInput").value=localStorage.getItem("candleBreakoutName")||"";
+    $("registerBtn").disabled=false;$("registerBtn").textContent="ランキング登録";
+    $("rankMsg").textContent="";
     $("resultScr").classList.remove("hidden");
   },900);
 }
@@ -783,23 +994,118 @@ function fireEvent(forceKind){
 }
 
 // ===== 入力 =====
-var pointerDown=false;
-function pointerToWorldX(clientX){return (clientX-viewOX)/viewScale;}
+// タッチは相対ドラッグ：指を置いた瞬間にバーは飛ばず、指の移動量だけバーが動く。
+// バーは画面下部の操作エリアより上にあるので、指に隠れない。
+var drag=null;
 canvas.addEventListener("pointerdown",function(e){
-  ensureAudio();pointerDown=true;
-  barTargetX=pointerToWorldX(e.clientX);
-  if(state==="ready")launch();
+  ensureAudio();
+  if(e.pointerType==="mouse"){
+    barTargetX=(e.clientX-viewOX)/viewScale;
+    drag={id:e.pointerId,mouse:true,startX:e.clientX,startY:e.clientY,startBar:barTargetX,t:performance.now(),moved:0};
+    return;
+  }
+  drag={id:e.pointerId,mouse:false,startX:e.clientX,startY:e.clientY,startBar:barTargetX,t:performance.now(),moved:0};
 });
 window.addEventListener("pointermove",function(e){
-  if(pointerDown||e.pointerType==="mouse")barTargetX=pointerToWorldX(e.clientX);
+  if(e.pointerType==="mouse"&&!drag){barTargetX=(e.clientX-viewOX)/viewScale;return;}
+  if(!drag||e.pointerId!==drag.id)return;
+  var dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+  drag.moved=Math.max(drag.moved,Math.hypot(dx,dy));
+  if(drag.mouse)barTargetX=(e.clientX-viewOX)/viewScale;
+  else barTargetX=drag.startBar+dx/viewScale;
 });
-window.addEventListener("pointerup",function(){pointerDown=false;});
+function endDrag(e,cancelled){
+  if(!drag||e.pointerId!==drag.id)return;
+  var wasTap=!cancelled&&performance.now()-drag.t<800&&drag.moved<12;
+  drag=null;
+  // 発射待ち中はドラッグでは発射せず、短いタップを離したときに発射する
+  if(wasTap&&state==="ready")launch();
+}
+window.addEventListener("pointerup",function(e){endDrag(e,false);});
+window.addEventListener("pointercancel",function(e){endDrag(e,true);});
 var keys={};
 window.addEventListener("keydown",function(e){
+  if(e.target&&e.target.tagName==="INPUT")return;
   keys[e.key]=true;
   if(e.key===" "){ensureAudio();if(state==="ready")launch();e.preventDefault();}
 });
 window.addEventListener("keyup",function(e){keys[e.key]=false;});
+// ===== ランキング（脳汁トレードと同方式：restful-api.dev公開オブジェクト）=====
+var RANKING_URL="https://api.restful-api.dev/objects/ff808181a2289a8e01a2d72f39920ced";
+var rankRegistered=false,registeredEntryId=localStorage.getItem("candleBreakoutRankId")||null;
+function sanitizeEntries(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(function(e){return e&&typeof e.name==="string";}).map(function(e){
+    return{id:String(e.id||""),name:e.name.replace(/[\u0000-\u001f<>]/g,"").slice(0,12)||"名無し",
+      price:Math.max(0,Math.min(10000000,Math.round(+e.price||0))),
+      broken:Math.max(0,Math.min(100000,Math.round(+e.broken||0))),
+      date:+e.date||0};
+  }).sort(function(a,b){return b.price-a.price||a.date-b.date;});
+}
+function fetchRanking(){
+  return fetch(RANKING_URL).then(function(r){
+    if(!r.ok)throw new Error("ranking fetch "+r.status);return r.json();
+  }).then(function(j){return sanitizeEntries(j&&j.data&&j.data.entries);});
+}
+function renderRanking(entries){
+  var list=$("rankList");list.innerHTML="";
+  if(!entries.length){
+    list.innerHTML='<div class="rankEmpty">まだ登録がないよ</div>';
+  }else{
+    entries.slice(0,20).forEach(function(e,i){
+      var row=document.createElement("div");
+      row.className="rankRow"+(registeredEntryId&&e.id===registeredEntryId?" me":"");
+      var no=document.createElement("span");no.className="rankNo";no.textContent=(i+1)+"位";
+      var nm=document.createElement("span");nm.className="rankName";nm.textContent=e.name;
+      var pr=document.createElement("span");pr.textContent=fmt(e.price)+"円";
+      row.appendChild(no);row.appendChild(nm);row.appendChild(pr);list.appendChild(row);
+    });
+  }
+  var ownIdx=registeredEntryId?entries.findIndex(function(e){return e.id===registeredEntryId;}):-1;
+  $("rankOwn").textContent=ownIdx>=0?("自分の順位："+(ownIdx+1)+"位（"+fmt(entries[ownIdx].price)+"円）"):"";
+}
+function openRanking(){
+  $("rankingScr").classList.remove("hidden");
+  $("rankList").innerHTML='<div class="rankEmpty">読み込み中…</div>';
+  $("rankOwn").textContent="";
+  fetchRanking().then(renderRanking).catch(function(){
+    $("rankList").innerHTML='<div class="rankEmpty">ランキングを読み込めなかったよ</div>';
+  });
+}
+function registerRanking(){
+  if(rankRegistered)return;
+  var name=$("nameInput").value.trim().replace(/[\u0000-\u001f<>]/g,"").slice(0,12);
+  if(!name){$("rankMsg").textContent="名前を入れてね";return;}
+  var btn=$("registerBtn");btn.disabled=true;btn.textContent="登録中…";
+  $("rankMsg").textContent="";
+  var entry={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+    name:name,price:Math.max(0,Math.min(10000000,Math.round(price))),
+    broken:Math.max(0,Math.min(100000,broken)),date:Date.now()};
+  fetchRanking().then(function(entries){
+    entries.push(entry);entries=sanitizeEntries(entries);
+    var rank=entries.findIndex(function(e){return e.id===entry.id;})+1;
+    return fetch(RANKING_URL,{method:"PUT",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:"candle-breakout-ranking-v1",
+        data:{game:"candle-breakout",entries:entries.slice(0,200)}})})
+      .then(function(r){if(!r.ok)throw new Error("ranking put "+r.status);return{entries:entries,rank:rank};});
+  }).then(function(res){
+    rankRegistered=true;registeredEntryId=entry.id;
+    localStorage.setItem("candleBreakoutName",name);
+    localStorage.setItem("candleBreakoutRankId",entry.id);
+    btn.textContent="登録済み";
+    $("rankMsg").textContent="登録したよ！ "+res.rank+"位";
+    renderRanking(res.entries);
+    $("rankingScr").classList.remove("hidden");
+  }).catch(function(){
+    btn.disabled=false;btn.textContent="ランキング登録";
+    $("rankMsg").textContent="登録に失敗したよ。もう一回押してみて";
+  });
+}
+$("registerBtn").addEventListener("click",registerRanking);
+$("homeRankBtn").addEventListener("click",openRanking);
+$("resultRankBtn").addEventListener("click",openRanking);
+$("rankCloseBtn").addEventListener("click",function(){$("rankingScr").classList.add("hidden");});
+
 $("startBtn").addEventListener("click",startGame);
 $("retryBtn").addEventListener("click",startGame);
 $("shareBtn").addEventListener("click",function(){
@@ -867,7 +1173,12 @@ function frame(now){
   barTargetX=Math.max(-WALL+barW/2,Math.min(WALL-barW/2,barTargetX));
   barX+=(barTargetX-barX)*Math.min(1,dt*22);
   barGroup.position.x=barX;
-  barMesh.scale.x=barW;
+  var barScale=barW/BAR_BASE_W;
+  barMesh.userData.body.scale.x=barScale;
+  if(barMesh.userData.back)barMesh.userData.back.scale.x=barScale;
+  if(barMesh.userData.shadow)barMesh.userData.shadow.scale.x=barScale;
+  if(barMesh.userData.highlight){barMesh.userData.highlight.scale.x=barScale;
+    barMesh.userData.highlight.position.x=-barW*0.22;}
   barLabel.scale.x=Math.min(20,barW*0.8);
   // デッドライン点滅（危険な列があるとき）
   var danger=columns.some(function(arr){return arr.length&&arr[arr.length-1].row>=12;});
@@ -906,6 +1217,8 @@ function frame(now){
     if(bossHitCd>0)bossHitCd-=dt;
     bossTopY-=bossSpeed*dt;
     if(bossMesh)bossMesh.position.y=bossTopY;
+    if(bossBackMesh)bossBackMesh.position.y=bossTopY;
+    if(bossShadow)bossShadow.position.y=bossTopY-(bossRows-1)*bossCell/2-2;
     if(bossBottomY()<=BAR_Y+6)die("boss");
   }
   // 玉
@@ -929,26 +1242,22 @@ function frame(now){
           b.y=BAR_Y+BAR_H/2+BALL_R;
           combo=0;sfxBar();burst(b.x,BAR_Y+4,RED,6,26);updateHud();
         }
-        // ブロック
+        // ブロック（円判定：中心と矩形上の最近点との距離）
         for(var bi=0;bi<blocks.length;bi++){
           var blk=blocks[bi];
           if(blk.hp<=0)continue;
           var bx=blk.x||colX(blk.col),by=blk.mesh.position.y;
-          var dx=b.x-bx,dy=b.y-by;
-          if(Math.abs(dx)<BLOCK_W/2+BALL_R&&Math.abs(dy)<BLOCK_H/2+BALL_R){
+          var bHit=circleRectHit(b,bx,by,BLOCK_W/2,BLOCK_H/2);
+          if(bHit){
             hitBlock(blk,b);
-            if(!hasFx("nariyuki")){
-              var penX=BLOCK_W/2+BALL_R-Math.abs(dx),penY=BLOCK_H/2+BALL_R-Math.abs(dy);
-              if(penX<penY){b.vx=dx>0?Math.abs(b.vx):-Math.abs(b.vx);b.x+=dx>0?penX:-penX;}
-              else{b.vy=dy>0?Math.abs(b.vy):-Math.abs(b.vy);b.y+=dy>0?penY:-penY;}
-            }
+            if(!hasFx("nariyuki"))reflectBall(b,bHit);
             break;
           }
         }
         // ボス
-        if(bossPhase==="boss"&&hitBoss(b)&&!hasFx("nariyuki")){
-          b.vy=b.y<bossBottomY()+bossCell? -Math.abs(b.vy):Math.abs(b.vy);
-          if(b.vy===0)b.vy=-ballSpeed()*0.7;
+        if(bossPhase==="boss"){
+          var bossHit=hitBoss(b);
+          if(bossHit&&!hasFx("nariyuki"))reflectBall(b,bossHit);
         }
         blocks=allBlocks();
       }
@@ -962,14 +1271,20 @@ function frame(now){
   // 玉の見た目・軌跡
   balls.forEach(function(b){
     b.mesh.position.set(b.x,b.y,2);
-    b.mesh.rotation.z=Math.atan2(b.vy,b.vx)-Math.PI/2;
+    b.mesh.rotation.z=(Math.abs(b.vx)+Math.abs(b.vy)>1)?Math.atan2(b.vy,b.vx)-Math.PI/2:0;
     var rising=b.vy>=0;
     b.body.material.color.setHex(rising?RED:BLUE);
-    b.hist.unshift([b.x,b.y]);if(b.hist.length>8)b.hist.pop();
+    if(b.wickBody)b.wickBody.material.color.setHex(rising?RED:BLUE);
+    b.hist.unshift([b.x,b.y]);if(b.hist.length>b.trailN)b.hist.pop();
     var pos=b.trail.geometry.attributes.position;
-    for(var i=0;i<8;i++){
+    for(var i=0;i<b.trailN;i++){
       var p=b.hist[Math.min(i,b.hist.length-1)]||[b.x,b.y];
-      pos.setXYZ(i,p[0],p[1],1);
+      var q=b.hist[Math.min(i+1,b.hist.length-1)]||p;
+      var dx=p[0]-q[0],dy=p[1]-q[1],len=Math.hypot(dx,dy)||1;
+      var halfW=1.9*(1-i/(b.trailN-1))+0.15; // 先細り
+      var nx=-dy/len*halfW,ny=dx/len*halfW;
+      pos.setXYZ(i*2,p[0]+nx,p[1]+ny,1);
+      pos.setXYZ(i*2+1,p[0]-nx,p[1]-ny,1);
     }
     pos.needsUpdate=true;
     b.trail.material.color.setHex(rising?RED:BLUE);
@@ -1011,8 +1326,8 @@ function frame(now){
   if(shake>0){
     shake=Math.max(0,shake-dt*2.2);
     camera.position.x=(Math.random()-0.5)*shake*4;
-    camera.position.y=H/2+(Math.random()-0.5)*shake*4;
-  }else{camera.position.x=0;camera.position.y=H/2;}
+    camera.position.y=(camera.userData.centerY||H/2)+(Math.random()-0.5)*shake*4;
+  }else{camera.position.x=0;camera.position.y=camera.userData.centerY||H/2;}
   // デモ自動操作
   if(DEMO&&(state==="ready"||state==="play")){
     var main=balls.filter(function(b){return !b.event;})[0];
@@ -1037,6 +1352,16 @@ window.__candleBreakout={
   get bossPhase(){return bossPhase;},get bossName(){return BOSS_NAMES[bossIndex%BOSS_NAMES.length];},
   get bossAlive(){return bossAlive;},get bossBottomY(){return bossPhase==="boss"?Math.round(bossBottomY()*10)/10:null;},
   get bossTimer(){return Math.round(bossTimer*10)/10;},
+  get barX(){return Math.round(barX*10)/10;},get barTargetX(){return Math.round(barTargetX*10)/10;},
+  get bossCell(){return bossCell;},get bossCols(){return bossCols;},get bossRows(){return bossRows;},
+  rankingUrl:RANKING_URL,
+  spawnResistant:function(col){
+    col=col==null?3:col;
+    var b={col:col,mesh:makeBlockMesh(true),x:colX(col),hp:3,resistant:true,falling:false,row:4,hitCd:0,animT:1};
+    b.mesh.position.set(b.x,blockTargetY(b),0);scene.add(b.mesh);columns[col].push(b);window.__lastResistant=b;return true;},
+  hitBlockAt:function(i){var b=allBlocks()[i||0];if(b){b.hitCd=0;hitBlock(b,{x:b.x||colX(b.col),y:b.mesh.position.y});return b.hp;}return null;},
+  hitResistant:function(){var b=(window.__lastResistant&&window.__lastResistant.hp>0)?window.__lastResistant:allBlocks().filter(function(x){return x.resistant;})[0];
+    if(b){b.hitCd=0;hitBlock(b,{x:b.x||colX(b.col),y:b.mesh.position.y});return b.hp;}return null;},
   startWarning:startWarning,
   setBossTimer:function(s){bossTimer=s;},
   setBossIndex:function(i){bossIndex=i;},
@@ -1044,6 +1369,8 @@ window.__candleBreakout={
   hitBossAt:function(x,y){bossHitCd=0;return hitBoss({x:x,y:y});},
   forceStackDeath:function(){for(var i=0;i<18;i++){spawnBlock(0,true);
     falling.slice().forEach(function(f){falling=falling.filter(function(o){return o!==f;});f.y=TOP_SLOT_Y;f.mesh.position.y=TOP_SLOT_Y;landBlock(f);});
+    columns.forEach(function(arr){arr.forEach(function(b){b.mesh.position.y=blockTargetY(b);});});
+    checkStackDeath();
     if(state==="over")break;}},
   dropBall:function(){balls.forEach(function(b){if(!b.event){b.y=-10;b.vy=-50;}});}
 };

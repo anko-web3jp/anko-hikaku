@@ -551,9 +551,10 @@ function landBlock(f){
 }
 function blockTargetY(b){return TOP_SLOT_Y-b.row*ROW_H;}
 function checkStackDeath(){
+  if(state!=="play"&&state!=="ready")return;
   for(var c=0;c<COLS;c++){
-    var arr=columns[c];
-    if(arr.length&&arr[arr.length-1].mesh.position.y<=DEATH_Y){die("stack");return;}
+    var arr=columns[c],y=arr.length?arr[arr.length-1].mesh.position.y:NaN;
+    if(isFinite(y)&&y<=DEATH_Y){die("stack");return;}
   }
 }
 
@@ -622,11 +623,13 @@ function applyItem(def){
   setTimeout(function(){el.className="";},1350);
   sfxItem(def.bad);
   if(def.id==="bunkatsu"){
-    var src=balls.filter(function(b){return !b.event&&!b.dead;});
+    // 本玉が無く雇用統計の玉だけ残っている間も分割できるよう、生きている玉を対象にする
+    var src=balls.filter(function(b){return !b.dead;})
+      .sort(function(a,b){return (a.event?1:0)-(b.event?1:0);});
     src.slice(0,3).forEach(function(b){
       [-32,32].forEach(function(da){
         var ang=Math.atan2(b.vx,b.vy)*180/Math.PI+da;
-        var nb=makeBall(b.x,b.y,0,0,false);setBallDir(nb,ang);
+        var nb=makeBall(b.x,b.y,0,0,b.event);setBallDir(nb,ang);
         if(b.vy<0)nb.vy=-Math.abs(nb.vy);
       });
     });
@@ -904,8 +907,7 @@ function die(cause){
 function loseBall(){
   lives--;combo=0;updateHud();
   if(lives<=0){die("ball");return;}
-  // イベント玉は片付けて、再発射待ちへ（ブロック・株価はそのまま）
-  balls.slice().forEach(function(b){if(b.event)removeBall(b);});
+  // ここに来るのは画面上の玉が全部無くなったときだけ。再発射待ちへ（ブロック・株価はそのまま）
   balls=balls.filter(function(b){return !b.dead;});
   state="ready";
   makeBall(barX,BAR_Y+8,0,0,false);
@@ -1216,8 +1218,15 @@ function frame(now){
     var blocks=allBlocks();
     balls.slice().forEach(function(b){
       if(b.dead)return;
+      // 座標・速度が壊れた玉は見えないまま残さず片付ける
+      if(!isFinite(b.x)||!isFinite(b.y)||!isFinite(b.vx)||!isFinite(b.vy)){
+        removeBall(b);
+        if(state==="play"&&!balls.some(function(o){return !o.dead;}))loseBall();
+        return;
+      }
       // 速度を現在速度に正規化（レバレッジ反映）
-      var sp=Math.hypot(b.vx,b.vy)||1,target=ballSpeed();
+      var sp=Math.hypot(b.vx,b.vy),target=ballSpeed();
+      if(sp<0.001){setBallDir(b,0);sp=target;}
       b.vx*=target/sp;b.vy*=target/sp;
       var steps=4;
       for(var s=0;s<steps;s++){
@@ -1253,7 +1262,9 @@ function frame(now){
       }
       if(b.y<-6){
         removeBall(b);
-        if(!b.event&&state==="play"&&!balls.some(function(o){return !o.event&&!o.dead;}))loseBall();
+        // 雇用統計の玉も含め、画面上の玉が全部無くなって初めて残機が減る。
+        // イベント玉が1個でも残っている間は死なない（落としたイベント玉自体はノーコスト）。
+        if(state==="play"&&!balls.some(function(o){return !o.dead;}))loseBall();
       }
     });
     balls=balls.filter(function(b){return !b.dead;});
@@ -1332,6 +1343,10 @@ requestAnimationFrame(frame);
 window.__candleBreakout={
   get state(){return state;},get price(){return price;},get elapsed(){return elapsed;},
   get broken(){return broken;},get balls(){return balls.length;},get lives(){return lives;},
+  get deathCause(){return deathCause;},
+  get ballInfo(){return balls.map(function(b){return{event:b.event,dead:b.dead,
+    x:Math.round(b.x*10)/10,y:Math.round(b.y*10)/10};});},
+  setLives:function(n){lives=n;updateHud();},
   get columns(){return columns.map(function(a){return a.length;});},
   get blockYs(){return columns.map(function(a){return a.map(function(b){return Math.round(b.mesh.position.y*10)/10;});});},
   get fallingYs(){return falling.map(function(f){return {col:f.col,y:Math.round(f.y*10)/10};});},
@@ -1362,7 +1377,9 @@ window.__candleBreakout={
     columns.forEach(function(arr){arr.forEach(function(b){b.mesh.position.y=blockTargetY(b);});});
     checkStackDeath();
     if(state==="over")break;}},
-  dropBall:function(){balls.forEach(function(b){if(!b.event){b.y=-10;b.vy=-50;}});}
+  dropBall:function(){balls.forEach(function(b){if(!b.event){b.y=-10;b.vy=-50;}});},
+  dropAllBalls:function(){balls.forEach(function(b){b.y=-10;b.vy=-50;});},
+  breakOneBall:function(){if(balls[0])balls[0].x=NaN;}
 };
 if(DEMO)startGame();
 })();

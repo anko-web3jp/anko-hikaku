@@ -99,7 +99,7 @@
 <div id="credit">BGM: 魔王魂「シャイニングスター」</div>
 <div class="overlay" id="titleScr">
   <h1 class="title">ローソク足<br>ブロック崩し</h1>
-  <div class="subtitle">陰線が降ってきて積み上がる！<br>バーまで届いたら即死亡、玉を落とすと残機−1。<br>株価0円から、割って割って上げろ！</div>
+  <div class="subtitle">陰線が降ってきて、押し出されて積み上がる！<br>バーまで届いたら即死亡、玉を落とすと残機−1。<br>株価0円から、割って割って上げろ！</div>
   <button class="bigBtn" id="startBtn">スタート</button>
   <div class="subtitle" id="bestLine" style="font-size:13px"></div>
   <div class="subtitle" style="font-size:11px;opacity:.85">BGM: 魔王魂「シャイニングスター」</div>
@@ -284,9 +284,9 @@ function blockLabelTexture(resistant){
   var c=document.createElement("canvas");c.width=256;c.height=128;
   var g=c.getContext("2d");
   g.textAlign="center";g.textBaseline="middle";
-  g.font="900 "+(resistant?76:104)+"px sans-serif";
+  g.font="900 76px sans-serif";
   g.lineWidth=14;g.strokeStyle="#111";g.lineJoin="round";
-  var label=resistant?"抵抗線":"陰線";
+  var label="抵抗線";
   g.strokeText(label,128,68);
   g.fillStyle="#fff";g.fillText(label,128,68);
   blockLabelTex[key]=new THREE.CanvasTexture(c);
@@ -295,8 +295,10 @@ function blockLabelTexture(resistant){
 function makeBlockMesh(resistant){
   var g=new THREE.Group();
   var body=outlined(blockGeo,resistant?DBLUE:BLUE,1.06);g.add(body);
-  var label=new THREE.Sprite(new THREE.SpriteMaterial({map:blockLabelTexture(resistant),transparent:true,depthTest:false}));
-  label.scale.set(12,6,1);label.position.set(0,0,4.2);g.add(label);
+  if(resistant){
+    var label=new THREE.Sprite(new THREE.SpriteMaterial({map:blockLabelTexture(true),transparent:true,depthTest:false}));
+    label.scale.set(12,6,1);label.position.set(0,0,4.2);g.add(label);
+  }
   var wick=new THREE.Mesh(wickGeo,toon(resistant?0x0f2456:0x1b4f9e));
   wick.position.z=-1;g.add(wick);
   if(resistant){
@@ -333,11 +335,12 @@ function spawnBlock(forceCol){
   var resistant=Math.random()<(elapsed>60?0.18:0.12);
   var mesh=makeBlockMesh(resistant);
   mesh.position.set(colX(col),TOP+8,0);scene.add(mesh);
+  // 押し出し：新規は最上段（奥）に入り、既存ブロック全体（この列）が1段バー側へ徐々に進む
+  columns[col].forEach(function(b){b.row++;});
   falling.push({col:col,mesh:mesh,x:colX(col),y:TOP+8,hp:resistant?3:1,resistant:resistant,falling:true,hitCd:0});
 }
 function landBlock(f){
   var colArr=columns[f.col];
-  colArr.forEach(function(b){b.row++;});
   f.row=0;f.falling=false;
   colArr.unshift(f);
   f.targetY=TOP_SLOT_Y;
@@ -348,7 +351,7 @@ function blockTargetY(b){return TOP_SLOT_Y-b.row*ROW_H;}
 function checkStackDeath(){
   for(var c=0;c<COLS;c++){
     var arr=columns[c];
-    if(arr.length&&blockTargetY(arr[arr.length-1])<=DEATH_Y){die("stack");return;}
+    if(arr.length&&arr[arr.length-1].mesh.position.y<=DEATH_Y){die("stack");return;}
   }
 }
 
@@ -422,20 +425,8 @@ function applyItem(def){
   updateFxPills();
 }
 function updateFxPills(){
-  var box=$("effects");box.innerHTML="";
-  ITEM_DEFS.forEach(function(def){
-    if(hasFx(def.id)){
-      var d=document.createElement("div");
-      d.className="fxPill"+(def.bad?" bad":"");
-      d.textContent=def.name+" "+Math.ceil(effects[def.id])+"秒";
-      box.appendChild(d);
-    }
-  });
-  if(hasFx("eventBar")){
-    var d2=document.createElement("div");d2.className="fxPill";
-    d2.textContent=(effects.eventBarKind==="up"?"バー極小 ":"バー伸長 ")+Math.ceil(effects.eventBar)+"秒";
-    box.appendChild(d2);
-  }
+  // アイテム効果時間の表示は出さない（邪魔なため）。効果自体は8秒維持
+  $("effects").innerHTML="";
 }
 
 // ===== エフェクト =====
@@ -557,11 +548,13 @@ function breakBlock(b){
   scene.remove(b.mesh);
   if(b.falling){
     falling=falling.filter(function(f){return f!==b;});
+    // 進入中に割ったら押し出しを戻す（最上段が空いたまま圧力だけ残らないように）
+    columns[b.col].forEach(function(o){if(o.row>0)o.row--;});
   }else{
     var arr=columns[b.col],idx=arr.indexOf(b);
     if(idx>=0){arr.splice(idx,1);arr.forEach(function(o){if(o.row>b.row)o.row--;});}
   }
-  if(Math.random()<0.5)dropItem(b.x||colX(b.col),b.mesh.position.y);
+  if(Math.random()<0.25)dropItem(b.x||colX(b.col),b.mesh.position.y);
   updateHud();
 }
 function hitBlock(b,ball){
@@ -651,7 +644,7 @@ function frame(now){
     spawnTimer-=dt;
     if(spawnTimer<=0){
       spawnBlock();
-      spawnTimer=Math.max(0.5,1.9-elapsed*0.018);
+      spawnTimer=Math.max(0.42,1.65-elapsed*0.02);
     }
     eventTimer-=dt;
     if(eventTimer<=0){eventTimer=45;fireEvent();}
@@ -662,7 +655,7 @@ function frame(now){
       effects[k]-=dt;
       if(effects[k]<=0){delete effects[k];fxChanged=true;}
     });
-    if(fxChanged||Math.floor(elapsed*2)!==Math.floor((elapsed-dt)*2))updateFxPills();
+    if(fxChanged)updateFxPills();
     updateHud();
   }
   // バー移動
@@ -685,18 +678,19 @@ function frame(now){
   // 落下ブロック
   if(playing||state==="ready"){
     falling.slice().forEach(function(f){
-      f.y-=52*dt;
+      f.y-=34*dt;
       var slotY=TOP_SLOT_Y;
       if(f.y<=slotY){f.y=slotY;falling=falling.filter(function(o){return o!==f;});landBlock(f);}
       f.mesh.position.set(f.x,f.y,0);
     });
     columns.forEach(function(arr){arr.forEach(function(b){
       var ty=blockTargetY(b);
-      b.mesh.position.y+=(ty-b.mesh.position.y)*Math.min(1,dt*10);
+      b.mesh.position.y+=(ty-b.mesh.position.y)*Math.min(1,dt*3.2);
       b.mesh.position.x=colX(b.col);b.x=colX(b.col);
       if(b.hitCd>0)b.hitCd-=dt;
     });});
     falling.forEach(function(f){if(f.hitCd>0)f.hitCd-=dt;});
+    if(state==="play"||state==="ready")checkStackDeath();
   }
   // 玉
   if(playing){

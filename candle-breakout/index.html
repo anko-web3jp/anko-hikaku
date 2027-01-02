@@ -358,6 +358,7 @@ function spawnBlock(forceCol,forceNow){
 function landBlock(f){
   var colArr=columns[f.col];
   f.row=0;f.falling=false;f.y=TOP_SLOT_Y;f.mesh.position.y=TOP_SLOT_Y;
+  f.animT=1;f.animFromY=TOP_SLOT_Y;f.animToY=TOP_SLOT_Y;
   colArr.unshift(f);
   f.targetY=TOP_SLOT_Y;
   beep(140,0.07,"triangle",0.08,90);
@@ -571,13 +572,17 @@ function breakBlock(b){
   scene.remove(b.mesh);
   if(b.falling){
     falling=falling.filter(function(f){return f!==b;});
-    // 進入中に割ったら押し出しを戻す（最上段が空いたまま圧力だけ残らないように）
-    columns[b.col].forEach(function(o){if(o.row>0){o.row--;startBlockAnim(o,0.45);}});
+    // 壊しても押し戻さない。その場（最上段）が空くだけで、既存ブロックは前に進んだまま
+    var pi=pendingCols.indexOf(b.col);
+    if(pi>=0&&(state==="ready"||state==="play")){
+      pendingCols.splice(pi,1);spawnBlock(b.col);
+    }
   }else{
+    // 壊しても列は戻らない・詰め直さない。その場が空くだけ
     var arr=columns[b.col],idx=arr.indexOf(b);
-    if(idx>=0){arr.splice(idx,1);arr.forEach(function(o){if(o.row>b.row){o.row--;startBlockAnim(o,0.45);}});}
+    if(idx>=0)arr.splice(idx,1);
   }
-  if(Math.random()<0.25)dropItem(b.x||colX(b.col),b.mesh.position.y);
+  if(Math.random()<0.10)dropItem(b.x||colX(b.col),b.mesh.position.y);
   updateHud();
 }
 function hitBlock(b,ball){
@@ -667,7 +672,7 @@ function frame(now){
     spawnTimer-=dt;
     if(spawnTimer<=0){
       spawnBlock();
-      spawnTimer=Math.max(0.42,1.65-elapsed*0.02);
+      spawnTimer=Math.max(0.30,1.20-elapsed*0.018);
     }
     eventTimer-=dt;
     if(eventTimer<=0){eventTimer=45;fireEvent();}
@@ -691,7 +696,7 @@ function frame(now){
   barMesh.scale.x=barW;
   barLabel.scale.x=Math.min(20,barW*0.8);
   // デッドライン点滅（危険な列があるとき）
-  var danger=columns.some(function(arr){return arr.length>=12;});
+  var danger=columns.some(function(arr){return arr.length&&arr[arr.length-1].row>=12;});
   var dl=scene.getObjectByName("deadline");
   if(dl)dl.material.opacity=danger?(0.45+0.5*Math.abs(Math.sin(now/140))):0.55;
 

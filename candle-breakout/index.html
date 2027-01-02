@@ -30,7 +30,8 @@
   .up{color:#e02424}
   @keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-2deg)}100%{transform:scale(1)}}
   .pop{animation:pop .28s ease-out}
-  #timeCard{text-align:right}
+  #livesCard{text-align:right}
+  #lives{color:#e02424;letter-spacing:.12em}
   #subHud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:8px;right:8px;z-index:5;
     pointer-events:none;display:flex;justify-content:center;align-items:center}
   #combo{background:rgba(10,18,36,.85);color:#ffd23f;border:2px solid #111;border-radius:999px;
@@ -85,8 +86,8 @@
 <body>
 <canvas id="game"></canvas>
 <div id="hud">
-  <div class="card" id="priceCard"><div class="label">株価</div><div class="value"><span id="price">10,000</span><span style="font-size:13px"> 円</span></div></div>
-  <div class="card" id="timeCard"><div class="label">タイム</div><div class="value" id="time">0:00</div></div>
+  <div class="card" id="priceCard"><div class="label">株価</div><div class="value"><span id="price">0</span><span style="font-size:13px"> 円</span></div></div>
+  <div class="card" id="livesCard"><div class="label">残機</div><div class="value" id="lives">●●●</div></div>
 </div>
 <div id="subHud"><div id="combo">0 COMBO!</div></div>
 <div id="effects"></div>
@@ -98,7 +99,7 @@
 <div id="credit">BGM: 魔王魂「シャイニングスター」</div>
 <div class="overlay" id="titleScr">
   <h1 class="title">ローソク足<br>ブロック崩し</h1>
-  <div class="subtitle">陰線が降ってきて積み上がる！<br>バーまで届いたら死亡、玉を落としても死亡。<br>割って割って、株価を上げろ！</div>
+  <div class="subtitle">陰線が降ってきて積み上がる！<br>バーまで届いたら即死亡、玉を落とすと残機−1。<br>株価0円から、割って割って上げろ！</div>
   <button class="bigBtn" id="startBtn">スタート</button>
   <div class="subtitle" id="bestLine" style="font-size:13px"></div>
   <div class="subtitle" style="font-size:11px;opacity:.85">BGM: 魔王魂「シャイニングスター」</div>
@@ -108,7 +109,7 @@
   <div class="resultCard">
     <div id="bestBadge" class="hidden">ベスト更新！</div>
     <div class="rLabel">最終株価</div>
-    <div class="rPrice" id="rPrice">10,000円</div>
+    <div class="rPrice" id="rPrice">0円</div>
     <div class="rSub" id="rSub"></div>
   </div>
   <button class="bigBtn shareBtn" id="shareBtn">Xでシェア</button>
@@ -145,7 +146,6 @@ var DEMO=params.has("demo");
 function colX(c){return -42+c*12;}
 function $(id){return document.getElementById(id);}
 function fmt(n){return Math.round(n).toLocaleString("ja-JP");}
-function fmtTime(s){var m=Math.floor(s/60),ss=Math.floor(s%60);return m+":"+(ss<10?"0":"")+ss;}
 
 // ===== Three.js セットアップ =====
 var canvas=$("game");
@@ -229,7 +229,7 @@ barGroup.position.set(0,BAR_Y,0);
 
 // ===== 状態 =====
 var state="title"; // title / ready / play / over
-var price=10000,best=parseInt(localStorage.getItem("candleBreakoutBest")||"0",10)||0;
+var price=0,lives=3,best=parseInt(localStorage.getItem("candleBreakoutBestV2")||"0",10)||0;
 var elapsed=0,broken=0,combo=0,spawnTimer=0,eventTimer=45,shake=0,hitstop=0,deathCause="";
 var barX=0,barTargetX=0,barW=BAR_BASE_W;
 var columns=[],falling=[],balls=[],items=[],particles=[],rings=[],flashes=[];
@@ -277,9 +277,26 @@ $("muteBtn").addEventListener("click",function(e){
 var blockGeo=new THREE.BoxGeometry(BLOCK_W,BLOCK_H,6);
 var wickGeo=new THREE.BoxGeometry(1.1,BLOCK_H+3.4,1.2);
 var stripeGeo=new THREE.BoxGeometry(BLOCK_W+0.3,1.6,6.3);
+var blockLabelTex={};
+function blockLabelTexture(resistant){
+  var key=resistant?"resistant":"normal";
+  if(blockLabelTex[key])return blockLabelTex[key];
+  var c=document.createElement("canvas");c.width=256;c.height=128;
+  var g=c.getContext("2d");
+  g.textAlign="center";g.textBaseline="middle";
+  g.font="900 "+(resistant?76:104)+"px sans-serif";
+  g.lineWidth=14;g.strokeStyle="#111";g.lineJoin="round";
+  var label=resistant?"抵抗線":"陰線";
+  g.strokeText(label,128,68);
+  g.fillStyle="#fff";g.fillText(label,128,68);
+  blockLabelTex[key]=new THREE.CanvasTexture(c);
+  return blockLabelTex[key];
+}
 function makeBlockMesh(resistant){
   var g=new THREE.Group();
   var body=outlined(blockGeo,resistant?DBLUE:BLUE,1.06);g.add(body);
+  var label=new THREE.Sprite(new THREE.SpriteMaterial({map:blockLabelTexture(resistant),transparent:true,depthTest:false}));
+  label.scale.set(12,6,1);label.position.set(0,0,4.2);g.add(label);
   var wick=new THREE.Mesh(wickGeo,toon(resistant?0x0f2456:0x1b4f9e));
   wick.position.z=-1;g.add(wick);
   if(resistant){
@@ -465,7 +482,7 @@ function resetGame(){
   flashes.forEach(function(f){scene.remove(f.mesh);});
   columns=[];for(var c=0;c<COLS;c++)columns.push([]);
   falling=[];balls=[];items=[];particles=[];rings=[];flashes=[];
-  price=10000;elapsed=0;broken=0;combo=0;spawnTimer=0.6;eventTimer=45;shake=0;hitstop=0;
+  price=0;lives=3;elapsed=0;broken=0;combo=0;spawnTimer=0.6;eventTimer=45;shake=0;hitstop=0;
   effects={};barX=0;barTargetX=0;
   updateHud();updateFxPills();
 }
@@ -492,19 +509,31 @@ function die(cause){
   shake=1.4;sfxDeath();bgm.pause();
   burst(barX,BAR_Y+6,RED,50,80);ringFx(barX,BAR_Y+6,RED);
   var isBest=price>best;
-  if(isBest){best=Math.round(price);localStorage.setItem("candleBreakoutBest",String(best));}
+  if(isBest){best=Math.round(price);localStorage.setItem("candleBreakoutBestV2",String(best));}
   updateBestLine();
   setTimeout(function(){
     $("resultTitle").textContent=cause==="stack"?"積み上がった！":"落とした…！";
     $("rPrice").textContent=fmt(price)+"円";
-    $("rSub").innerHTML="タイム "+fmtTime(elapsed)+"　割った本数 "+broken+"本<br>ベスト株価 "+fmt(best)+"円";
+    $("rSub").innerHTML="割った本数 "+broken+"本<br>ベスト株価 "+fmt(best)+"円";
     $("bestBadge").classList.toggle("hidden",!isBest);
     $("resultScr").classList.remove("hidden");
   },900);
 }
+function loseBall(){
+  lives--;combo=0;updateHud();
+  if(lives<=0){die("ball");return;}
+  // イベント玉は片付けて、再発射待ちへ（ブロック・株価はそのまま）
+  balls.slice().forEach(function(b){if(b.event)removeBall(b);});
+  balls=balls.filter(function(b){return !b.dead;});
+  state="ready";
+  makeBall(barX,BAR_Y+8,0,0,false);
+  $("hint").classList.remove("hidden");
+  banner("残機 "+lives+"！","#ffd23f");
+  beep(440,0.25,"sawtooth",0.13,180);
+}
 function updateHud(){
   $("price").textContent=fmt(price);
-  $("time").textContent=fmtTime(elapsed);
+  $("lives").textContent="●".repeat(Math.max(0,lives))+"○".repeat(Math.max(0,3-lives));
   var c=$("combo");
   c.textContent=combo+" COMBO!";
   c.style.opacity=combo>=3?1:0;
@@ -589,7 +618,7 @@ window.addEventListener("keyup",function(e){keys[e.key]=false;});
 $("startBtn").addEventListener("click",startGame);
 $("retryBtn").addEventListener("click",startGame);
 $("shareBtn").addEventListener("click",function(){
-  var text="【ローソク足ブロック崩し】最終株価 "+fmt(price)+"円／"+fmtTime(elapsed)+"生存／"+broken+"本割った！";
+  var text="【ローソク足ブロック崩し】最終株価 "+fmt(price)+"円／"+broken+"本割った！";
   fetch("share/share.json").then(function(r){return r.json();}).catch(function(){return{};}).then(function(j){
     var url=(j&&j.quotePostUrl)?j.quotePostUrl:GAME_URL;
     window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text+"\n"+url),"_blank");
@@ -651,7 +680,7 @@ function frame(now){
   if(dl)dl.material.opacity=danger?(0.45+0.5*Math.abs(Math.sin(now/140))):0.55;
 
   if(state==="ready"){
-    balls.forEach(function(b){b.x=barX;b.y=BAR_Y+8;});
+    balls.forEach(function(b){if(!b.event){b.x=barX;b.y=BAR_Y+8;}});
   }
   // 落下ブロック
   if(playing||state==="ready"){
@@ -710,7 +739,7 @@ function frame(now){
       }
       if(b.y<-6){
         removeBall(b);
-        if(!b.event&&!balls.some(function(o){return !o.event&&!o.dead;}))die("ball");
+        if(!b.event&&state==="play"&&!balls.some(function(o){return !o.event&&!o.dead;}))loseBall();
       }
     });
     balls=balls.filter(function(b){return !b.dead;});
@@ -782,7 +811,7 @@ requestAnimationFrame(frame);
 // 検証用フック
 window.__candleBreakout={
   get state(){return state;},get price(){return price;},get elapsed(){return elapsed;},
-  get broken(){return broken;},get balls(){return balls.length;},
+  get broken(){return broken;},get balls(){return balls.length;},get lives(){return lives;},
   get columns(){return columns.map(function(a){return a.length;});},
   start:startGame,launch:launch,spawnBlock:spawnBlock,fireEvent:fireEvent,
   dropItem:dropItem,applyItemById:function(id){

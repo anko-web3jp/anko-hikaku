@@ -81,6 +81,13 @@
   .rLabel{font-size:12px;font-weight:800;color:#555;letter-spacing:.1em}
   .rPrice{font-size:44px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
   .rSub{font-size:15px;font-weight:800;line-height:1.7}
+  #warning{position:fixed;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(0,0,0,.82);pointer-events:none;text-align:center}
+  #warning .warnTxt{font-size:min(17vw,84px);font-weight:900;color:#e02424;letter-spacing:.02em;line-height:1;
+    border-bottom:6px solid #e02424;padding-bottom:8px;animation:warnBlink .45s steps(2,start) infinite}
+  #warning .warnSub{margin-top:18px;font-size:22px;font-weight:900;color:#fff;letter-spacing:.3em;
+    animation:warnBlink .45s steps(2,start) infinite}
+  @keyframes warnBlink{50%{opacity:.08}}
 </style>
 </head>
 <body>
@@ -95,12 +102,13 @@
 <div id="banner"></div>
 <div id="effectName"></div>
 <div id="hint" class="hidden">タップで発射！</div>
+<div id="warning" class="hidden"><div class="warnTxt">WARNING</div><div class="warnSub" id="warnSub">暴落 接近中</div></div>
 <button id="muteBtn" aria-label="音のオンオフ">🔊</button>
 <div id="credit">BGM: 魔王魂「シャイニングスター」</div>
 <div class="overlay" id="titleScr">
   <h1 class="title">ローソク足<br>ブロック崩し</h1>
   <button class="bigBtn" id="startBtn">スタート</button>
-  <div class="subtitle" style="font-size:11px;opacity:.85">BGM: 魔王魂「シャイニングスター」</div>
+  <div class="subtitle" style="font-size:11px;opacity:.85">BGM: 魔王魂「シャイニングスター」／「ハルジオン」</div>
 </div>
 <div class="overlay hidden" id="resultScr">
   <h1 class="title" id="resultTitle" style="font-size:36px">暴落…！</h1>
@@ -114,6 +122,7 @@
   <button class="bigBtn" id="retryBtn">もう一回</button>
 </div>
 <audio id="bgm" src="bgm.mp3?v=2" loop preload="auto"></audio>
+<audio id="bossBgm" src="boss.mp3?v=1" loop preload="auto"></audio>
 <script>
 const THREE = (()=>{
 /**
@@ -229,6 +238,9 @@ barGroup.position.set(0,BAR_Y,0);
 var state="title"; // title / ready / play / over
 var price=0,lives=3,best=parseInt(localStorage.getItem("candleBreakoutBestV2")||"0",10)||0;
 var elapsed=0,broken=0,combo=0,spawnTimer=0,eventTimer=45,shake=0,hitstop=0,deathCause="";
+var BOSS_NAMES=["暴落","追証","損切り","塩漬け","退場","急落","ストップ安","狼狽売り","含み損","強制決済"];
+var bossPhase=null,bossTimer=60,bossIndex=0,warningT=0;
+var bossCells=[],bossMesh=null,bossCell=3,bossCols=0,bossRows=0,bossTopY=0,bossSpeed=1.9,bossHitCd=0,bossAlive=0;
 var barX=0,barTargetX=0,barW=BAR_BASE_W;
 var columns=[],falling=[],balls=[],items=[],particles=[],rings=[],flashes=[],pendingCols=[],gameSeq=0;
 var effects={}; // name -> 残り秒
@@ -265,10 +277,23 @@ function sfxItem(bad){if(bad){beep(400,0.35,"sawtooth",0.13,110);}
 function sfxEvent(){[392,523,659,784].forEach(function(f,i){setTimeout(function(){beep(f,0.22,"triangle",0.16);},i*110);});}
 function sfxDeath(){beep(600,0.8,"sawtooth",0.16,60);}
 var bgm=$("bgm");bgm.volume=0.16;
+var bossBgm=$("bossBgm");bossBgm.volume=0.16;
+function playBgm(){
+  if(muted)return;
+  if(bossPhase==="boss"){bgm.pause();bossBgm.play().catch(function(){});}
+  else{bossBgm.pause();bgm.play().catch(function(){});}
+  $("credit").textContent=bossPhase==="boss"?"BGM: 魔王魂「ハルジオン」":"BGM: 魔王魂「シャイニングスター」";
+}
+function sfxAlarm(){
+  for(var i=0;i<6;i++)(function(i){
+    setTimeout(function(){beep(i%2?880:587,0.34,"square",0.14);},i*380);
+  })(i);
+}
 $("muteBtn").addEventListener("click",function(e){
   e.stopPropagation();muted=!muted;
   $("muteBtn").textContent=muted?"🔇":"🔊";
-  if(muted)bgm.pause();else if(state==="play"||state==="ready")bgm.play().catch(function(){});
+  if(muted){bgm.pause();bossBgm.pause();}
+  else if(state==="play"||state==="ready"||state==="warning")playBgm();
 });
 
 // ===== ブロック生成 =====
@@ -419,8 +444,11 @@ function itemTexture(def){
   return new THREE.CanvasTexture(c);
 }
 var itemTexCache={};
+var ITEM_WEIGHTS={kaiban:3,ooguchi:1,nariyuki:3,bunkatsu:3,oishou:2,leverage:3};
 function dropItem(x,y){
-  var def=ITEM_DEFS[Math.floor(Math.random()*ITEM_DEFS.length)];
+  var total=0;ITEM_DEFS.forEach(function(d){total+=ITEM_WEIGHTS[d.id]||1;});
+  var r=Math.random()*total,def=ITEM_DEFS[0];
+  for(var wi=0;wi<ITEM_DEFS.length;wi++){r-=ITEM_WEIGHTS[ITEM_DEFS[wi].id]||1;if(r<=0){def=ITEM_DEFS[wi];break;}}
   if(!itemTexCache[def.id])itemTexCache[def.id]=itemTexture(def);
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:itemTexCache[def.id],transparent:true,depthTest:false}));
   sp.scale.set(19,10.7,1);sp.position.set(x,y,6);scene.add(sp);
@@ -484,6 +512,139 @@ function banner(text,color){
   el.className="";void el.offsetWidth;el.className="show";
 }
 
+// ===== ボス戦 =====
+function clearField(){
+  columns.forEach(function(arr){arr.forEach(function(b){scene.remove(b.mesh);});});
+  falling.forEach(function(f){scene.remove(f.mesh);});
+  items.forEach(function(it){scene.remove(it.mesh);});
+  columns=[];for(var c=0;c<COLS;c++)columns.push([]);
+  falling=[];items=[];pendingCols=[];
+}
+function removeBossMesh(){
+  if(bossMesh){scene.remove(bossMesh);bossMesh.geometry.dispose();bossMesh.material.dispose();bossMesh=null;}
+  bossCells=[];bossAlive=0;
+}
+function startWarning(){
+  if(bossPhase||state!=="play")return;
+  bossPhase="warning";warningT=2.8;state="warning";
+  clearField();
+  balls.forEach(removeBall);balls=[];
+  effects={};updateFxPills();
+  $("hint").classList.add("hidden");
+  $("warnSub").textContent=BOSS_NAMES[bossIndex%BOSS_NAMES.length]+" 接近中";
+  $("warning").classList.remove("hidden");
+  shake=0.9;sfxAlarm();
+  bgm.pause();bossBgm.pause();
+  $("credit").textContent="BGM: 魔王魂「ハルジオン」";
+}
+function buildBossCells(name){
+  // 文字をcanvasに描いてピクセルをサンプリングし、細かいブロック配置にする
+  var perChar=11,gap=2;
+  bossCols=name.length*perChar+(name.length-1)*gap;
+  bossRows=13;
+  bossCell=Math.min(3.4,92/bossCols);
+  var cw=1400,ch=340,c=document.createElement("canvas");c.width=cw;c.height=ch;
+  var g=c.getContext("2d");
+  g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";
+  var charW=cw/(name.length+(name.length-1)*gap/perChar);
+  g.font="900 "+Math.floor(charW*0.98)+"px sans-serif";
+  for(var i=0;i<name.length;i++){
+    var cx=charW*(i+0.5)+charW*(gap/perChar)*i;
+    g.fillText(name[i],cx,ch/2+6);
+  }
+  var img=g.getImageData(0,0,cw,ch).data;
+  var cells=[];
+  for(var gy=0;gy<bossRows;gy++)for(var gx=0;gx<bossCols;gx++){
+    var px=Math.floor((gx+0.5)/bossCols*cw),py=Math.floor((gy+0.5)/bossRows*ch);
+    if(img[(py*cw+px)*4+3]>110)cells.push({gx:gx,gy:gy,alive:true});
+  }
+  return cells;
+}
+function spawnBoss(){
+  $("warning").classList.add("hidden");
+  var name=BOSS_NAMES[bossIndex%BOSS_NAMES.length];
+  bossCells=buildBossCells(name);
+  bossAlive=bossCells.length;
+  var geo=new THREE.BoxGeometry(bossCell*0.92,bossCell*0.92,4.5);
+  bossMesh=new THREE.InstancedMesh(geo,new THREE.MeshToonMaterial({color:0xffffff}),Math.max(1,bossCells.length));
+  bossMesh.castShadow=true;
+  var m=new THREE.Matrix4(),col=new THREE.Color();
+  bossCells.forEach(function(cell,i){
+    cell.idx=i;
+    cell.lx=(cell.gx-(bossCols-1)/2)*bossCell;
+    cell.ly=-cell.gy*bossCell;
+    m.makeTranslation(cell.lx,cell.ly,0);
+    bossMesh.setMatrixAt(i,m);
+    col.setHSL(0.985,0.85,0.25+0.17*(cell.gy/Math.max(1,bossRows-1)));
+    bossMesh.setColorAt(i,col);
+  });
+  bossMesh.instanceMatrix.needsUpdate=true;
+  if(bossMesh.instanceColor)bossMesh.instanceColor.needsUpdate=true;
+  bossTopY=TOP-14;
+  bossSpeed=1.75+Math.min(0.9,Math.floor(bossIndex/BOSS_NAMES.length)*0.25);
+  bossMesh.position.set(0,bossTopY,0);
+  scene.add(bossMesh);
+  bossPhase="boss";
+  // アイテム初期化・玉1つから
+  effects={};updateFxPills();
+  balls.forEach(removeBall);balls=[];
+  state="ready";
+  makeBall(barX,BAR_Y+8,0,0,false);
+  $("hint").classList.remove("hidden");
+  banner(name+"！","#ff5a4e");
+  shake=1.0;beep(98,0.7,"sawtooth",0.18,49);
+  playBgm();
+}
+function bossClear(){
+  var name=BOSS_NAMES[bossIndex%BOSS_NAMES.length];
+  var bonus=3000+bossIndex*500;
+  price+=bonus;popPrice();updateHud();
+  banner(name+" 撃破！ +"+fmt(bonus),"#ffd23f");
+  burst(0,120,GOLD,70,90);ringFx(0,120,GOLD);shake=1.1;
+  [523,659,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,0.25,"square",0.14);},i*110);});
+  removeBossMesh();
+  bossPhase=null;bossIndex++;bossTimer=60;
+  spawnTimer=0.8;eventTimer=Math.max(eventTimer,20);
+  playBgm();
+  // 通常プレイ再開用に少し降らせる
+  var seq=gameSeq;
+  [2,5,3].forEach(function(c,i){setTimeout(function(){
+    if(seq===gameSeq&&!bossPhase&&(state==="ready"||state==="play"))spawnBlock(c);},i*450);});
+}
+function bossBottomY(){
+  var min=1e9;
+  bossCells.forEach(function(cell){if(cell.alive)min=Math.min(min,bossTopY+cell.ly);});
+  return min;
+}
+function breakBossCell(cell,ball){
+  if(!cell.alive)return;
+  cell.alive=false;bossAlive--;
+  var m=new THREE.Matrix4();m.makeScale(0,0,0);m.setPosition(cell.lx,cell.ly,0);
+  bossMesh.setMatrixAt(cell.idx,m);bossMesh.instanceMatrix.needsUpdate=true;
+  price+=30;broken++;
+  if(Math.random()<0.02)dropItem(cell.lx,bossTopY+cell.ly);
+}
+function hitBoss(ball){
+  if(bossHitCd>0)return false;
+  var half=bossCell/2+BALL_R*0.8,hit=null;
+  for(var i=0;i<bossCells.length;i++){
+    var cell=bossCells[i];if(!cell.alive)continue;
+    if(Math.abs(ball.x-cell.lx)<half&&Math.abs(ball.y-(bossTopY+cell.ly))<half){hit=cell;break;}
+  }
+  if(!hit)return false;
+  bossHitCd=0.05;combo++;
+  var hx=hit.lx,hy=bossTopY+hit.ly,n=0;
+  bossCells.forEach(function(cell){
+    if(cell.alive&&Math.abs(cell.gx-hit.gx)<=1&&Math.abs(cell.gy-hit.gy)<=2){breakBossCell(cell,ball);n++;}
+  });
+  burst(hx,hy,RED,16,52);flashFx(hx,hy);ringFx(hx,hy,0xff8a7a);
+  floatText(hx,hy+6,"+"+(n*30),"#ffd23f",18);
+  shake=Math.max(shake,0.32);hitstop=Math.max(hitstop,0.03);
+  sfxBreak(Math.min(combo,12));popPrice();updateHud();
+  if(bossAlive<=0)bossClear();
+  return true;
+}
+
 // ===== ゲーム進行 =====
 function resetGame(){
   columns.forEach(function(arr){arr.forEach(function(b){scene.remove(b.mesh);});});
@@ -495,6 +656,8 @@ function resetGame(){
   flashes.forEach(function(f){scene.remove(f.mesh);});
   columns=[];for(var c=0;c<COLS;c++)columns.push([]);
   falling=[];balls=[];items=[];particles=[];rings=[];flashes=[];pendingCols=[];
+  removeBossMesh();bossPhase=null;bossTimer=60;bossIndex=0;warningT=0;
+  $("warning").classList.add("hidden");
   price=0;lives=3;elapsed=0;broken=0;combo=0;spawnTimer=0.6;eventTimer=45;shake=0;hitstop=0;
   effects={};barX=0;barTargetX=0;
   updateHud();updateFxPills();
@@ -506,7 +669,7 @@ function startGame(){
   state="ready";
   makeBall(0,BAR_Y+8,0,0,false);
   $("hint").classList.remove("hidden");
-  if(!muted)bgm.play().catch(function(){});
+  playBgm();
   // 最初に少しだけ降らせておく（一部は同じ列に重ね、押し出しが見える形に）
   var seq=++gameSeq;
   [1,3,4,6,3,4].forEach(function(c,i){setTimeout(function(){
@@ -521,13 +684,14 @@ function launch(){
 function die(cause){
   if(state==="over")return;
   state="over";deathCause=cause;$("hint").classList.add("hidden");
-  shake=1.4;sfxDeath();bgm.pause();
+  shake=1.4;sfxDeath();bgm.pause();bossBgm.pause();
+  $("warning").classList.add("hidden");
   burst(barX,BAR_Y+6,RED,50,80);ringFx(barX,BAR_Y+6,RED);
   var isBest=price>best;
   if(isBest){best=Math.round(price);localStorage.setItem("candleBreakoutBestV2",String(best));}
   updateBestLine();
   setTimeout(function(){
-    $("resultTitle").textContent=cause==="stack"?"積み上がった！":"落とした…！";
+    $("resultTitle").textContent=cause==="stack"?"積み上がった！":cause==="boss"?"潰された…！":"落とした…！";
     $("rPrice").textContent=fmt(price)+"円";
     $("rSub").innerHTML="割った本数 "+broken+"本<br>ベスト株価 "+fmt(best)+"円";
     $("bestBadge").classList.toggle("hidden",!isBest);
@@ -666,16 +830,26 @@ function frame(now){
   var dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
   if(hitstop>0){hitstop-=dt;dt*=0.08;}
   var playing=(state==="play");
+  if(state==="warning"){
+    warningT-=dt;
+    if(warningT<=0)spawnBoss();
+  }
   if(playing){
     elapsed+=dt;
-    // スポーン（徐々に増える）
-    spawnTimer-=dt;
-    if(spawnTimer<=0){
-      spawnBlock();
-      spawnTimer=Math.max(0.30,1.20-elapsed*0.018);
+    if(!bossPhase){
+      bossTimer-=dt;
+      if(bossTimer<=0)startWarning();
     }
-    eventTimer-=dt;
-    if(eventTimer<=0){eventTimer=45;fireEvent();}
+    if(state==="play"&&!bossPhase){
+      // スポーン（徐々に増える）
+      spawnTimer-=dt;
+      if(spawnTimer<=0){
+        spawnBlock();
+        spawnTimer=Math.max(0.30,1.20-elapsed*0.018);
+      }
+      eventTimer-=dt;
+      if(eventTimer<=0){eventTimer=45;fireEvent();}
+    }
     // 効果時間
     var fxChanged=false;
     Object.keys(effects).forEach(function(k){
@@ -727,6 +901,13 @@ function frame(now){
     falling.forEach(function(f){if(f.hitCd>0)f.hitCd-=dt;});
     if(state==="play"||state==="ready")checkStackDeath();
   }
+  // ボス落下（発射待ち中も迫ってくる）
+  if(bossPhase==="boss"&&(playing||state==="ready")){
+    if(bossHitCd>0)bossHitCd-=dt;
+    bossTopY-=bossSpeed*dt;
+    if(bossMesh)bossMesh.position.y=bossTopY;
+    if(bossBottomY()<=BAR_Y+6)die("boss");
+  }
   // 玉
   if(playing){
     var blocks=allBlocks();
@@ -763,6 +944,11 @@ function frame(now){
             }
             break;
           }
+        }
+        // ボス
+        if(bossPhase==="boss"&&hitBoss(b)&&!hasFx("nariyuki")){
+          b.vy=b.y<bossBottomY()+bossCell? -Math.abs(b.vy):Math.abs(b.vy);
+          if(b.vy===0)b.vy=-ballSpeed()*0.7;
         }
         blocks=allBlocks();
       }
@@ -848,6 +1034,14 @@ window.__candleBreakout={
   dropItem:dropItem,applyItemById:function(id){
     var d=ITEM_DEFS.filter(function(x){return x.id===id;})[0];if(d)applyItem(d);},
   setElapsed:function(s){elapsed=s;},
+  get bossPhase(){return bossPhase;},get bossName(){return BOSS_NAMES[bossIndex%BOSS_NAMES.length];},
+  get bossAlive(){return bossAlive;},get bossBottomY(){return bossPhase==="boss"?Math.round(bossBottomY()*10)/10:null;},
+  get bossTimer(){return Math.round(bossTimer*10)/10;},
+  startWarning:startWarning,
+  setBossTimer:function(s){bossTimer=s;},
+  setBossIndex:function(i){bossIndex=i;},
+  dropBoss:function(){if(bossPhase==="boss")bossTopY=34;},
+  hitBossAt:function(x,y){bossHitCd=0;return hitBoss({x:x,y:y});},
   forceStackDeath:function(){for(var i=0;i<18;i++){spawnBlock(0,true);
     falling.slice().forEach(function(f){falling=falling.filter(function(o){return o!==f;});f.y=TOP_SLOT_Y;f.mesh.position.y=TOP_SLOT_Y;landBlock(f);});
     if(state==="over")break;}},

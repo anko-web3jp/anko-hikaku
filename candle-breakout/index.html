@@ -34,11 +34,11 @@
   .pop{animation:pop .28s ease-out}
   #livesCard{text-align:right}
   #lives{color:#e02424;letter-spacing:.12em}
-  #subHud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);left:8px;right:8px;z-index:5;
+  #subHud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 68px);left:8px;right:8px;z-index:5;
     pointer-events:none;display:flex;justify-content:center;align-items:center}
   #combo{background:rgba(10,18,36,.85);color:#ffd23f;border:2px solid #111;border-radius:999px;
     box-shadow:2px 2px 0 #111;padding:2px 14px;font-size:16px;font-weight:900;opacity:0;transition:opacity .15s}
-  #effects{position:fixed;top:calc(env(safe-area-inset-top,0px) + 100px);left:8px;right:8px;z-index:5;
+  #effects{position:fixed;top:calc(env(safe-area-inset-top,0px) + 126px);left:8px;right:8px;z-index:5;
     pointer-events:none;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
   .fxPill{background:#ffd23f;color:#111;border:2px solid #111;border-radius:999px;
     box-shadow:2px 2px 0 #111;padding:1px 10px;font-size:12px;font-weight:900}
@@ -58,7 +58,7 @@
     text-shadow:4px 4px 0 #111,-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111;opacity:0}
   #effectName.bad{color:#c084fc}
   #effectName.show{animation:bannerIn 1.3s ease-out forwards}
-  #hint{position:fixed;left:0;right:0;bottom:24%;z-index:6;pointer-events:none;text-align:center;
+  #hint{position:fixed;left:0;right:0;bottom:34%;z-index:6;pointer-events:none;text-align:center;
     font-size:20px;font-weight:900;color:#fff;text-shadow:2px 2px 0 #111;animation:blink 1s infinite}
   @keyframes blink{50%{opacity:.35}}
   .hidden{display:none!important}
@@ -66,16 +66,16 @@
     width:44px;height:44px;border-radius:50%;border:3px solid #111;background:#fffdf4;
     box-shadow:2px 2px 0 #111;font-size:20px;cursor:pointer}
   #touchZone{position:fixed;left:0;right:0;bottom:0;z-index:4;pointer-events:none;
-    height:calc(env(safe-area-inset-bottom,0px) + 88px);
+    height:calc(env(safe-area-inset-bottom,0px) + 64px);
     border-top:2px dashed rgba(255,255,255,.28);
     background:linear-gradient(rgba(7,13,26,0),rgba(7,13,26,.88) 34%);
     display:flex;align-items:flex-end;justify-content:center;
-    padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px);
+    padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px);
     color:rgba(255,255,255,.55);font-size:12px;font-weight:800;letter-spacing:.12em}
   #credit{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 52px);z-index:13;
     color:rgba(255,255,255,.8);font-size:9px;font-weight:700;pointer-events:none;text-shadow:1px 1px 0 #000;white-space:nowrap}
   .overlay{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:14px;padding:76px 16px 96px;background:rgba(5,10,24,.45);text-align:center;overflow-y:auto}
+    gap:14px;padding:76px 16px 72px;background:rgba(5,10,24,.45);text-align:center;overflow-y:auto}
   .title{font-size:44px;font-weight:900;color:#fff;line-height:1.15;letter-spacing:.02em;
     text-shadow:4px 4px 0 #111,-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111}
   .subtitle{font-size:15px;font-weight:800;color:#fff;line-height:1.6;text-shadow:2px 2px 0 #111}
@@ -119,6 +119,9 @@
   .rankEmpty{text-align:center;font-weight:800;color:#555;padding:14px 0}
   @media (max-width:340px){.title{font-size:38px}.subtitle{font-size:13.5px}}
   @media (max-height:700px){
+    #subHud{top:calc(env(safe-area-inset-top,0px) + 86px)}
+    #hint{bottom:30%}
+    #effects{top:calc(env(safe-area-inset-top,0px) + 112px)}
     .overlay{gap:9px;padding:70px 12px 24px}
     .title{font-size:34px}
     .bigBtn{font-size:20px;padding:9px 34px}
@@ -200,15 +203,15 @@ return {ACESFilmicToneMapping:nt,AddEquation:M,AddOperation:K,AdditiveAnimationB
 (function(){
 "use strict";
 // ===== 定数 =====
-var W=100,H=190,WALL=48,TOP=182;
-var BAR_Y=16,BAR_H=4.4,BAR_BASE_W=26;
-var BALL_R=3.2,BALL_SPEED=123;
-var COLS=8,ROW_H=9.2,BLOCK_W=8.8,BLOCK_H=9.0,TOP_SLOT_Y=156,DEATH_Y=31;
+var W=112,H=180,WALL=54,TOP=172;
+var BAR_Y=14,BAR_H=4.4,BAR_BASE_W=29;
+var BALL_R=3.4,BALL_SPEED=123;
+var COLS=8,ROW_H=8.7,BLOCK_W=10.6,BLOCK_H=8.5,TOP_SLOT_Y=146,DEATH_Y=28;
 var BLUE=0x2f7de1,DBLUE=0x1b3f8f,RED=0xe83a30,GOLD=0xf5b921,PURPLE=0xa855f7;
 var GAME_URL="https://anko-web3jp.github.io/anko-hikaku/candle-breakout/";
 var params=new URLSearchParams(location.search);
 var DEMO=params.has("demo");
-function colX(c){return -42+c*12;}
+function colX(c){return -46.9+c*13.4;}
 function $(id){return document.getElementById(id);}
 function fmt(n){return Math.round(n).toLocaleString("ja-JP");}
 
@@ -220,27 +223,29 @@ renderer.shadowMap.enabled=false;
 var scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1428);
 var camera=new THREE.OrthographicCamera(-50,50,95,-95,0.1,200);
 camera.position.set(0,H/2,80);camera.lookAt(0,H/2,0);
-var viewScale=1,viewOX=0,viewOY=0,topReserve=64,bottomReserve=88;
+var viewScale=1,viewOX=0,viewOY=0,topReserve=64,bottomReserve=64;
 function resize(){
   var w=window.innerWidth,h=window.innerHeight;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));
   renderer.setSize(w,h,false);
   canvas.style.width=w+"px";canvas.style.height=h+"px";
-  // 上部HUDエリアと下部操作エリアを確保し、その間のゲームエリアに全体を収める
-  topReserve=64;bottomReserve=88;
+  // 上部HUDエリアと下部操作エリアを確保し、その間のゲームエリアに全体を収める。
+  // 枠は横に広げた分、縦に余りが出る画面では上25%・下75%に配分して
+  // 天井をHUD直下に寄せつつ、バーを指より十分上に見せる。
+  topReserve=$("hud").offsetHeight||64;
+  bottomReserve=$("touchZone").offsetHeight||64;
   var gameH=Math.max(220,h-topReserve-bottomReserve);
   viewScale=Math.min(w/W,gameH/H);
   var vw=w/viewScale,vh=h/viewScale;
-  // ワールド下端(y=0)が下部操作エリアの上端に来るようカメラ中心をずらす。
-  // 余りが出る場合はゲームエリア内で上下中央に寄せる。
-  var renderedH=H*viewScale,extraY=Math.max(0,(gameH-renderedH)/2);
-  var centerY=H/2+(bottomReserve+extraY-(h-renderedH)/2)/viewScale;
+  var renderedH=H*viewScale,extraY=Math.max(0,gameH-renderedH);
+  var extraTop=extraY*0.25,extraBottom=extraY*0.75;
+  viewOX=w/2;
+  viewOY=h-(bottomReserve+extraBottom); // y=0 のスクリーン座標
+  var centerY=(viewOY-h/2)/viewScale;
   camera.left=-vw/2;camera.right=vw/2;camera.top=vh/2;camera.bottom=-vh/2;
   camera.position.set(0,centerY,80);camera.lookAt(0,centerY,0);
   camera.userData.centerY=centerY;
   camera.updateProjectionMatrix();
-  viewOX=w/2;
-  viewOY=h-(bottomReserve+extraY); // y=0 のスクリーン座標
 }
 window.addEventListener("resize",resize);resize();
 function worldToScreen(x,y){return{x:viewOX+x*viewScale,y:viewOY-y*viewScale};}
@@ -332,22 +337,22 @@ function plainBeveled(geo,color){
 
 // 背景：チャート面＋グリッド＋背景ライン＋デッドライン
 (function buildBg(){
-  var bg=new THREE.Mesh(new THREE.PlaneGeometry(140,230),new THREE.MeshToonMaterial({color:0x0d1a33}));
+  var bg=new THREE.Mesh(new THREE.PlaneGeometry(180,320),new THREE.MeshToonMaterial({color:0x0d1a33}));
   bg.position.set(0,H/2,-14);bg.receiveShadow=true;scene.add(bg);
   var pts=[];
-  for(var x=-48;x<=48;x+=12)pts.push(x,0,-13,x,H,-13);
-  for(var y=0;y<=H;y+=12)pts.push(-48,y,-13,48,y,-13);
+  for(var x=-53.6;x<=53.61;x+=13.4)pts.push(x,-50,-13,x,H+50,-13);
+  for(var y=-48;y<=H+48;y+=12)pts.push(-WALL,y,-13,WALL,y,-13);
   var gg=new THREE.BufferGeometry();
   gg.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));
   scene.add(new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0x1e3a66,transparent:true,opacity:0.45})));
   // 背景のチャートライン
   var lp=[],seed=7;
-  for(var i=0;i<=40;i++){seed=(seed*16807)%2147483647;lp.push(new THREE.Vector3(-48+i*2.4,60+((seed/2147483647)*90),-12));}
+  for(var i=0;i<=40;i++){seed=(seed*16807)%2147483647;lp.push(new THREE.Vector3(-54+i*2.7,52+((seed/2147483647)*88),-12));}
   var lg=new THREE.BufferGeometry().setFromPoints(lp);
   scene.add(new THREE.Line(lg,new THREE.LineBasicMaterial({color:0x2f7de1,transparent:true,opacity:0.13})));
   // 壁
   [-WALL-1.5,WALL+1.5].forEach(function(wx){
-    var wall=outlined(beveledBoxGeometry(3,H,6,0.8),0x22345c);
+    var wall=outlined(beveledBoxGeometry(3,H+110,6,0.8),0x22345c);
     wall.position.set(wx,H/2,0);scene.add(wall);
   });
   var ceil=outlined(beveledBoxGeometry(W+8,3,6,0.8),0x22345c);
@@ -367,7 +372,7 @@ var barLabel=(function(){
   g.lineWidth=10;g.strokeStyle="#111";g.strokeText("買い支え",256,50);
   g.fillStyle="#fff";g.fillText("買い支え",256,50);
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
-  sp.scale.set(20,3.75,1);sp.position.set(0,0,5);return sp;
+  sp.scale.set(22,4.1,1);sp.position.set(0,0,5);return sp;
 })();
 barGroup.add(barLabel);
 barGroup.position.set(0,BAR_Y,0);
@@ -378,7 +383,7 @@ var price=0,lives=3,best=parseInt(localStorage.getItem("candleBreakoutBestV2")||
 var elapsed=0,broken=0,combo=0,spawnTimer=0,eventTimer=45,shake=0,hitstop=0,deathCause="";
 var BOSS_NAMES=["暴落","追証","損切り","塩漬け","退場","急落","ストップ安","狼狽売り","含み損","強制決済"];
 var bossPhase=null,bossTimer=60,bossIndex=0,warningT=0;
-var bossCells=[],bossMesh=null,bossBackMesh=null,bossShadow=null,bossCell=3,bossCols=0,bossRows=0,bossTopY=0,bossSpeed=1.9,bossHitCd=0,bossAlive=0,bossCellValue=30;
+var bossCells=[],bossMesh=null,bossCell=3,bossCols=0,bossRows=0,bossTopY=0,bossSpeed=1.9,bossHitCd=0,bossAlive=0,bossCellValue=30;
 var barX=0,barTargetX=0,barW=BAR_BASE_W;
 var columns=[],falling=[],balls=[],items=[],particles=[],rings=[],flashes=[],pendingCols=[],gameSeq=0;
 var effects={}; // name -> 残り秒
@@ -458,7 +463,7 @@ function makeBlockMesh(resistant){
   var body=outlined(blockGeo,resistant?DBLUE:BLUE);g.add(body);
   if(resistant){
     var label=new THREE.Sprite(new THREE.SpriteMaterial({map:blockLabelTexture(true),transparent:true,depthTest:false}));
-    label.scale.set(9.6,4.8,1);label.position.set(0,-0.4,3.9);g.add(label);
+    label.scale.set(11,5,1);label.position.set(0,-0.4,3.9);g.add(label);
   }
   var wick=plainBeveled(wickGeo,resistant?0x0f2456:0x1b4f9e);
   wick.position.z=-0.6;g.add(wick);
@@ -607,7 +612,7 @@ function dropItem(x,y){
   for(var wi=0;wi<ITEM_DEFS.length;wi++){r-=ITEM_WEIGHTS[ITEM_DEFS[wi].id]||1;if(r<=0){def=ITEM_DEFS[wi];break;}}
   if(!itemTexCache[def.id])itemTexCache[def.id]=itemTexture(def);
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:itemTexCache[def.id],transparent:true,depthTest:false}));
-  sp.scale.set(19,10.7,1);sp.position.set(x,y,6);scene.add(sp);
+  sp.scale.set(20.5,11.5,1);sp.position.set(x,y,6);scene.add(sp);
   items.push({def:def,x:x,y:y,mesh:sp,t:0});
 }
 function applyItem(def){
@@ -678,8 +683,6 @@ function clearField(){
 }
 function removeBossMesh(){
   if(bossMesh){scene.remove(bossMesh);bossMesh.geometry.dispose();bossMesh.material.dispose();bossMesh=null;}
-  if(bossBackMesh){scene.remove(bossBackMesh);bossBackMesh.geometry.dispose();bossBackMesh.material.dispose();bossBackMesh=null;}
-  if(bossShadow){scene.remove(bossShadow);bossShadow.geometry.dispose();bossShadow.material.dispose();bossShadow=null;}
   bossCells=[];bossAlive=0;
 }
 function startWarning(){
@@ -703,7 +706,7 @@ function buildBossCells(name){
   var maxChars=Math.max.apply(null,lines.map(function(l){return l.length;}));
   bossCols=maxChars*perChar+(maxChars-1)*gap;
   bossRows=lines.length*perChar+(lines.length-1)*lineGap;
-  bossCell=Math.min(92/bossCols,68/bossRows,2.3);
+  bossCell=Math.min(104/bossCols,68/bossRows,2.5);
   var scale=22,cw=bossCols*scale,ch=bossRows*scale;
   var c=document.createElement("canvas");c.width=cw;c.height=ch;
   var g=c.getContext("2d");
@@ -743,12 +746,6 @@ function spawnBoss(){
   bossMesh=new THREE.InstancedMesh(geo,
     new THREE.MeshToonMaterial({color:0xffffff,vertexColors:true,gradientMap:toonGradient}),Math.max(1,bossCells.length));
   bossMesh.castShadow=true;bossMesh.frustumCulled=false;
-  bossBackMesh=new THREE.InstancedMesh(
-    new THREE.BoxGeometry(bossCell*1.05,bossCell*1.05,2),
-    new THREE.MeshBasicMaterial({color:0x0a0a0a}),Math.max(1,bossCells.length));
-  bossBackMesh.frustumCulled=false;
-  bossShadow=dropShadow(bossCols*bossCell,bossRows*bossCell,0.3);
-  bossShadow.position.set(2.4,0,-5);
   var m=new THREE.Matrix4(),col=new THREE.Color();
   bossCells.forEach(function(cell,i){
     cell.idx=i;
@@ -756,22 +753,17 @@ function spawnBoss(){
     cell.ly=-cell.gy*bossCell;
     m.makeTranslation(cell.lx,cell.ly,0);
     bossMesh.setMatrixAt(i,m);
-    m.makeTranslation(cell.lx,cell.ly,-1.3);
-    bossBackMesh.setMatrixAt(i,m);
     col.setHSL(0.985,0.85,0.27+0.16*(cell.gy/Math.max(1,bossRows-1)));
     bossMesh.setColorAt(i,col);
   });
   bossMesh.instanceMatrix.needsUpdate=true;
-  bossBackMesh.instanceMatrix.needsUpdate=true;
   if(bossMesh.instanceColor)bossMesh.instanceColor.needsUpdate=true;
-  bossTopY=TOP-12;
+  bossTopY=TOP-10;
   // 高さによらず約52秒でバーに迫る落下速度（2周目以降は少し速く）
   var initBottom=bossTopY-(bossRows-1)*bossCell;
   bossSpeed=Math.max(1.35,(initBottom-(BAR_Y+6))/52)+Math.min(0.8,Math.floor(bossIndex/BOSS_NAMES.length)*0.2);
   bossMesh.position.set(0,bossTopY,0);
-  bossBackMesh.position.set(0,bossTopY,0);
-  bossShadow.position.y=bossTopY-(bossRows-1)*bossCell/2-2;
-  scene.add(bossShadow);scene.add(bossBackMesh);scene.add(bossMesh);
+  scene.add(bossMesh);
   bossPhase="boss";
   // アイテム初期化・玉1つから
   effects={};updateFxPills();
@@ -781,6 +773,7 @@ function spawnBoss(){
   $("hint").classList.remove("hidden");
   banner(name+"！","#ff5a4e");
   shake=1.0;beep(98,0.7,"sawtooth",0.18,49);
+  try{bossBgm.currentTime=0;}catch(e){} // ボス戦は毎回曲の最初から
   playBgm();
 }
 function bossClear(){
@@ -788,7 +781,7 @@ function bossClear(){
   var bonus=3000+bossIndex*500;
   price+=bonus;popPrice();updateHud();
   banner(name+" 撃破！ +"+fmt(bonus),"#ffd23f");
-  burst(0,120,GOLD,70,90);ringFx(0,120,GOLD);shake=1.1;
+  burst(0,112,GOLD,70,90);ringFx(0,112,GOLD);shake=1.1;
   [523,659,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,0.25,"square",0.14);},i*110);});
   removeBossMesh();
   bossPhase=null;bossIndex++;bossTimer=60;
@@ -809,7 +802,6 @@ function breakBossCell(cell,ball){
   cell.alive=false;bossAlive--;
   var m=new THREE.Matrix4();m.makeScale(0,0,0);m.setPosition(cell.lx,cell.ly,0);
   bossMesh.setMatrixAt(cell.idx,m);bossMesh.instanceMatrix.needsUpdate=true;
-  if(bossBackMesh){bossBackMesh.setMatrixAt(cell.idx,m);bossBackMesh.instanceMatrix.needsUpdate=true;}
   price+=bossCellValue;broken++;
 }
 function circleRectHit(ball,cx,cy,hw,hh){
@@ -981,7 +973,7 @@ function fireEvent(forceKind){
   shake=1.1;sfxEvent();
   effects.eventBar=8;effects.eventBarKind=up?"up":"down";
   for(var i=0;i<20;i++){
-    var x=-44+Math.random()*88;
+    var x=-50+Math.random()*100;
     if(up){
       var b1=makeBall(x,TOP-4-Math.random()*26,0,0,true);
       setBallDir(b1,180+(Math.random()*50-25));
@@ -1179,7 +1171,7 @@ function frame(now){
   if(barMesh.userData.shadow)barMesh.userData.shadow.scale.x=barScale;
   if(barMesh.userData.highlight){barMesh.userData.highlight.scale.x=barScale;
     barMesh.userData.highlight.position.x=-barW*0.22;}
-  barLabel.scale.x=Math.min(20,barW*0.8);
+  barLabel.scale.x=Math.min(22,barW*0.8);
   // デッドライン点滅（危険な列があるとき）
   var danger=columns.some(function(arr){return arr.length&&arr[arr.length-1].row>=12;});
   var dl=scene.getObjectByName("deadline");
@@ -1217,8 +1209,6 @@ function frame(now){
     if(bossHitCd>0)bossHitCd-=dt;
     bossTopY-=bossSpeed*dt;
     if(bossMesh)bossMesh.position.y=bossTopY;
-    if(bossBackMesh)bossBackMesh.position.y=bossTopY;
-    if(bossShadow)bossShadow.position.y=bossTopY-(bossRows-1)*bossCell/2-2;
     if(bossBottomY()<=BAR_Y+6)die("boss");
   }
   // 玉
